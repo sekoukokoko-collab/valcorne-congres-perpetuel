@@ -9,6 +9,7 @@ signal quote_unlocked(quote_id: String, speaker: String, text: String)
 signal residual_memory_changed(npc_id: String, new_level: int)
 signal anomaly_tier_changed(new_tier: int)
 signal notification_requested(message: String, color: Color)
+signal screen_shake_requested(intensity: float, duration: float)
 
 const SAVE_PATH := "user://valcorne_save.json"
 const MAX_SAVE_SLOTS := 3
@@ -51,10 +52,13 @@ var ordered_coffee_this_loop: bool = false
 
 # Journal Moral (utilisé par le Gardien en R07 et le Double Bilan en R08)
 var moral_ledger: Dictionary = {
-	"npcs_sacrificed": [],       # ex: ["journaliste_denoncee", "leo_marchand_arrested"]
+	"npcs_sacrificed": [],       # ex: ["journaliste_denoncee_H02", "leo_marchand_arrested", "henri_denounced", "kael_fired"]
 	"diplomatic_levers_defused": 0, # 0 à 3
 	"civilians_protected": 0     # 0 à 4
 }
+
+# Moments humains partagés avec les habitants (scènes de respiration)
+var shared_human_moments: Dictionary = {}
 
 # Palier d'escalade surnaturelle (0 = Normal, 1 = Glissement, 2 = Obstruction, 3 = Correction active, 4 = Confinement)
 var anomaly_tier: int = 0
@@ -173,8 +177,42 @@ func record_sacrifice(event_id: String) -> void:
 	if not list.has(event_id):
 		list.append(event_id)
 		moral_ledger["npcs_sacrificed"] = list
+		screen_shake_requested.emit(10.0, 0.45)
+		notify("⚖ Fracture morale enregistrée : le Veilleur n'oubliera pas ce choix.", Color(1.0, 0.42, 0.42))
 		state_changed.emit()
 		save_game()
+
+
+func has_sacrifice(event_id: String) -> bool:
+	var list: Array = moral_ledger.get("npcs_sacrificed", [])
+	return list.has(event_id)
+
+
+func get_sacrifice_count() -> int:
+	return (moral_ledger.get("npcs_sacrificed", []) as Array).size()
+
+
+func record_human_moment(moment_id: String) -> bool:
+	if shared_human_moments.has(moment_id):
+		return false
+	shared_human_moments[moment_id] = loop_number
+	add_civilian_protected()
+	notify("♥ Moment partagé gravé dans le Carnet (%d/6)." % shared_human_moments.size(), Color(0.68, 0.96, 0.78))
+	state_changed.emit()
+	save_game()
+	return true
+
+
+func has_human_moment(moment_id: String) -> bool:
+	return shared_human_moments.has(moment_id)
+
+
+func get_human_moment_count() -> int:
+	return shared_human_moments.size()
+
+
+func request_shake(intensity: float = 8.0, duration: float = 0.35) -> void:
+	screen_shake_requested.emit(intensity, duration)
 
 
 func add_diplomatic_lever() -> void:
@@ -250,32 +288,76 @@ func compute_double_bilan(choice_break: bool) -> Dictionary:
 	var civilians := int(moral_ledger.get("civilians_protected", 0))
 	var sacrificed: Array = moral_ledger.get("npcs_sacrificed", [])
 	var awakened := count_awakened_npcs(3)
+	var moments := shared_human_moments.size()
+
+	# FIN D — ROUTE FROIDE (L'ARCHIVISTE FROID — 2+ sacrifices)
+	if sacrificed.size() >= 2:
+		if not choice_break:
+			return {
+				"ending_code": "FIN_D_LOOP",
+				"accent": Color(0.95, 0.35, 0.38),
+				"title": "FIN D — L'ARCHIVISTE FROID (LE NOUVEAU DELCOUR)",
+				"deaths_label": "0 mort officielle — mais %d trahisons gravées dans les cauchemars de Valcorne." % sacrificed.size(),
+				"saved_label": "2 400 000 habitants maintenus dans une cage propre par un gardien qui ne les regarde même plus comme des vivants.",
+				"moral_note": "Sacrifices commis : %d | Moments humains : %d/6 | Le Veilleur vous a cédé le registre par dégoût." % [sacrificed.size(), moments],
+				"protagonist": "Vous enfilez l'imperméable gris sans trembler. À 08h00, Henri baisse les yeux quand vous passez devant sa vitrine.",
+				"post_credit": "« Valcorne, 14 octobre, 08h00. Rendement optimal. Aucun sentiment détecté. »",
+				"fluctuating": false
+			}
+		else:
+			return {
+				"ending_code": "FIN_D_BREAK",
+				"accent": Color(0.95, 0.35, 0.38),
+				"title": "FIN D — LE 15 OCTOBRE CYNIQUE (ROUTE FROIDE)",
+				"deaths_label": "Trajectoire brisée : entre 45 000 et 180 000 morts potentielles — la ville avance dans la méfiance.",
+				"saved_label": "La boucle est cassée, mais ceux que vous avez trahis (%d sacrifices) ne vous pardonneront jamais." % sacrificed.size(),
+				"moral_note": "Sacrifices commis : %d | Leviers : %d/3 | Léo, Henri et Kael ferment leurs volets au lever du jour." % [sacrificed.size(), levers],
+				"protagonist": "Le 15 octobre se lève sous un ciel gris fer. Vous êtes libre — et totalement seul sur l'Esplanade.",
+				"post_credit": "« Valcorne, 15 octobre, 08h00. Le temps reprend. La confiance, non. »",
+				"fluctuating": true
+			}
+
+	# FIN C — VRAIE FIN SECRÈTE (LE 15 OCTOBRE PRÉPARÉ)
+	if choice_break and sacrificed.is_empty() and levers >= 3 and civilians >= 4 and (awakened >= 3 or moments >= 4):
+		return {
+			"ending_code": "FIN_C_TRUE",
+			"accent": Color(0.45, 0.96, 0.72),
+			"title": "★ VRAIE FIN — LE 15 OCTOBRE PRÉPARÉ",
+			"deaths_label": "Guerre préventive désamorcée : 0 victime militaire. L'avenir reste mortel, fragile — et profondément humain.",
+			"saved_label": "2 400 000 habitants entrent dans le 15 octobre lucides, solidaires et libres de grandir (+1,2 M de naissances futures).",
+			"moral_note": "0 sacrifice | Leviers désamorcés : %d/3 | Civils protégés : %d/4 | Moments humains : %d/6 | Citoyens éveillés : %d" % [levers, civilians, moments, awakened],
+			"protagonist": "Le Veilleur sourit enfin et s'efface dans l'aube. Chez Henri, une nouvelle encoche au crayon marque 1m15. Léo vous attend pour la soupe aux poireaux, et la Une de Claire titre : « NOUS AVONS FAIT UNE ERREUR. »",
+			"post_credit": "« Valcorne, mercredi 15 octobre, 08h01. Pour la première fois, le café a le goût de demain. »",
+			"fluctuating": false
+		}
 
 	if not choice_break:
 		# FIN A — MAINTENIR LA BOUCLE (chiffres figés, propres, horodatés)
 		return {
 			"ending_code": "FIN_A",
+			"accent": Color(0.96, 0.85, 0.50),
 			"title": "FIN A — MAINTENIR LA BOUCLE",
 			"deaths_label": "0 mort définitive enregistrée (18 400 victimes réinitialisées chaque matin à 08h00).",
 			"saved_label": "2 400 000 habitants de Valcorne protégés d'une guerre irréversible. Mais : 0 naissance future.",
-			"moral_note": "Sacrifices mémorisés par le nouveau Gardien : %d | PNJ éveillés à contenir : %d" % [sacrificed.size(), awakened],
-			"protagonist": "Le Veilleur disparaît. À 08h00, c'est vous qui portez le registre gris sur l'Esplanade.",
+			"moral_note": "Sacrifices mémorisés : %d | Moments humains : %d/6 | PNJ éveillés à contenir : %d" % [sacrificed.size(), moments, awakened],
+			"protagonist": "Le Veilleur disparaît, soulagé. À 08h00, c'est vous qui portez le registre gris sur l'Esplanade. Henri vous tend votre tasse — vous connaissez déjà chaque mot qu'il va prononcer.",
 			"post_credit": "« Valcorne, 14 octobre, 08h00. Tout est en ordre. »",
 			"fluctuating": false
 		}
 	else:
 		# FIN B — BRISER LA BOUCLE (fourchettes instables)
-		var min_deaths := maxi(1200, 12000 - levers * 3000 - awakened * 800)
+		var min_deaths := maxi(1200, 12000 - levers * 3000 - awakened * 800 - moments * 400)
 		var max_deaths := maxi(min_deaths + 5000, 240000 - levers * 55000 - civilians * 15000)
-		var min_saved := 140000 + civilians * 28000 + levers * 22000
+		var min_saved := 140000 + civilians * 28000 + levers * 22000 + moments * 10000
 		var max_saved := min_saved + 185000 + awakened * 18000
 		return {
 			"ending_code": "FIN_B",
-			"title": "FIN B — BRISER LA BOUCLE",
+			"accent": Color(0.68, 0.88, 1.0),
+			"title": "FIN B — BRISER LA BOUCLE (L'INCONNU)",
 			"deaths_label": "Trajectoire non garantie : entre %d et %d morts potentielles sur 10 ans." % [min_deaths, max_deaths],
 			"saved_label": "Entre %d et %d vies potentiellement sauvées + ~1,1 M de naissances rendues possibles sur 25 ans." % [min_saved, max_saved],
-			"moral_note": "Leviers diplomatiques désamorcés : %d/3 | Civils protégés : %d/4 | Fractures morales : %d" % [levers, civilians, sacrificed.size()],
-			"protagonist": "Le 15 octobre se lève sous un ciel d'une couleur inédite. Aucun horaire n'est inscrit dans votre Carnet.",
+			"moral_note": "Leviers diplomatiques : %d/3 | Civils protégés : %d/4 | Moments humains : %d/6 | Fractures morales : %d" % [levers, civilians, moments, sacrificed.size()],
+			"protagonist": "Le 15 octobre se lève sous un ciel d'une couleur inédite. Aucun horaire n'est inscrit dans votre Carnet — et pour la première fois, vous n'avez aucune idée de ce qui va arriver à 08h05.",
 			"post_credit": "« Valcorne, 15 octobre, 08h00. Aucune archive trouvée pour cette date. »",
 			"fluctuating": true
 		}
@@ -340,6 +422,7 @@ func save_game(slot: int = -1) -> void:
 		"corrector_countermeasures": corrector_countermeasures,
 		"bakery_coffee_streak": bakery_coffee_streak,
 		"moral_ledger": moral_ledger,
+		"shared_human_moments": shared_human_moments,
 		"anomaly_tier": anomaly_tier,
 		"puzzles_solved": PuzzleGraph.solved_puzzles.keys() if PuzzleGraph else [],
 		"puzzles_discovered": PuzzleGraph.discovered_puzzles.keys() if PuzzleGraph else [],
@@ -379,6 +462,7 @@ func load_game(slot: int = -1) -> void:
 	var saved_moral: Dictionary = parsed.get("moral_ledger", {})
 	for k in saved_moral.keys():
 		moral_ledger[k] = saved_moral[k]
+	shared_human_moments = parsed.get("shared_human_moments", {})
 	anomaly_tier = int(parsed.get("anomaly_tier", 0))
 	_pending_save_data = parsed
 
@@ -408,6 +492,7 @@ func reset_full_save(delete_file: bool = true) -> void:
 		"diplomatic_levers_defused": 0,
 		"civilians_protected": 0
 	}
+	shared_human_moments.clear()
 	anomaly_tier = 0
 	cycle_flags.clear()
 	if StoryManager:

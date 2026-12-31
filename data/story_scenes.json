@@ -255,6 +255,261 @@
           "text": "« Je ne vais pas t'attaquer. Je vais juste te rappeler comme ce matin est doux. Si tu veux briser le mécanisme, il faudra refuser cette paix — en sachant exactement ce que tu risques de perdre. »"
         }
       ]
+    },
+    "betrayal_leo": {
+      "title": "GARE CENTRALE — LE RACCOURCI DU DÉSERTEUR",
+      "shake": true,
+      "pages": [
+        {
+          "speaker": "Gendarme de la Gare",
+          "role": "Quai 4 — Intervention immédiate",
+          "accent": "#ff6b6b",
+          "voice_pitch": 0.78,
+          "text": "« Léo Marchand ! Signalement pour tentative de désertion. Posez votre sac et suivez-nous ! »"
+        },
+        {
+          "speaker": "Léo Marchand",
+          "role": "Quai 4 — Regard figé sur vous",
+          "sprite_path": "res://assets/sprites/characters/vigile_spritesheet.png",
+          "accent": "#e8b86d",
+          "voice_pitch": 1.12,
+          "text": "« Attendez... c'est vous qui les avez appelés ? Mais je vous ai rien fait ! Ma mère va croire que... Pourquoi vous me regardez comme si j'étais juste un meuble qu'on pousse ?! »"
+        },
+        {
+          "speaker": "Archiviste (Pensée)",
+          "role": "Faux Ordre (O11) obtenu — 0 minute dépensée",
+          "accent": "#ff4d4d",
+          "voice_pitch": 0.9,
+          "text": "Dans le tumulte, vous avez récupéré l'ordre de mobilisation en zéro minute. Quelle efficacité.\nÀ minuit, il oubliera les menottes. Mais vous... vous venez d'entendre une horloge grincer très fort au fond de votre crâne."
+        }
+      ]
+    },
+    "betrayal_henri": {
+      "title": "CAFÉ DU COIN — FERMETURE ADMINISTRATIVE",
+      "shake": true,
+      "pages": [
+        {
+          "speaker": "Inspecteur Sanitaire",
+          "role": "Ordre express du Ministère",
+          "accent": "#ff6b6b",
+          "voice_pitch": 0.85,
+          "text": "« Scellés immédiats sur le Café du Coin suite à un signalement anonyme d'archiviste ! Veuillez évacuer le comptoir ! »"
+        },
+        {
+          "speaker": "Henri (Patron du Café)",
+          "role": "Esplanade — Son torchon tombe au sol",
+          "sprite_path": "res://assets/sprites/characters/boulanger_spritesheet.png",
+          "accent": "#d49b4b",
+          "voice_pitch": 0.84,
+          "text": "« Un... un archiviste ? Mon ami, c'est pas vous qui avez fait ça, hein ? Je venais juste de vous mettre un croissant de côté... »"
+        },
+        {
+          "speaker": "Archiviste (Pensée)",
+          "role": "Laissez-passer obtenu — 0 minute dépensée",
+          "accent": "#ff4d4d",
+          "voice_pitch": 0.9,
+          "text": "Armand Delcour vous glisse le badge avec un clin d'œil complice : « Voyez comme on s'entend bien quand on devient pragmatique. »\nLe café refroidit sur le trottoir."
+        }
+      ]
+    },
+    "betrayal_kael": {
+      "title": "ARCHIVES NATIONALES — ABANDON DE POSTE",
+      "shake": true,
+      "pages": [
+        {
+          "speaker": "Sébastien Kael (Vigile / Archives)",
+          "role": "Loge — Il pose doucement ses clés",
+          "sprite_path": "res://assets/sprites/characters/vigile_spritesheet.png",
+          "accent": "#5aa873",
+          "voice_pitch": 0.76,
+          "text": "« Suspendu sans solde pour une grille de mots croisés. Trente ans de maison. Et c'est vous qui avez signé la note de service... »"
+        },
+        {
+          "speaker": "Sébastien Kael (Vigile / Archives)",
+          "role": "Un silence lourd",
+          "sprite_path": "res://assets/sprites/characters/vigile_spritesheet.png",
+          "accent": "#5aa873",
+          "voice_pitch": 0.76,
+          "text": "« Prenez le Passe-Partout. Vous avez gagné quinze minutes. J'espère vraiment que votre 15 octobre sera meilleur que l'homme que vous êtes en train de devenir. »"
+        }
+      ]
+    },
+    "moment_henri_1m14": {
+      "title": "CAFÉ DU COIN — L'ENCOCHE D'1m14",
+      "pages": [
+        {
+          "speaker": "Henri (Patron du Café)",
+          "role": "Derrière le comptoir — Pause rare",
+          "sprite_path": "res://assets/sprites/characters/boulanger_spritesheet.png",
+          "accent": "#d49b4b",
+          "voice_pitch": 0.88,
+          "text": "« Vous voulez rire ? Ce matin, mon petit Tom a voulu faire un gâteau au chocolat avant l'école. Il a confondu la farine et le sel fin. Un vrai crime contre la pâtisserie valcornaise ! »"
+        },
+        {
+          "speaker": "Henri (Patron du Café)",
+          "role": "Il sourit, puis baisse la voix",
+          "sprite_path": "res://assets/sprites/characters/boulanger_spritesheet.png",
+          "accent": "#d49b4b",
+          "voice_pitch": 0.86,
+          "text": "« Et juste avant de partir, je l'ai adossé au mur de la cuisine pour marquer sa taille au crayon. 1 mètre 14. C'est bête... j'avais envie qu'il reste petit pour toujours. Mais aujourd'hui, rien que d'imaginer qu'il ne passe jamais à 1m15, ça me glace le sang. »"
+        },
+        {
+          "speaker": "Archiviste (Pensée)",
+          "role": "Moment gravé dans le Carnet",
+          "accent": "#6ee08e",
+          "voice_pitch": 1.0,
+          "text": "Henri vous offre un croissant encore tiède. Pour la première fois depuis le début de ce mardi sans fin, le café a vraiment du goût."
+        }
+      ]
+    },
+    "moment_leo_pulls": {
+      "title": "GARE CENTRALE — LES DEUX PULLS DE LA MÈRE DE LÉO",
+      "pages": [
+        {
+          "speaker": "Léo Marchand",
+          "role": "Il sort un pull moutarde hideux de son sac",
+          "sprite_path": "res://assets/sprites/characters/vigile_spritesheet.png",
+          "accent": "#e8b86d",
+          "voice_pitch": 1.18,
+          "text": "« Regardez ça ! Ma mère a tricoté un col roulé couleur purée de pois pour 'impressionner l'ennemi'. Si les soldats d'en face me voient avec ça, ils signent la paix par pitié ! »"
+        },
+        {
+          "speaker": "Léo Marchand",
+          "role": "Son rire s'éteint doucement",
+          "sprite_path": "res://assets/sprites/characters/vigile_spritesheet.png",
+          "accent": "#e8b86d",
+          "voice_pitch": 1.1,
+          "text": "« En vrai... elle a passé la nuit dessus pour ne pas pleurer. Promettez-moi un truc idiot : si ce train ne part pas aujourd'hui, vous viendrez goûter sa soupe aux poireaux ? Elle est presque aussi moche que le pull, mais elle tient chaud. »"
+        },
+        {
+          "speaker": "Archiviste (Pensée)",
+          "role": "Promesse notée dans la marge",
+          "accent": "#6ee08e",
+          "voice_pitch": 1.0,
+          "text": "« Promis, Léo. » Vous écrivez 'Soupe aux poireaux — 15 octobre ?' au bas de votre Carnet."
+        }
+      ]
+    },
+    "moment_kael_croises": {
+      "title": "ARCHIVES — LE 7 HORIZONTAL IMPOSSIBLE",
+      "pages": [
+        {
+          "speaker": "Sébastien Kael (Vigile / Archives)",
+          "role": "Crayon mâchonné entre les dents",
+          "sprite_path": "res://assets/sprites/characters/vigile_spritesheet.png",
+          "accent": "#5aa873",
+          "voice_pitch": 0.84,
+          "text": "« Ah, vous tombez bien ! Aidez-moi sur le 7 horizontal : 'Machine qui ajourne même sa propre fin', en 8 lettres. J'ai essayé PARLEMENT, mais il manque une case ! »"
+        },
+        {
+          "speaker": "Archiviste (Pensée)",
+          "role": "Vous regardez sa grille par-dessus son épaule",
+          "accent": "#f4d35e",
+          "voice_pitch": 1.0,
+          "text": "« V - A - L - C - O - R - N - E. Huit lettres, Sébastien. »"
+        },
+        {
+          "speaker": "Sébastien Kael (Vigile / Archives)",
+          "role": "Il éclate d'un rire sec, presque tendre",
+          "sprite_path": "res://assets/sprites/characters/vigile_spritesheet.png",
+          "accent": "#5aa873",
+          "voice_pitch": 0.82,
+          "text": "« ... Eh ben. Ça rentre pile-poil. Vous savez, collègue, on se moque de mes grilles, mais c'est le seul endroit de cette ville où chaque problème a vraiment une solution propre. »"
+        }
+      ]
+    },
+    "moment_directeur_tampon": {
+      "title": "PALAIS — L'ACCORDÉONISTE DE 1979",
+      "pages": [
+        {
+          "speaker": "Directeur du Protocole",
+          "role": "Il regarde ses mains vides avec stupeur",
+          "sprite_path": "res://assets/sprites/characters/directeur_spritesheet.png",
+          "accent": "#7b68a6",
+          "voice_pitch": 0.96,
+          "text": "« Ce que je ferais sans mon tampon ? Quelle question anticonstitutionnelle ! ... Enfin... En 1979, avant le concours de la fonction publique, je jouais de l'accordéon dans les guinguettes du port. »"
+        },
+        {
+          "speaker": "Directeur du Protocole",
+          "role": "Il toussote et redresse sa cravate",
+          "sprite_path": "res://assets/sprites/characters/directeur_spritesheet.png",
+          "accent": "#7b68a6",
+          "voice_pitch": 0.94,
+          "text": "« Mon père m'a dit que la musique ne résistait pas aux audits. Alors j'ai appris à tamponner en mesure. Un-deux-trois, Ajourné. Un-deux-trois, Validé. ... Ne consignez pas cela au procès-verbal, je vous en prie. »"
+        }
+      ]
+    },
+    "moment_claire_une": {
+      "title": "TOUR DE PRESSE — L'ARTICLE DANS LE TIROIR",
+      "pages": [
+        {
+          "speaker": "Claire Moreau",
+          "role": "Elle allume sa lampe de bureau",
+          "sprite_path": "res://assets/sprites/characters/directeur_spritesheet.png",
+          "accent": "#e07a5f",
+          "voice_pitch": 1.2,
+          "text": "« Tu crois que j'aime imprimer 'PANIQUE À LA FRONTIÈRE' en police 72 ? Il y a dix ans, j'ai écrit six pages sur une petite école sauvée par des boulangers et des cheminots. Le patron m'a dit que l'espoir ne vendait pas au kiosque. »"
+        },
+        {
+          "speaker": "Claire Moreau",
+          "role": "Un sourire rare, sans cynisme",
+          "sprite_path": "res://assets/sprites/characters/directeur_spritesheet.png",
+          "accent": "#e07a5f",
+          "voice_pitch": 1.22,
+          "text": "« J'ai gardé les épreuves au fond de mon tiroir. Le jour où on sort de ce cirque, je la publie en première page. Tant pis si on n'en vend que deux exemplaires : un pour Henri, et un pour toi. »"
+        }
+      ]
+    },
+    "moment_vane_oies": {
+      "title": "ÉTAT-MAJOR — LE BANC D'OIES SAUVAGES",
+      "pages": [
+        {
+          "speaker": "Général Hector Vane",
+          "role": "Il vérifie que personne n'écoute",
+          "sprite_path": "res://assets/sprites/characters/general_spritesheet.png",
+          "accent": "#c94a4a",
+          "voice_pitch": 0.74,
+          "text": "« Très bien, puisque vous insistez ! Oui, l'écho radar de 06h12 se déplaçait en V à 65 km/h en klaxonnant vers le sud ! Ce sont des oies bernaches ! Des oies, archiviste ! »"
+        },
+        {
+          "speaker": "Général Hector Vane",
+          "role": "Ses épaules s'affaissent d'un coup",
+          "sprite_path": "res://assets/sprites/characters/general_spritesheet.png",
+          "accent": "#c94a4a",
+          "voice_pitch": 0.7,
+          "text": "« Vous savez ce qu'on devient dans ce pays quand on avoue qu'on a mobilisé trois divisions contre des oies ? Une blague. J'ai passé quarante ans à avoir peur d'être une blague... au point d'en devenir une tragédie. »"
+        }
+      ]
+    },
+    "guardian_cold_trial": {
+      "title": "LA SALLE DES HORLOGES — LE TRIBUNAL DE L'ARCHIVISTE FROID",
+      "shake": true,
+      "pages": [
+        {
+          "speaker": "Le Veilleur (Gardien du Temps)",
+          "role": "Il referme lentement son registre — Regard glacé",
+          "sprite_path": "res://assets/sprites/characters/gardien_spritesheet.png",
+          "accent": "#ff595e",
+          "voice_pitch": 0.5,
+          "text": "« Arrête-toi là. Ne sors même pas ton Carnet. Je n'ai aucune envie de te montrer mes souvenirs doux. »"
+        },
+        {
+          "speaker": "Le Veilleur (Gardien du Temps)",
+          "role": "Sacrifices enregistrés : {sacrifices}",
+          "sprite_path": "res://assets/sprites/characters/gardien_spritesheet.png",
+          "accent": "#ff595e",
+          "voice_pitch": 0.5,
+          "text": "« Tu as vendu {sacrifices} personnes qui te faisaient confiance juste pour gagner quelques minutes sur une horloge qui recommence de toute façon. Tu les as regardés comme des lignes de code réinitialisables. »"
+        },
+        {
+          "speaker": "Le Veilleur (Gardien du Temps)",
+          "role": "Un silence terrible remplit la salle",
+          "sprite_path": "res://assets/sprites/characters/gardien_spritesheet.png",
+          "accent": "#ff595e",
+          "voice_pitch": 0.5,
+          "text": "« Delcour sacrifiait Valcorne pour son budget. Toi, tu les as sacrifiés pour ton confort. Alors choisis maintenant — que tu maintiennes la boucle ou que tu la brises, le monstre dans cette pièce n'est plus le temps. »"
+        }
+      ]
     }
   }
 }

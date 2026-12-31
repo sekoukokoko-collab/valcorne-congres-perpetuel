@@ -18,6 +18,9 @@ var duel_arena: DuelArenaUI
 var reset_overlay: LoopResetOverlay
 var pause_menu: PauseMenuUI
 var title_screen: TitleScreenUI
+var fade_rect: ColorRect
+var fade_label: Label
+var is_transitioning: bool = false
 
 var active_district_node: Node = null
 
@@ -56,6 +59,24 @@ func _setup_ui() -> void:
 
 	title_screen = TitleScreenUI.new()
 	ui_layer.add_child(title_screen)
+
+	fade_rect = ColorRect.new()
+	fade_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fade_rect.color = Color(0.02, 0.02, 0.05, 0.0)
+	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui_layer.add_child(fade_rect)
+
+	fade_label = Label.new()
+	fade_label.set_anchors_preset(Control.PRESET_CENTER)
+	fade_label.offset_left = -340
+	fade_label.offset_right = 340
+	fade_label.offset_top = -24
+	fade_label.offset_bottom = 24
+	fade_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	fade_label.add_theme_font_size_override("font_size", 24)
+	fade_label.modulate = Color(0.96, 0.85, 0.50, 0.0)
+	fade_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui_layer.add_child(fade_label)
 
 	hud.notebook_requested.connect(func():
 		if not is_modal_open():
@@ -158,9 +179,26 @@ func _on_puzzle_modal_requested(puzzle_id: String, challenge_config: Dictionary)
 
 
 func _on_district_change_requested(district_id: String) -> void:
+	if is_transitioning:
+		return
+	is_transitioning = true
 	if AudioManager:
 		AudioManager.play_sfx("metro")
+	var d := DialogueManager.get_district(district_id) if DialogueManager else {}
+	fade_label.text = "%s  —  %s" % [str(d.get("name", district_id)).to_upper(), TimeManager.get_time_string() if TimeManager else "08h00"]
+	var tw := create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(fade_rect, "color:a", 1.0, 0.25)
+	tw.tween_property(fade_label, "modulate:a", 1.0, 0.22)
+	await tw.finished
 	_load_district(district_id)
+	await get_tree().create_timer(0.18).timeout
+	var tw_out := create_tween()
+	tw_out.set_parallel(true)
+	tw_out.tween_property(fade_rect, "color:a", 0.0, 0.35)
+	tw_out.tween_property(fade_label, "modulate:a", 0.0, 0.30)
+	await tw_out.finished
+	is_transitioning = false
 
 
 func open_metro_map() -> void:

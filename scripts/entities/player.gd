@@ -12,12 +12,15 @@ var tex_right: Texture2D = preload("res://assets/sprites/characters/archiviste_r
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var interact_area: Area2D = $InteractArea
 @onready var prompt_label: Label = $PromptLabel
+@onready var camera: Camera2D = get_node_or_null("Camera2D")
 
 var facing: String = "down"
 var walk_bob_time: float = 0.0
 var footstep_timer: float = 0.0
 var movement_locked: bool = false
 var current_target: Node = null
+var shake_intensity: float = 0.0
+var shake_timer: float = 0.0
 
 
 func _ready() -> void:
@@ -25,6 +28,27 @@ func _ready() -> void:
 		sprite.texture = tex_down
 	if prompt_label:
 		prompt_label.visible = false
+	if camera:
+		camera.limit_left = -760
+		camera.limit_right = 760
+		camera.limit_top = -460
+		camera.limit_bottom = 460
+	if GameState and GameState.has_signal("screen_shake_requested"):
+		GameState.screen_shake_requested.connect(_on_screen_shake)
+
+
+func _on_screen_shake(intensity: float, duration: float) -> void:
+	shake_intensity = maxf(shake_intensity, intensity)
+	shake_timer = maxf(shake_timer, duration)
+
+
+func _process(delta: float) -> void:
+	if camera and shake_timer > 0.0:
+		shake_timer -= delta
+		camera.offset = Vector2(randf_range(-shake_intensity, shake_intensity), randf_range(-shake_intensity, shake_intensity))
+		if shake_timer <= 0.0:
+			camera.offset = Vector2.ZERO
+			shake_intensity = 0.0
 
 
 func _physics_process(delta: float) -> void:

@@ -322,11 +322,19 @@ func _refresh_moral() -> void:
 	txt += "\n[b][color=#c285ff]ESCALADE SURNATURELLE & CONTRE-MESURES :[/color][/b]\n"
 	txt += "• Palier d'anomalie actuel : [b]%d / 4[/b]\n" % GameState.anomaly_tier
 	txt += "• Contre-mesure Kiosque : %s\n" % ("ACTIVE" if GameState.corrector_countermeasures.get("kiosk_countermeasure") else "Inactive")
+	txt += "• Contre-mesure Table Café : %s\n" % ("ACTIVE" if GameState.corrector_countermeasures.get("cafe_table_blocked") else "Inactive")
+	txt += "• Contre-mesure Stagiaire Presse : %s\n" % ("ACTIVE" if GameState.corrector_countermeasures.get("press_intern_planted") else "Inactive")
 	txt += "• Horloges figées observées : %d\n" % int(GameState.corrector_countermeasures.get("clock_freeze_observed", 0))
 
-	txt += "\n[b][color=#ff6666]JOURNAL MORAL (Lu par le Gardien du Temps) :[/color][/b]\n"
+	txt += "\n[b][color=#ff6666]JOURNAL MORAL (Lu par le Veilleur) :[/color][/b]\n"
 	txt += "• Leviers diplomatiques désamorcés : %d / 3\n" % int(GameState.moral_ledger.get("diplomatic_levers_defused", 0))
 	txt += "• Civils protégés : %d / 4\n" % int(GameState.moral_ledger.get("civilians_protected", 0))
+	txt += "• Moments humains partagés : %d / 6\n" % GameState.get_human_moment_count()
 	var sacs: Array = GameState.moral_ledger.get("npcs_sacrificed", [])
-	txt += "• Sacrifices moraux : %d\n" % sacs.size()
+	txt += "• Sacrifices / trahisons : %d" % sacs.size()
+	if sacs.size() >= 2:
+		txt += "  [color=#ff595e](Route Froide active)[/color]"
+	elif sacs.is_empty() and GameState.get_human_moment_count() >= 4:
+		txt += "  [color=#6ee08e](Chemin de la Vraie Fin ouvert)[/color]"
+	txt += "\n"
 	moral_label.text = txt

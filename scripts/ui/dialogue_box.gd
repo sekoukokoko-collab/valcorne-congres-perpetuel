@@ -21,6 +21,10 @@ var last_blip_char: int = -1
 var current_pages: Array = []
 var current_page_idx: int = 0
 var current_choices: Array = []
+var box_style: StyleBoxFlat
+var box_shake_timer: float = 0.0
+var base_offset_left: float = 36.0
+var base_offset_right: float = -36.0
 
 
 func _ready() -> void:
@@ -39,13 +43,13 @@ func _build_ui() -> void:
 	offset_top = -275
 	offset_bottom = -18
 
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.06, 0.07, 0.11, 0.96)
-	style.border_color = Color(0.86, 0.78, 0.54, 0.95)
-	style.set_border_width_all(3)
-	style.set_corner_radius_all(6)
-	style.set_content_margin_all(14)
-	add_theme_stylebox_override("panel", style)
+	box_style = StyleBoxFlat.new()
+	box_style.bg_color = Color(0.06, 0.07, 0.11, 0.96)
+	box_style.border_color = Color(0.86, 0.78, 0.54, 0.95)
+	box_style.set_border_width_all(3)
+	box_style.set_corner_radius_all(6)
+	box_style.set_content_margin_all(14)
+	add_theme_stylebox_override("panel", box_style)
 
 	var main_h := HBoxContainer.new()
 	main_h.add_theme_constant_override("separation", 14)
@@ -151,17 +155,21 @@ func _on_dialogue_started(payload: Dictionary) -> void:
 	current_choices = payload.get("choices", [])
 	current_pages = payload.get("pages", [])
 	current_page_idx = 0
+	if bool(payload.get("shake", false)):
+		box_shake_timer = 0.35
 	if current_pages.size() > 0:
-		_show_page(current_pages[0], int(payload.get("residual_level", -1)))
+		_show_page(current_pages[0], int(payload.get("residual_level", -1)), str(payload.get("mood_override", "")))
 	else:
-		_show_page(payload, int(payload.get("residual_level", -1)))
+		_show_page(payload, int(payload.get("residual_level", -1)), str(payload.get("mood_override", "")))
 
 
-func _show_page(page: Dictionary, residual_level: int) -> void:
+func _show_page(page: Dictionary, residual_level: int, mood_override: String = "") -> void:
 	speaker_label.text = str(page.get("speaker", "..."))
 	var accent_raw = page.get("accent", Color.WHITE)
 	var accent: Color = Color(accent_raw) if typeof(accent_raw) == TYPE_STRING else accent_raw
 	speaker_label.modulate = accent
+	if box_style:
+		box_style.border_color = Color(0.95, 0.38, 0.38, 0.98) if mood_override != "" else accent.lerp(Color(0.86, 0.78, 0.54), 0.45)
 	role_label.text = "  —  " + str(page.get("role", ""))
 	current_pitch = float(page.get("voice_pitch", 1.0))
 
@@ -179,11 +187,20 @@ func _show_page(page: Dictionary, residual_level: int) -> void:
 	else:
 		portrait_panel.visible = false
 
-	if residual_level >= 0 and GameState:
+	if mood_override != "":
+		memory_badge.text = "⚖ %s" % mood_override
+		memory_badge.modulate = Color(1.0, 0.45, 0.45)
+		memory_badge.visible = true
+		mood_label.text = mood_override
+		mood_label.modulate = Color(1.0, 0.50, 0.50)
+		mood_label.visible = portrait_panel.visible
+	elif residual_level >= 0 and GameState:
 		var mlabel := GameState.get_residual_label(residual_level)
 		memory_badge.text = "Mémoire : %d/5 (%s)" % [residual_level, mlabel]
+		memory_badge.modulate = Color(0.95, 0.68, 0.35)
 		memory_badge.visible = true
 		mood_label.text = mlabel
+		mood_label.modulate = Color(0.85, 0.80, 0.65)
 		mood_label.visible = portrait_panel.visible
 	else:
 		memory_badge.visible = false
@@ -204,8 +221,10 @@ func _show_page(page: Dictionary, residual_level: int) -> void:
 		next_btn.text = "▸ Suite (%d/%d)" % [current_page_idx + 1, current_pages.size()]
 		next_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		next_btn.pressed.connect(func():
+			if AudioManager and AudioManager.has_method("play_sfx"):
+				AudioManager.play_sfx("ui_click")
 			current_page_idx += 1
-			_show_page(current_pages[current_page_idx], residual_level)
+			_show_page(current_pages[current_page_idx], residual_level, mood_override)
 		)
 		choices_box.add_child(next_btn)
 	else:
@@ -217,6 +236,8 @@ func _show_page(page: Dictionary, residual_level: int) -> void:
 			btn.disabled = bool(choice.get("disabled", false))
 			var cb: Callable = choice.get("action", func(): pass)
 			btn.pressed.connect(func():
+				if AudioManager and AudioManager.has_method("play_sfx"):
+					AudioManager.play_sfx("ui_click")
 				visible = false
 				DialogueManager.end_dialogue()
 				if cb.is_valid():
@@ -231,6 +252,14 @@ func _on_dialogue_ended() -> void:
 
 
 func _process(delta: float) -> void:
+	if visible and box_shake_timer > 0.0:
+		box_shake_timer -= delta
+		var dx := randf_range(-6.0, 6.0)
+		offset_left = base_offset_left + dx
+		offset_right = base_offset_right + dx
+		if box_shake_timer <= 0.0:
+			offset_left = base_offset_left
+			offset_right = base_offset_right
 	if not visible or not is_typing:
 		return
 	visible_chars_f += delta * 58.0

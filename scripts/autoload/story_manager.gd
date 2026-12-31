@@ -83,6 +83,10 @@ func play_story_scene(scene_id: String, once_only: bool = true, on_finished: Cal
 		copy["text"] = _interpolate_text(str(copy.get("text", "")))
 		pages.append(copy)
 
+	var do_shake := bool(scene.get("shake", false))
+	if do_shake and GameState:
+		GameState.request_shake(9.0, 0.4)
+
 	DialogueManager.start_dialogue({
 		"speaker": pages[0].get("speaker", scene.get("title", "Valcorne")),
 		"role": pages[0].get("role", ""),
@@ -91,6 +95,7 @@ func play_story_scene(scene_id: String, once_only: bool = true, on_finished: Cal
 		"accent": Color(pages[0].get("accent", "#f4d35e")),
 		"voice_pitch": float(pages[0].get("voice_pitch", 1.0)),
 		"residual_level": -1,
+		"shake": do_shake,
 		"pages": pages,
 		"text": pages[0].get("text", ""),
 		"choices": [
@@ -117,24 +122,34 @@ func play_loop_intro(loop_num: int) -> void:
 
 func _on_milestone_reached(milestone_id: String, _headline: String) -> void:
 	if milestone_id == "war_vote_2230":
+		if GameState:
+			GameState.request_shake(7.0, 0.45)
 		play_story_scene("milestone_war_vote_2230", false)
 	elif milestone_id == "sirens_2345":
 		if AudioManager and AudioManager.has_method("play_sfx"):
 			AudioManager.play_sfx("siren")
+		if GameState:
+			GameState.request_shake(14.0, 0.85)
 		play_story_scene("milestone_sirens_2345", false)
 
 
 func _on_puzzle_solved(puzzle_id: String, _data: Dictionary) -> void:
 	if puzzle_id == "H14":
+		if GameState:
+			GameState.request_shake(10.0, 0.5)
 		call_deferred("play_story_scene", "revelation_cycle_0", true)
 	elif puzzle_id == "H09":
 		call_deferred("play_story_scene", "awakening_henri_leo", true)
 	elif puzzle_id == "H02":
+		if GameState:
+			GameState.request_shake(8.0, 0.4)
 		call_deferred("play_story_scene", "first_sacrifice_echo", true)
 
 
 func _on_verrou_unlocked(_verrou_id: String, _path_label: String) -> void:
 	if PuzzleGraph and PuzzleGraph.are_all_verrous_unlocked():
+		if GameState:
+			GameState.request_shake(9.0, 0.5)
 		call_deferred("play_story_scene", "all_verrous_open", true)
 
 
