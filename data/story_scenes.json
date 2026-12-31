@@ -1,0 +1,260 @@
+{
+  "scenes": {
+    "intro_loop_1": {
+      "title": "VALCORNE — MARDI 14 OCTOBRE, 08h00 (BOUCLE 1)",
+      "pages": [
+        {
+          "speaker": "Radio Nationale de Valcorne",
+          "role": "Haut-parleur de l'Esplanade — 08h00:00",
+          "accent": "#8ecae6",
+          "voice_pitch": 1.12,
+          "text": "« Biiip— Il est huit heures exactes sur Valcorne ! Le soleil est radieux, le café est chaud, et le Ministère de la Défense signale un tout petit incident radar à la frontière nord. Le Parlement votera ce soir à 22h30 une mesure de sécurité préventive parfaitement routinière ! »"
+        },
+        {
+          "speaker": "Archiviste (Pensée)",
+          "role": "Esplanade Centrale — 2 400 000 habitants",
+          "accent": "#f4d35e",
+          "voice_pitch": 1.0,
+          "text": "« Parfaitement routinière. » Chaque fois qu'un ministre prononce ce mot, quelqu'un quelque part commande des cercueils en gros.\nDevant le Café du Coin, Henri essuie le même verre avec un sourire trop sincère pour ce pays. Sur le banc, un gamin en manteau trop grand regarde déjà l'heure."
+        },
+        {
+          "speaker": "Archiviste (Pensée)",
+          "role": "Carnet de Persistance (O01) & Montre à Décalage (O02)",
+          "accent": "#f4d35e",
+          "voice_pitch": 1.0,
+          "text": "Dans ma poche, ma montre bat à contretemps, et mon carnet sent la poussière d'une journée que je n'ai pas encore vécue.\nFaisons notre travail d'archiviste : un café chez Henri, un coup d'œil au Kiosque, puis le Métro vers le Palais. ([Tab] Carnet • [M] Métro • [Échap] Pause)"
+        }
+      ]
+    },
+    "intro_loop_2": {
+      "title": "BOUCLE 2 — LE GLISSEMENT (14 OCTOBRE, 08h00)",
+      "pages": [
+        {
+          "speaker": "Archiviste (Pensée)",
+          "role": "Réveil brutal — 08h00:00",
+          "accent": "#f4d35e",
+          "voice_pitch": 1.0,
+          "text": "L'odeur de cendre a disparu en une fraction de seconde. Mes poumons attendaient encore la fumée de la Gare Centrale, et ils avalent de l'air frais d'octobre.\nLa radio crachote le même jingle joyeux. Henri essuie exactement le même verre. Comme si 18 400 morts n'avaient été qu'une faute de frappe."
+        },
+        {
+          "speaker": "Archiviste (Pensée)",
+          "role": "Carnet de Persistance — INTACT",
+          "accent": "#6ee08e",
+          "voice_pitch": 1.0,
+          "text": "Mais mon Carnet se souvient. Et attendez...\nRegardez la grande bannière du Congrès. Hier, elle criait « RÉVOLUTION & SÉCURITÉ ». Aujourd'hui, la peinture a légèrement bavé : le mot glisse.\nCette journée n'est pas un miracle. C'est un disque rayé — et à chaque tour, le sillon s'use."
+        }
+      ]
+    },
+    "intro_loop_3": {
+      "title": "BOUCLE 3 — LE SYSTÈME IMMUNITAIRE (14 OCTOBRE, 08h00)",
+      "pages": [
+        {
+          "speaker": "M. Vermeer (Le Correcteur)",
+          "role": "Imperméable gris — Aucune ombre au sol",
+          "sprite_path": "res://assets/sprites/characters/correcteur_down.png",
+          "is_single_sprite": true,
+          "accent": "#c285ff",
+          "voice_pitch": 0.62,
+          "text": "« Bonjour, Archiviste. Quelle belle matinée n'est-ce pas ? Vous avez déplacé trois dossiers, retardé un journal et troublé un vigile hier. C'est... très créatif. Mais inutile. »"
+        },
+        {
+          "speaker": "M. Vermeer (Le Correcteur)",
+          "role": "Commission de Stabilité",
+          "sprite_path": "res://assets/sprites/characters/correcteur_down.png",
+          "is_single_sprite": true,
+          "accent": "#c285ff",
+          "voice_pitch": 0.62,
+          "text": "« Permettez-moi un conseil d'ami : buvez votre café, admirez l'architecture, et laissez le 14 octobre faire son travail. Les gens sont tellement plus paisibles quand on ne les réveille pas. »"
+        },
+        {
+          "speaker": "Archiviste (Pensée)",
+          "role": "Anomalie surnaturelle confirmée",
+          "accent": "#c285ff",
+          "voice_pitch": 1.0,
+          "text": "Il n'a pas cligné des yeux une seule fois. Et sous ses chaussures cirées, le pavé est nu : pas d'ombre.\nLe temps a une police. Et elle vient de noter mon nom."
+        }
+      ]
+    },
+    "intro_loop_4": {
+      "title": "BOUCLE 4 — L'ÉCHO DES VIVANTS (14 OCTOBRE, 08h00)",
+      "pages": [
+        {
+          "speaker": "Henri (Patron du Café)",
+          "role": "Derrière le comptoir — Main tremblante",
+          "sprite_path": "res://assets/sprites/characters/boulanger_spritesheet.png",
+          "accent": "#d49b4b",
+          "voice_pitch": 0.88,
+          "text": "« Dites, l'archiviste... question idiote. Ce matin j'ai mesuré mon petit sur le chambranle de la cuisine. Il faisait 1 mètre 14. Je pourrais jurer que je lui ai fait la même encoche... mille fois. »"
+        },
+        {
+          "speaker": "Archiviste (Pensée)",
+          "role": "Mémoire Résiduelle en hausse",
+          "accent": "#f4d35e",
+          "voice_pitch": 1.0,
+          "text": "Ce ne sont pas des pions. Même effacés à minuit, quelque chose en eux s'accroche au bord du lit.\nChaque raccourci que je prends dans cette boucle a un témoin invisible."
+        }
+      ]
+    },
+    "milestone_war_vote_2230": {
+      "title": "22h30 — L'OVATION DE 89 %",
+      "pages": [
+        {
+          "speaker": "Haut-parleurs de Valcorne",
+          "role": "Palais Législatif — Direct intégral",
+          "accent": "#ff6b6b",
+          "voice_pitch": 0.85,
+          "text": "« L'Assemblée adopte l'Opération de Fermeté Préventive à 89 % ! Tonnerre d'applaudissements ! Le Général Vane salue le courage historique de la nation, tandis que le Ministre Delcour évoque un budget 'parfaitement soutenable' ! »"
+        },
+        {
+          "speaker": "Archiviste (Pensée)",
+          "role": "22h30 — Plus qu'1h15 avant les sirènes",
+          "accent": "#f4d35e",
+          "voice_pitch": 1.0,
+          "text": "Ils applaudissent si fort qu'on n'entend presque pas les vitres trembler.\nUne erreur radar qu'un général refuse d'admettre. Un trou comptable qu'un ministre cache sous des drapeaux. Et 2,4 millions de gens qui rangent leurs assiettes sans savoir qu'ils n'auront pas de mercredi."
+        }
+      ]
+    },
+    "milestone_sirens_2345": {
+      "title": "23h45 — LE CIEL DE VALCORNE",
+      "pages": [
+        {
+          "speaker": "Sirènes de la Capitale",
+          "role": "ALERTE ROUGE — Tous quartiers",
+          "accent": "#ff4d4d",
+          "voice_pitch": 0.58,
+          "text": "« —————— ALERTE CIVILE —————— Premières frappes confirmées sur la Gare Centrale et la ceinture industrielle. Ceci n'est pas un exercice. Gagnez les abris immédiatement. »"
+        },
+        {
+          "speaker": "Archiviste (Pensée)",
+          "role": "23h45 — L'onde bleue s'allume",
+          "accent": "#c285ff",
+          "voice_pitch": 1.0,
+          "text": "Au sommet de la Tour de Presse, les antennes bourdonnent d'une lumière bleu glacial — pas une arme, un rembobinage.\nDans quinze minutes, le monde va se refermer comme une paupière. Sauf ce que j'ai gravé dans mon Carnet."
+        }
+      ]
+    },
+    "first_sacrifice_echo": {
+      "title": "LE POIDS D'UN RACCOURCI",
+      "pages": [
+        {
+          "speaker": "Archiviste (Pensée)",
+          "role": "Un froid étrange dans la nuque",
+          "accent": "#ff6b6b",
+          "voice_pitch": 0.92,
+          "text": "« Ce n'est pas grave, la journée recommence à minuit. »\nJe viens vraiment de penser ça ?\nEn une seule phrase, je viens de parler exactement comme le Ministre Delcour. Quelque part derrière les murs du Palais, une horloge vient de noter mon choix à l'encre rouge."
+        }
+      ]
+    },
+    "awakening_henri_leo": {
+      "title": "DEUX MINUTES DE VÉRITÉ",
+      "pages": [
+        {
+          "speaker": "Henri (Patron du Café)",
+          "role": "Esplanade — Voix brisée",
+          "sprite_path": "res://assets/sprites/characters/boulanger_spritesheet.png",
+          "accent": "#d49b4b",
+          "voice_pitch": 0.88,
+          "text": "« Toi aussi, petit ? La sirène... puis le bruit sec d'une pendule géante ? Et soudain l'odeur du pain chaud à 8 heures pile ? »"
+        },
+        {
+          "speaker": "Léo Marchand",
+          "role": "Conscrit du train de 13h30",
+          "sprite_path": "res://assets/sprites/characters/vigile_spritesheet.png",
+          "accent": "#e8b86d",
+          "voice_pitch": 1.15,
+          "text": "« Oui... Et à chaque fois je fais le malin pour pas que ma mère pleure. Dites, l'archiviste... si on sort de ce mardi, promettez-moi qu'on ne se réveillera pas juste pour mourir en vrai ? »"
+        },
+        {
+          "speaker": "Archiviste (Pensée)",
+          "role": "Silence sur le pavé",
+          "accent": "#f4d35e",
+          "voice_pitch": 1.0,
+          "text": "Pendant deux minutes, ils se regardent comme deux survivants sur un radeau. Puis un passant en gris traverse la rue, et leurs yeux se voilent déjà.\nMais moi, je n'oublierai jamais cette question."
+        }
+      ]
+    },
+    "revelation_cycle_0": {
+      "title": "ARCHIVES PROFONDES — LA PAGE DU CYCLE 0",
+      "pages": [
+        {
+          "speaker": "Procès-verbal du Cycle 0 (O15)",
+          "role": "Feuillet jauni — Tampon de la Commission",
+          "accent": "#ffad5c",
+          "voice_pitch": 0.8,
+          "text": "« PROTOCOLE-00-VALCORNE : À 23h58 ce 14 octobre, les négociations ont échoué. Les frappes ont détruit 60 % du centre-ville. Dernier recours validé : verrouillage perpétuel de la journée du 14 octobre à 08h00. »"
+        },
+        {
+          "speaker": "Archiviste (Pensée)",
+          "role": "Révélation — Le sol se dérobe",
+          "accent": "#ff6b6b",
+          "voice_pitch": 1.0,
+          "text": "En bas de la page, sous la mention « ARCHIVISTE ZÉRO — OPÉRATEUR VOLONTAIRE », il y a une signature tremblante, tachée d'encre et de larmes.\nJe connais cette boucle sur le 'r'. Je connais ce trait final.\nC'est ma main. Ce n'est pas un tyran qui a enfermé Valcorne dans un mardi sans fin. C'est MOI... le soir où je n'ai pas supporté de les voir mourir."
+        }
+      ]
+    },
+    "all_verrous_open": {
+      "title": "LES TROIS VERROUS CÈDENT",
+      "pages": [
+        {
+          "speaker": "Horloges de Valcorne",
+          "role": "Hall Nord — Silence absolu",
+          "accent": "#c285ff",
+          "voice_pitch": 0.65,
+          "text": "Un déclic sourd traverse les murs du Palais Législatif. Dans toute la ville, les pendules hésitent d'une seconde. La Porte Nord, invisible jusqu'ici, s'entrouvre sur une lumière dorée et immobile."
+        },
+        {
+          "speaker": "Archiviste (Pensée)",
+          "role": "Dernier seuil — La Salle des Horloges",
+          "accent": "#f4d35e",
+          "voice_pitch": 1.0,
+          "text": "Derrière cette porte m'attend celui qui tient les aiguilles depuis 4 812 matins.\nCelui que j'étais avant d'oublier pourquoi j'avais peur du 15 octobre."
+        }
+      ]
+    },
+    "guardian_plea": {
+      "title": "LA SALLE DES HORLOGES — LE PROCÈS DU MATIN",
+      "pages": [
+        {
+          "speaker": "Le Veilleur (Gardien du Temps)",
+          "role": "Archiviste Zéro — 4 812 cycles maintenus",
+          "sprite_path": "res://assets/sprites/characters/gardien_spritesheet.png",
+          "accent": "#f4d35e",
+          "voice_pitch": 0.55,
+          "text": "« Te voilà enfin. Tu as la même façon de tenir ton carnet que moi au cycle 12. Assieds-toi une seconde. Pas en ennemi. En successeur. »"
+        },
+        {
+          "speaker": "Le Veilleur (Gardien du Temps)",
+          "role": "Les trois tableaux muets",
+          "sprite_path": "res://assets/sprites/characters/gardien_spritesheet.png",
+          "accent": "#f4d35e",
+          "voice_pitch": 0.55,
+          "text": "« Regarde ces trois cadres sans son. Ce sont les trois fois où j'ai lâché les aiguilles. Des ruines qui ne se relèvent pas à 08h00. Des noms gravés sur la pierre qui ne s'effacent plus. Un vrai lendemain, ça saigne pour de bon. »"
+        },
+        {
+          "speaker": "Le Veilleur (Gardien du Temps)",
+          "role": "Le poids de la Gare Centrale",
+          "sprite_path": "res://assets/sprites/characters/gardien_spritesheet.png",
+          "accent": "#f4d35e",
+          "voice_pitch": 0.55,
+          "text": "« Aujourd'hui, Léo Marchand a peur sur son quai — mais demain matin, il retrouve sa mère et son café tiède. Henri ne perd jamais son fils. Vane et Delcour sont ridicules, mais leurs bombes ne laissent aucun orphelin durable. Est-ce vraiment une prison... si personne n'y enterre ses enfants ? »"
+        },
+        {
+          "speaker": "Le Veilleur (Gardien du Temps)",
+          "role": "Effet Miroir — Boucle {loop} • Sacrifices : {sacrifices}",
+          "sprite_path": "res://assets/sprites/characters/gardien_spritesheet.png",
+          "accent": "#ffad5c",
+          "voice_pitch": 0.55,
+          "text": "« Et regarde-toi, au bout de {loop} boucles. Tu as protégé {civilians} civils, désamorcé {levers} leviers diplomatiques... et sacrifié {sacrifices} innocent(s) quand ça t'arrangeait. Veux-tu vraiment les rendre libres — ou veux-tu juste voir la fin du livre parce que ce mardi t'ennuie ? »"
+        },
+        {
+          "speaker": "Le Veilleur (Gardien du Temps)",
+          "role": "Duel Inversé — Dernière Épreuve",
+          "sprite_path": "res://assets/sprites/characters/gardien_spritesheet.png",
+          "accent": "#f4d35e",
+          "voice_pitch": 0.55,
+          "text": "« Je ne vais pas t'attaquer. Je vais juste te rappeler comme ce matin est doux. Si tu veux briser le mécanisme, il faudra refuser cette paix — en sachant exactement ce que tu risques de perdre. »"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,422 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="1_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/npc.tscn" id="2_res"]
+[ext_resource type="Script" path="res://scripts/entities/interactable.gd" id="3_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shells/coquille_b_piece_6x4.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_lampe.png" id="5_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_bureau.png" id="6_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_armoire.png" id="7_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_poubelle.png" id="8_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_tv_annees80.png" id="9_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_banc.png" id="10_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_bouche_egout.png" id="11_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectShape_inter"]
+size = Vector2(92, 68)
+
+[node name="TourDePresse" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Ground" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -820.0
+offset_top = -520.0
+offset_right = 820.0
+offset_bottom = 520.0
+color = Color(0.08, 0.12, 0.18, 1)
+
+[node name="FloorPlaza" type="ColorRect" parent="."]
+z_index = -9
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.18, 0.24, 0.34, 1)
+
+[node name="AccentRect_0" type="ColorRect" parent="."]
+z_index = -8
+offset_left = -540.0
+offset_top = -180.0
+offset_right = 540.0
+offset_bottom = -140.0
+color = Color(0.14, 0.36, 0.56, 1)
+
+[node name="Decor_0" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -130)
+texture = ExtResource("4_tex")
+modulate = Color(0.75, 0.85, 1.0, 1)
+
+[node name="Decor_1" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-440, -160)
+texture = ExtResource("5_tex")
+
+[node name="Decor_2" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(440, -160)
+texture = ExtResource("5_tex")
+
+[node name="ImprimerieOrdre" type="Node2D" parent="."]
+position = Vector2(-400, -90)
+script = ExtResource("3_res")
+interactable_id = "imprimerie_ordre"
+prompt_label = "Bon de Tirage de l'Imprimerie (V01 -> O06)"
+action_type = "puzzle_station"
+flavour_text = "L'ordre d'impression de l'édition matinale attend sur le pupitre."
+
+[node name="Sprite2D" type="Sprite2D" parent="ImprimerieOrdre"]
+texture_filter = 1
+texture = ExtResource("6_tex")
+
+[node name="TitleTag" type="Label" parent="ImprimerieOrdre"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Ordre Impression (V01)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="ImprimerieOrdre"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ImprimerieOrdre/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="ImprimerieRotatives" type="Node2D" parent="."]
+position = Vector2(-160, -100)
+script = ExtResource("3_res")
+interactable_id = "imprimerie_rotatives"
+prompt_label = "Rotatives de l'Imprimerie (V05 / V08 / V17)"
+action_type = "puzzle_station"
+flavour_text = "Les énormes rotatives vibrent à plein régime sous la rédaction."
+
+[node name="Sprite2D" type="Sprite2D" parent="ImprimerieRotatives"]
+texture_filter = 1
+texture = ExtResource("7_tex")
+
+[node name="TitleTag" type="Label" parent="ImprimerieRotatives"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Rotatives (V05/V08/V17)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="ImprimerieRotatives"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ImprimerieRotatives/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="CorbeillePresse" type="Node2D" parent="."]
+position = Vector2(100, -90)
+script = ExtResource("3_res")
+interactable_id = "corbeille_presse"
+prompt_label = "Corbeille de Claire Moreau (V09)"
+action_type = "puzzle_station"
+flavour_text = "Des bandelettes de papier fraîchement broyées débordent de la corbeille."
+
+[node name="Sprite2D" type="Sprite2D" parent="CorbeillePresse"]
+texture_filter = 1
+texture = ExtResource("8_tex")
+
+[node name="TitleTag" type="Label" parent="CorbeillePresse"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Article Censuré (V09)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="CorbeillePresse"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CorbeillePresse/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="CarnetJournaliste" type="Node2D" parent="."]
+position = Vector2(350, -90)
+script = ExtResource("3_res")
+interactable_id = "carnet_journaliste"
+prompt_label = "Carnet Caché de la Journaliste (H07)"
+action_type = "puzzle_station"
+flavour_text = "Un carnet glissé sous le sous-main contient une photographie troublante."
+
+[node name="Sprite2D" type="Sprite2D" parent="CarnetJournaliste"]
+texture_filter = 1
+texture = ExtResource("6_tex")
+
+[node name="TitleTag" type="Label" parent="CarnetJournaliste"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Carnet Caché (H07)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="CarnetJournaliste"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CarnetJournaliste/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="RegieMicro" type="Node2D" parent="."]
+position = Vector2(-400, 60)
+script = ExtResource("3_res")
+interactable_id = "regie_micro"
+prompt_label = "Régie Audio — Micro d'ambiance (B05)"
+action_type = "puzzle_station"
+flavour_text = "L'interrupteur reliant la salle d'attente aux haut-parleurs du Hall."
+
+[node name="Sprite2D" type="Sprite2D" parent="RegieMicro"]
+texture_filter = 1
+texture = ExtResource("9_tex")
+
+[node name="TitleTag" type="Label" parent="RegieMicro"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Micro Régie (B05)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="RegieMicro"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RegieMicro/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="RegieProjecteurs" type="Node2D" parent="."]
+position = Vector2(-170, 60)
+script = ExtResource("3_res")
+interactable_id = "regie_projecteurs"
+prompt_label = "Tableau des Projecteurs TV (B15)"
+action_type = "puzzle_station"
+flavour_text = "Les projecteurs qui éclairent le pupitre du Général Vane en direct."
+
+[node name="Sprite2D" type="Sprite2D" parent="RegieProjecteurs"]
+texture_filter = 1
+texture = ExtResource("5_tex")
+
+[node name="TitleTag" type="Label" parent="RegieProjecteurs"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Projecteurs (B15)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="RegieProjecteurs"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RegieProjecteurs/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="Teleprompteur" type="Node2D" parent="."]
+position = Vector2(60, 60)
+script = ExtResource("3_res")
+interactable_id = "teleprompteur"
+prompt_label = "Téléprompteur Officiel (B17)"
+action_type = "puzzle_station"
+flavour_text = "Le texte du discours officiel défile prêt pour la diffusion."
+
+[node name="Sprite2D" type="Sprite2D" parent="Teleprompteur"]
+texture_filter = 1
+texture = ExtResource("9_tex")
+
+[node name="TitleTag" type="Label" parent="Teleprompteur"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Prompteur (B17)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="Teleprompteur"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Teleprompteur/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="StudioMagneto" type="Node2D" parent="."]
+position = Vector2(260, 60)
+script = ExtResource("3_res")
+interactable_id = "studio_magneto"
+prompt_label = "Magnéto Radio — Lecture inversée (V19)"
+action_type = "puzzle_station"
+flavour_text = "Un vieux magnétophone capable de lire une bande magnétique à l'envers."
+
+[node name="Sprite2D" type="Sprite2D" parent="StudioMagneto"]
+texture_filter = 1
+texture = ExtResource("9_tex")
+
+[node name="TitleTag" type="Label" parent="StudioMagneto"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Magnéto (V19)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="StudioMagneto"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StudioMagneto/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="RegieParadoxe" type="Node2D" parent="."]
+position = Vector2(450, 60)
+script = ExtResource("3_res")
+interactable_id = "regie_paradoxe"
+prompt_label = "Console Diffusion — Piège Paradoxe (S06)"
+action_type = "puzzle_station"
+flavour_text = "Diffuser deux événements contradictoires ici oblige un Correcteur à intervenir."
+
+[node name="Visual" type="ColorRect" parent="RegieParadoxe"]
+offset_left = -30.0
+offset_top = -22.0
+offset_right = 30.0
+offset_bottom = 22.0
+color = Color(0.52, 0.28, 0.72, 1)
+
+[node name="TitleTag" type="Label" parent="RegieParadoxe"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Piège Paradoxe (S06)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="RegieParadoxe"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RegieParadoxe/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="ToitAntennes" type="Node2D" parent="."]
+position = Vector2(0, -245)
+script = ExtResource("3_res")
+interactable_id = "toit_antennes"
+prompt_label = "Accès Toit & Antennes — Signal 23h45 (S14)"
+action_type = "puzzle_station"
+flavour_text = "Les grandes antennes surplombent toute la skyline de Valcorne."
+
+[node name="Visual" type="ColorRect" parent="ToitAntennes"]
+offset_left = -30.0
+offset_top = -22.0
+offset_right = 30.0
+offset_bottom = 22.0
+color = Color(0.22, 0.48, 0.85, 1)
+
+[node name="TitleTag" type="Label" parent="ToitAntennes"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.65, 0.85, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Antennes Toit (S14)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="ToitAntennes"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToitAntennes/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="BancPresse" type="Node2D" parent="."]
+position = Vector2(-260, 210)
+script = ExtResource("3_res")
+interactable_id = "banc_presse"
+prompt_label = "Attendre — Montre à Décalage"
+action_type = "bench"
+flavour_text = "Vous examinez cet endroit."
+
+[node name="Sprite2D" type="Sprite2D" parent="BancPresse"]
+texture_filter = 1
+texture = ExtResource("10_tex")
+
+[node name="TitleTag" type="Label" parent="BancPresse"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Banc (Horloge O02)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="BancPresse"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BancPresse/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="StationMetro" type="Node2D" parent="."]
+position = Vector2(280, 210)
+script = ExtResource("3_res")
+interactable_id = "metro_presse"
+prompt_label = "Prendre le Métro de Valcorne (-15 min)"
+action_type = "metro"
+flavour_text = "Vous examinez cet endroit."
+
+[node name="Sprite2D" type="Sprite2D" parent="StationMetro"]
+texture_filter = 1
+texture = ExtResource("11_tex")
+
+[node name="TitleTag" type="Label" parent="StationMetro"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.55, 0.85, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Ⓜ MÉTRO — PRESSE"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="StationMetro"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StationMetro/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="Player" parent="." instance=ExtResource("1_res")]
+position = Vector2(0, 185)
+
+[node name="NPC_claire_moreau" parent="." instance=ExtResource("2_res")]
+position = Vector2(220, -160)
+npc_id = "claire_moreau"
+district_id = "tour_de_presse"
+always_visible_in_slice = true

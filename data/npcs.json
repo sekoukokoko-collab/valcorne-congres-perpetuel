@@ -1,0 +1,197 @@
+{
+  "npcs": [
+    {
+      "id": "general_vane",
+      "name": "Général Hector Vane",
+      "role": "Chef d'État-Major (Ministère Défense)",
+      "sprite_path": "res://assets/sprites/characters/general_spritesheet.png",
+      "voice_pitch": 0.72,
+      "accent_color": "#c94a4a",
+      "satire": "L'orgueil des puissants : prêt à risquer des dizaines de milliers de vies plutôt que d'admettre une erreur radar.",
+      "schedule": [
+        { "from": 480, "to": 600, "district": "palais_legislatif", "spot": "hall_est" },
+        { "from": 600, "to": 840, "district": "etat_major", "spot": "bureau_general" },
+        { "from": 840, "to": 960, "district": "esplanade_centrale", "spot": "cafe_arriere_salle" },
+        { "from": 960, "to": 1440, "district": "palais_legislatif", "spot": "hemicycle" }
+      ],
+      "residual_lines": {
+        "0": "L'honneur de Valcorne ne se négocie pas, archiviste ! Nos radars sont formels — enfin, presque formels, ce qui militairement veut dire absolument formels !",
+        "1": "L'honneur de Valcorne ne se... attendez. Pourquoi ai-je déjà mal à la gorge comme si j'avais hurlé ce discours trois fois avant 9 heures ?",
+        "2": "« Bouclier Creux » ?! Qui diable vous a soufflé ce nom de code ? Je ne l'ai même pas encore dit en blaguant à Armand !",
+        "3": "Écoutez-moi bien, petit gratte-papier... Je SAIS que le point radar était un banc d'oies sauvages. Mais si je recule devant les caméras, je ne suis plus rien qu'un vieil homme en veste trop lourde.",
+        "4": "Vous revenez encore, avec ce regard de quelqu'un qui connaît la chute de toutes mes blagues... Pourquoi mes médailles pèsent-elles une tonne ce matin ?",
+        "5": "Si ce mardi tourne en rond depuis des années... alors je suis puni pour l'éternité de jouer le héros d'une guerre qui n'aurait jamais dû exister. Faites sauter cette farce, archiviste."
+      }
+    },
+    {
+      "id": "ministre_delcour",
+      "name": "Armand Delcour",
+      "role": "Ministre des Finances (Palais Législatif)",
+      "sprite_path": "res://assets/sprites/characters/ministre_spritesheet.png",
+      "voice_pitch": 1.05,
+      "accent_color": "#4a7bc9",
+      "satire": "Le cynisme comptable : valide une guerre absurde pour masquer un déficit caché de 4,7 milliards.",
+      "schedule": [
+        { "from": 480, "to": 660, "district": "palais_legislatif", "spot": "bureau_ministre" },
+        { "from": 660, "to": 720, "district": "esplanade_centrale", "spot": "cafe_terrasse" },
+        { "from": 720, "to": 870, "district": "palais_legislatif", "spot": "hall_ouest" },
+        { "from": 870, "to": 960, "district": "esplanade_centrale", "spot": "cafe_arriere_salle" },
+        { "from": 960, "to": 1440, "district": "palais_legislatif", "spot": "hemicycle" }
+      ],
+      "residual_lines": {
+        "0": "Le déficit est rigoureusement contenu à 12,0 %. Une guerre préventive est un investissement psychologique dans la confiance des marchés. Maintenant, filez.",
+        "1": "12,4 % ? Quelle horreur, l'imprimeur a encore fait du zèle... Quoique j'aie une drôle d'impression d'avoir déjà signé ce rectificatif dans un rêve.",
+        "2": "Mon reçu de pressing rue du Café ? Vous fouillez dans les poches de la République, maintenant ? Très bien, combien voulez-vous pour oublier l'heure ?",
+        "3": "Soyons adultes, archiviste ! Sans ce vote ce soir, la Cour des Comptes m'écorche vif demain matin. Vous savez ce que c'est, un audit ? C'est pire qu'un bombardement — enfin, pour moi.",
+        "4": "Vous devinez mes mensonges avant même que je les formule. C'est vexant. J'ai fait l'ENA pour avoir au moins cinq minutes d'avance sur les gens honnêtes.",
+        "5": "4,7 milliards... J'ai vendu le sommeil de deux millions de gens pour une colonne Excel. Et le pire ? Demain matin, si rien ne change, je recommencerai sans même m'en souvenir."
+      }
+    },
+    {
+      "id": "boulanger",
+      "name": "Henri (Patron du Café)",
+      "role": "Boulanger & Patron du Café du Coin (Esplanade)",
+      "sprite_path": "res://assets/sprites/characters/boulanger_spritesheet.png",
+      "voice_pitch": 0.88,
+      "accent_color": "#d49b4b",
+      "satire": "La mémoire ordinaire : premier citoyen à ressentir le déjà-vu à travers le goût du pain et du café.",
+      "schedule": [
+        { "from": 480, "to": 1440, "district": "esplanade_centrale", "spot": "cafe_comptoir" }
+      ],
+      "residual_lines": {
+        "0": "Bonjour l'archiviste ! Un café spécial bien serré ? Il faut au moins ça pour digérer les discours du Parlement sans faire d'ulcère.",
+        "1": "Tiens... j'allais poser votre tasse avant même que la clochette de la porte sonne. C'est fou, j'ai l'impression que vous venez d'en boire un exactement pareil.",
+        "2": "J'ai fait un rêve affreux cette nuit. Du pain brûlé, une sirène qui n'en finit pas, et le ciel tout bleu au-dessus de la Tour de Presse... Reprenez un croissant, ça chasse les idées noires.",
+        "3": "Dites-moi la vérité, mon ami. Même le livreur de grains laisse tomber sa caisse à la seconde exacte. On est coincés dans un mardi, pas vrai ?",
+        "4": "J'ai retrouvé cette vieille clé rouillée sous la caisse... gravée 'avant le premier matin'. Je ne sais pas ce qu'elle ouvre, mais vous avez les yeux de quelqu'un qui cherche une porte de sortie.",
+        "5": "Si vous cassez cette pendule... je n'ai qu'une question, et ne me mentez pas : est-ce que mon fils dépassera enfin son encoche d'1m14 sur le mur de la cuisine ?"
+      }
+    },
+    {
+      "id": "vigile",
+      "name": "Sébastien Kael (Vigile / Archives)",
+      "role": "Gardien des Archives Nationales",
+      "sprite_path": "res://assets/sprites/characters/vigile_spritesheet.png",
+      "voice_pitch": 0.82,
+      "accent_color": "#5aa873",
+      "satire": "Le confort de la routine : préfère ses mots croisés et ses dossiers classés au chaos d'un vrai lendemain.",
+      "schedule": [
+        { "from": 480, "to": 540, "district": "esplanade_centrale", "spot": "kiosque" },
+        { "from": 540, "to": 660, "district": "archives_nationales", "spot": "loge_vigile" },
+        { "from": 660, "to": 720, "district": "esplanade_centrale", "spot": "kiosque" },
+        { "from": 720, "to": 1440, "district": "archives_nationales", "spot": "loge_vigile" }
+      ],
+      "residual_lines": {
+        "0": "Pas de journal, pas d'ouverture anticipée. La démocratie peut attendre, mes mots croisés non. C'est écrit dans le règlement intérieur, alinéa café.",
+        "1": "Bizarre... j'ai rempli le 4 horizontal sans même lire la définition. 1-9-0-8. Soit je deviens un génie, soit le journal imprime la même grille depuis un siècle.",
+        "2": "Un certain « M. Nul » signe toujours le registre à 07h59. Avant même que je tourne la clé dans la serrure. Ça ne vous donne pas un peu la chair de poule, ça ?",
+        "3": "Entre nous, collègue ? Je sais très bien que cette porte ne garde aucun secret d'État. Mais j'aime bien ma petite routine. Une routine, ça ne tue personne.",
+        "4": "Prenez le Passe-Partout si vous tenez tant à ouvrir le sous-sol. Mais je vous préviens : on ne ressort jamais tout à fait le même quand on reconnaît sa propre écriture au Cycle 0.",
+        "5": "Allez-y. Si M. Vermeer passe par là, je lui parlerai de ma grille de mots croisés pendant dix bonnes minutes. Même un agent du temps finit par craquer devant un 7 lettres pour 'bureaucratie'."
+      }
+    },
+    {
+      "id": "directeur",
+      "name": "Directeur du Protocole",
+      "role": "Secrétaire Général du Parlement (Palais)",
+      "sprite_path": "res://assets/sprites/characters/directeur_spritesheet.png",
+      "voice_pitch": 0.94,
+      "accent_color": "#7b68a6",
+      "satire": "La machine bureaucratique : lit machinalement ce qu'on lui pose sur le pupitre.",
+      "schedule": [
+        { "from": 480, "to": 1440, "district": "palais_legislatif", "spot": "bureau_directeur" }
+      ],
+      "residual_lines": {
+        "0": "Toute requête, indignation ou fin du monde doit être soumise en trois exemplaires avec timbre fiscal. L'ordre du jour du 14 octobre est immuable.",
+        "1": "Qui a osé apposer le Tampon « Ajourné » sur mon discours ?! J'ai dû improviser pendant trente secondes ! J'en ai presque eu une opinion personnelle !",
+        "2": "Je lis simplement ce qui défile sur le prompteur, archiviste. 12 %... pardon, 12,4 %. Pourquoi les députés me fixent-ils tous avec des yeux ronds ?",
+        "3": "Des dossiers sur chaque député dans mon coffre ? Appelez ça du chantage si vous manquez de vocabulaire. Nous appelons ça : l'huile dans les rouages.",
+        "4": "Parfois, entre deux tampons, je regarde par la fenêtre et je me demande quel jour on est vraiment. Puis le formulaire B-12 arrive et ça passe.",
+        "5": "Si vous parvenez à ajourner l'apocalypse de 22h30... pensez à laisser un justificatif sur mon bureau. Par principe."
+      }
+    },
+    {
+      "id": "claire_moreau",
+      "name": "Claire Moreau",
+      "role": "Rédactrice en chef (Tour de Presse)",
+      "sprite_path": "res://assets/sprites/characters/directeur_spritesheet.png",
+      "voice_pitch": 1.24,
+      "accent_color": "#e07a5f",
+      "satire": "La mémoire courte médiatique : recycle les mêmes éditoriaux guerriers en changeant trois mots.",
+      "schedule": [
+        { "from": 480, "to": 630, "district": "tour_de_presse", "spot": "redaction" },
+        { "from": 630, "to": 750, "district": "palais_legislatif", "spot": "salle_presse" },
+        { "from": 750, "to": 1440, "district": "tour_de_presse", "spot": "redaction" }
+      ],
+      "residual_lines": {
+        "0": "Il me faut un titre qui claque pour midi ! « L'ENNEMI AUX PORTES » ? Trop mou. « VALCORNE RETIENT SON SOUFFLE » ? Parfait, le public adore paniquer devant ses pâtes.",
+        "1": "Attendez... « Sauvegarde » ou « Prévention » ? J'ai la sensation absurde d'avoir déjà corrigé cette virgule hier. Et avant-hier.",
+        "2": "Vous voulez que je fasse sauter ma Une guerrière ? Apportez-moi la preuve du trou budgétaire de Delcour avant 10h30. Donnez-moi un vrai scandale, et je brûle son enveloppe brune.",
+        "3": "Un stagiaire sans ombre vient de glisser un feuillet blanc sur mon clavier... Pourquoi est-ce que j'ai oublié le nom de ma propre source en plein milieu de ma phrase ?",
+        "4": "Vous m'avez sauvée de la saisie avant même que le mandat existe. Soit vous avez des amis très haut placés, soit cette ville est encore plus cassée que je le croyais.",
+        "5": "Si demain le 15 octobre existe enfin, je jure d'imprimer une seule ligne en Une : « NOUS AVONS FAIT UNE ERREUR. » Même si personne ne l'achète."
+      }
+    },
+    {
+      "id": "leo_marchand",
+      "name": "Léo Marchand",
+      "role": "Jeune conscrit & guichetier (Gare Centrale)",
+      "sprite_path": "res://assets/sprites/characters/vigile_spritesheet.png",
+      "voice_pitch": 1.15,
+      "accent_color": "#e8b86d",
+      "satire": "Le citoyen ordinaire broyé par la grande Histoire : lucide sur sa peur, résigné au train de 13h30.",
+      "schedule": [
+        { "from": 480, "to": 555, "district": "esplanade_centrale", "spot": "banc_esplanade" },
+        { "from": 555, "to": 810, "district": "gare_centrale", "spot": "quai_4" }
+      ],
+      "residual_lines": {
+        "0": "Mon train part à 13h30, Voie 4. Ma mère m'a glissé deux pulls dans mon sac comme si la guerre était juste un mauvais rhume. Ha... ha.",
+        "1": "J'ai pris du thé au lieu du café ce matin. Je sais pas pourquoi, l'odeur du café m'a rappelé le bruit d'une sirène. C'est complètement débile, hein ?",
+        "2": "Hé... vous m'avez déjà dit de ne pas monter dans ce train, non ? Je ne sais plus si je deviens fou ou si quelqu'un rejoue ma vie en boucle.",
+        "3": "Si on bloque le train de 13h30, la gendarmerie m'embarque à la place. Regardez-moi dans les yeux, l'archiviste : vous ne m'utilisez pas juste comme une diversion, pas vrai ?",
+        "4": "J'ai parlé avec Henri le boulanger. On fait le même cauchemar. Le même éclair bleu à minuit. Alors c'est vrai... on ne vieillit même plus.",
+        "5": "J'ai peur du 15 octobre, je vais pas faire le fier. Mais j'ai encore plus peur de dire au revoir à ma mère pour l'éternité sans jamais quitter ce quai."
+      }
+    },
+    {
+      "id": "correcteur_vermeer",
+      "name": "M. Vermeer (Le Correcteur)",
+      "role": "Inspecteur de liaison — Commission de Stabilité",
+      "sprite_path": "res://assets/sprites/characters/correcteur_down.png",
+      "is_single_sprite": true,
+      "voice_pitch": 0.62,
+      "accent_color": "#9b5de5",
+      "satire": "Le conformisme systémique incarné : poli, gris, immobile, sans ombre.",
+      "min_loop": 2,
+      "schedule": [
+        { "from": 540, "to": 720, "district": "esplanade_centrale", "spot": "kiosque_ombre" },
+        { "from": 720, "to": 900, "district": "palais_legislatif", "spot": "porte_nord" },
+        { "from": 900, "to": 1440, "district": "palais_legislatif", "spot": "hall_nord" }
+      ],
+      "residual_lines": {
+        "0": "Bonjour, Archiviste. Votre ponctualité est remarquable. Je vous invite courtoisement à laisser la journée du 14 octobre suivre sa courbe optimale.",
+        "1": "Votre insistance génère une dissonance de 0,4 % dans le quartier. Songez aux 2,4 millions de citoyens qui dorment sereinement grâce à notre stabilité.",
+        "2": "Protocole-00-Valcorne engagé. Merci de déposer tout objet d'anomalie dans la corbeille grise prévue à cet effet. Résister serait extrêmement impoli.",
+        "3": "Fascinant. Vous persistez malgré quatre contre-mesures. L'Archiviste Zéro avait la même obstination avant de comprendre le prix de la liberté.",
+        "4": "Mon terminal indique une saturation critique. Si vous franchissez la Porte Nord, je ne pourrai plus vous protéger de votre propre décision.",
+        "5": "Fin de service, Archiviste. Que le 15 octobre soit plus clément avec eux que nous ne l'avons été avec vous."
+      }
+    },
+    {
+      "id": "gardien",
+      "name": "Le Veilleur (Gardien du Temps)",
+      "role": "Archiviste Zéro — Salle des Horloges",
+      "sprite_path": "res://assets/sprites/characters/gardien_spritesheet.png",
+      "voice_pitch": 0.55,
+      "accent_color": "#f4d35e",
+      "satire": "La lucidité fatiguée : a maintenu 4 812 cycles pour empêcher une guerre irréversible.",
+      "schedule": [
+        { "from": 480, "to": 1440, "district": "salle_des_horloges", "spot": "trone_horloge" }
+      ],
+      "residual_lines": {
+        "0": "4 812 matins sans un seul cimetière de plus. Le café d'Henri est toujours chaud, et Léo retrouve toujours sa mère à 08h00. Es-tu vraiment sûr de vouloir les rendre mortels pour de bon ?",
+        "1": "Tu as ouvert le tiroir du Cycle 0. Alors tu sais que je ne suis pas ton geôlier. Je suis juste la fatigue qui te guette si tu prends ma place."
+      }
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="1_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/npc.tscn" id="2_res"]
+[ext_resource type="Script" path="res://scripts/entities/interactable.gd" id="3_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shells/coquille_c_ruelle_6x3.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_lampe.png" id="5_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_pile_cartons.png" id="6_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_banc.png" id="7_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_bouche_egout.png" id="8_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectShape_inter"]
+size = Vector2(92, 68)
+
+[node name="GareCentrale" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Ground" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -820.0
+offset_top = -520.0
+offset_right = 820.0
+offset_bottom = 520.0
+color = Color(0.18, 0.12, 0.09, 1)
+
+[node name="FloorPlaza" type="ColorRect" parent="."]
+z_index = -9
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.34, 0.25, 0.20, 1)
+
+[node name="AccentRect_0" type="ColorRect" parent="."]
+z_index = -8
+offset_left = -620.0
+offset_top = -260.0
+offset_right = 620.0
+offset_bottom = -170.0
+color = Color(0.14, 0.13, 0.14, 1)
+
+[node name="Decor_0" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -110)
+texture = ExtResource("4_tex")
+modulate = Color(0.95, 0.82, 0.72, 1)
+
+[node name="Decor_1" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-280, -140)
+texture = ExtResource("5_tex")
+
+[node name="Decor_2" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(280, -140)
+texture = ExtResource("5_tex")
+
+[node name="Decor_3" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-340, 20)
+texture = ExtResource("6_tex")
+
+[node name="QuaiConscrits" type="Node2D" parent="."]
+position = Vector2(0, -90)
+script = ExtResource("3_res")
+interactable_id = "quai_conscrits"
+prompt_label = "Quai 4 — Train des Conscrits 13h30 (R04)"
+action_type = "puzzle_station"
+flavour_text = "Des garçons de 19 ans attendent en silence sur le quai. Synchronisez ici la Course Contre l'Horloge (R04)."
+
+[node name="Visual" type="ColorRect" parent="QuaiConscrits"]
+offset_left = -30.0
+offset_top = -22.0
+offset_right = 30.0
+offset_bottom = 22.0
+color = Color(0.62, 0.34, 0.18, 1)
+
+[node name="TitleTag" type="Label" parent="QuaiConscrits"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Quai 4 : Train 13h30 (R04)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="QuaiConscrits"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="QuaiConscrits/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="BancGare" type="Node2D" parent="."]
+position = Vector2(-220, 160)
+script = ExtResource("3_res")
+interactable_id = "banc_gare"
+prompt_label = "Banc des Familles — Montre à Décalage"
+action_type = "bench"
+flavour_text = "Vous examinez cet endroit."
+
+[node name="Sprite2D" type="Sprite2D" parent="BancGare"]
+texture_filter = 1
+texture = ExtResource("7_tex")
+
+[node name="TitleTag" type="Label" parent="BancGare"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Banc (Horloge O02)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="BancGare"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BancGare/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="StationMetro" type="Node2D" parent="."]
+position = Vector2(240, 160)
+script = ExtResource("3_res")
+interactable_id = "metro_gare"
+prompt_label = "Prendre le Métro de Valcorne (-15 min)"
+action_type = "metro"
+flavour_text = "Vous examinez cet endroit."
+
+[node name="Sprite2D" type="Sprite2D" parent="StationMetro"]
+texture_filter = 1
+texture = ExtResource("8_tex")
+
+[node name="TitleTag" type="Label" parent="StationMetro"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.55, 0.85, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Ⓜ MÉTRO — GARE"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="StationMetro"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StationMetro/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="Player" parent="." instance=ExtResource("1_res")]
+position = Vector2(0, 145)
+
+[node name="NPC_leo_marchand" parent="." instance=ExtResource("2_res")]
+position = Vector2(110, 20)
+npc_id = "leo_marchand"
+district_id = "gare_centrale"
+always_visible_in_slice = true

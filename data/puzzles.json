@@ -1,0 +1,2204 @@
+{
+  "verrous": {
+    "verrou_1_acces": {
+      "name": "Verrou 1 : Localiser la Salle des Horloges / Protocole",
+      "paths": [
+        {
+          "label": "Chemin A (Violet) : Suivre le Figurant sans ombre + Lunettes",
+          "requires_all": [
+            "S03",
+            "S05",
+            "S12"
+          ]
+        },
+        {
+          "label": "Chemin B (Vert/Orange) : Plans d'architecte cachés aux Archives Profondes",
+          "requires_all": [
+            "V06",
+            "V15",
+            "H12"
+          ]
+        }
+      ]
+    },
+    "verrou_2_code": {
+      "name": "Verrou 2 : Ouvrir la Porte Scellée",
+      "paths": [
+        {
+          "label": "Chemin A (Bleu) : Arracher le Code d'Urgence au Général Vane en duel rhétorique",
+          "requires_all": [
+            "B04",
+            "B11",
+            "B18"
+          ]
+        },
+        {
+          "label": "Chemin B (Violet) : Piéger un Correcteur pour voler son Badge Blanc Sans Nom",
+          "requires_all": [
+            "S06",
+            "S09",
+            "S16"
+          ]
+        }
+      ]
+    },
+    "verrou_3_faille": {
+      "name": "Verrou 3 : Neutraliser le Dernier Correcteur",
+      "paths": [
+        {
+          "label": "Chemin A (Bleu) : Faire annuler le vote de la guerre pour créer une brèche majeure",
+          "requires_all": [
+            "B15",
+            "B20"
+          ]
+        },
+        {
+          "label": "Chemin B (Vert) : Combiner Tampon « Ajourné » + alarme de l'imprimerie",
+          "requires_all": [
+            "V08",
+            "V17",
+            "S19"
+          ]
+        }
+      ]
+    }
+  },
+  "puzzles": [
+    {
+      "id": "B01",
+      "branch": "bleu",
+      "title": "Le Double Visage",
+      "time_label": "15h00",
+      "time_window": [
+        870,
+        960
+      ],
+      "district": "esplanade_centrale",
+      "location": "Café du Coin",
+      "required_items": [
+        "O03"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Espionner le Général Vane et le Ministre Delcour qui rient ensemble en privé alors qu'ils s'insultent à la TV à 10h00. Enregistrer leur rire au Dictaphone.",
+      "unlocks": [
+        "B04",
+        "B11"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "cafe_arriere_salle",
+      "time_cost": 15,
+      "clue_id": "C_B01"
+    },
+    {
+      "id": "B02",
+      "branch": "bleu",
+      "title": "Le Chiffre qui Glisse",
+      "time_label": "08h30",
+      "time_window": [
+        480,
+        1440
+      ],
+      "district": "palais_legislatif",
+      "location": "Hall du Parlement",
+      "required_items": [
+        "O01"
+      ],
+      "required_puzzles": [],
+      "min_loop": 2,
+      "mechanic": "Comparer l'affiche budgétaire entre 2 boucles : le déficit passe de 12 % à 12,4 % (4,7 milliards) sans explication. Noter la preuve de falsification.",
+      "unlocks": [
+        "V02",
+        "B06"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "affiche_budget",
+      "time_cost": 0,
+      "clue_id": "C_B02"
+    },
+    {
+      "id": "B03",
+      "branch": "bleu",
+      "title": "L'Alibi du Ministre",
+      "time_label": "09h15",
+      "time_window": [
+        540,
+        660
+      ],
+      "district": "palais_legislatif",
+      "location": "Couloir Ouest",
+      "required_items": [
+        "O01"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Armand Delcour prétend être en réunion de crise, mais son reçu de pressing prouve qu'il était au Café. Confronter sa secrétaire.",
+      "unlocks": [
+        "B06"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "bureau_ministre_recu",
+      "time_cost": 15,
+      "clue_id": "C_B03"
+    },
+    {
+      "id": "B04",
+      "branch": "bleu",
+      "title": "La Citation Prématurée",
+      "time_label": "09h30",
+      "time_window": [
+        510,
+        630
+      ],
+      "district": "palais_legislatif",
+      "location": "Hall du Parlement",
+      "required_items": [
+        "O01"
+      ],
+      "required_puzzles": [
+        "B01"
+      ],
+      "mechanic": "Citer au Général Vane une phrase qu'il ne prononcera qu'à 15h00. Déstabilisé, il laisse échapper le nom de l'opération « Bouclier Creux ».",
+      "unlocks": [
+        "B11",
+        "S02"
+      ],
+      "trigger_kind": "npc",
+      "trigger_target": "general_vane",
+      "time_cost": 15,
+      "clue_id": "C_B04"
+    },
+    {
+      "id": "B05",
+      "branch": "bleu",
+      "title": "Le Micro Oublié",
+      "time_label": "10h00",
+      "time_window": [
+        570,
+        660
+      ],
+      "district": "tour_de_presse",
+      "location": "Salle de Presse",
+      "required_items": [
+        "O09"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Allumer le micro d'ambiance pendant la pause publicitaire pour diffuser l'ego du Général Vane en direct dans le Hall.",
+      "unlocks": [
+        "B18"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "regie_micro",
+      "time_cost": 15,
+      "clue_id": "C_B05"
+    },
+    {
+      "id": "B06",
+      "branch": "bleu",
+      "title": "Le Coffre Comptable",
+      "time_label": "11h30",
+      "time_window": [
+        660,
+        750
+      ],
+      "district": "palais_legislatif",
+      "location": "Bureau Ministre Delcour",
+      "required_items": [],
+      "required_puzzles": [
+        "B02"
+      ],
+      "reward_item": "O07",
+      "mechanic": "Pendant que Delcour répond à l'incident de V05 (ou déjeune au Café à 11h15), fouiller son bureau et récupérer la Bande Perforée du Budget (O07).",
+      "unlocks": [
+        "B10",
+        "B18"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "coffre_comptable",
+      "time_cost": 15,
+      "clue_id": "C_B06"
+    },
+    {
+      "id": "B07",
+      "branch": "bleu",
+      "title": "Le Faux Discours",
+      "time_label": "08h45",
+      "time_window": [
+        510,
+        600
+      ],
+      "district": "palais_legislatif",
+      "location": "Bureau du Directeur",
+      "required_items": [
+        "O04"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Tamponner « Ajourné » sur le discours d'ouverture du Directeur. Il improvise et avoue involontairement l'existence de la Commission.",
+      "unlocks": [
+        "V01",
+        "S01"
+      ],
+      "trigger_kind": "npc",
+      "trigger_target": "directeur",
+      "time_cost": 15,
+      "clue_id": "C_B07"
+    },
+    {
+      "id": "B08",
+      "branch": "bleu",
+      "title": "Le Téléphone Rouge",
+      "time_label": "12h00",
+      "time_window": [
+        690,
+        780
+      ],
+      "district": "etat_major",
+      "location": "Bureau du Général Vane",
+      "required_items": [
+        "O06"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Écouter la ligne directe du Général : au bout du fil, il n'y a aucune armée ennemie, seulement un répondeur en boucle.",
+      "unlocks": [
+        "B18",
+        "R03"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "telephone_rouge",
+      "time_cost": 15,
+      "clue_id": "C_B08"
+    },
+    {
+      "id": "B09",
+      "branch": "bleu",
+      "title": "L'Enveloppe du Café",
+      "time_label": "10h30",
+      "time_window": [
+        615,
+        720
+      ],
+      "district": "esplanade_centrale",
+      "location": "Café du Coin",
+      "required_items": [
+        "O08"
+      ],
+      "required_puzzles": [],
+      "reward_item": "O12",
+      "mechanic": "Suivre le serveur qui remet une enveloppe brune au patron de presse. La subtiliser en renversant le Café Spécial (O08) pour obtenir O12.",
+      "unlocks": [
+        "B10",
+        "V09"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "cafe_serveur",
+      "time_cost": 15,
+      "clue_id": "C_B09"
+    },
+    {
+      "id": "B10",
+      "branch": "bleu",
+      "title": "Le Duel du Ministre",
+      "time_label": "13h00",
+      "time_window": [
+        750,
+        870
+      ],
+      "district": "palais_legislatif",
+      "location": "Hall du Parlement",
+      "required_items": [
+        "O07",
+        "O12"
+      ],
+      "required_puzzles": [
+        "B06"
+      ],
+      "mechanic": "Duel de rhétorique contre Armand Delcour. Utiliser O07 pour ralentir ses sophismes et O12 pour briser sa défense. Il révèle le lien avec le Directeur.",
+      "unlocks": [
+        "B14",
+        "B16"
+      ],
+      "trigger_kind": "duel",
+      "trigger_target": "ministre_delcour",
+      "time_cost": 30,
+      "clue_id": "C_B10"
+    },
+    {
+      "id": "B11",
+      "branch": "bleu",
+      "title": "La Faveur Secrète",
+      "time_label": "11h00",
+      "time_window": [
+        630,
+        750
+      ],
+      "district": "archives_nationales",
+      "location": "Archives Nationales",
+      "required_items": [
+        "O06"
+      ],
+      "required_puzzles": [
+        "B01"
+      ],
+      "mechanic": "Trouver le dossier militaire de 1998 montrant que le Ministre Delcour a couvert une erreur du Général Vane. Leur rivalité est un théâtre.",
+      "unlocks": [
+        "B18"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "dossier_1998",
+      "time_cost": 15,
+      "clue_id": "C_B11"
+    },
+    {
+      "id": "B12",
+      "branch": "bleu",
+      "title": "L'Ordre Inversé",
+      "time_label": "12h30",
+      "time_window": [
+        720,
+        810
+      ],
+      "district": "etat_major",
+      "location": "Bureau du Général Vane",
+      "required_items": [
+        "O11"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Remplacer l'ordre de mobilisation par un ordre d'exercice incendie. Les gardes évacuent le couloir du Directeur pendant 20 min.",
+      "unlocks": [
+        "B14",
+        "S11"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "table_mobilisation",
+      "time_cost": 15,
+      "clue_id": "C_B12"
+    },
+    {
+      "id": "B13",
+      "branch": "bleu",
+      "title": "La Médaille Truquée",
+      "time_label": "09h00",
+      "time_window": [
+        510,
+        630
+      ],
+      "district": "palais_legislatif",
+      "location": "Hall du Parlement",
+      "required_items": [
+        "O01"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Examiner la vitrine des médailles : la date de la « Victoire » est postérieure à aujourd'hui. Confronter l'aide de camp.",
+      "unlocks": [
+        "S04"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "vitrine_medailles",
+      "time_cost": 0,
+      "clue_id": "C_B13"
+    },
+    {
+      "id": "B14",
+      "branch": "bleu",
+      "title": "Le Chantage du Directeur",
+      "time_label": "13h30",
+      "time_window": [
+        780,
+        870
+      ],
+      "district": "palais_legislatif",
+      "location": "Bureau du Directeur",
+      "required_items": [],
+      "required_puzzles": [
+        "B10",
+        "B12"
+      ],
+      "mechanic": "Accéder au coffre mural du Directeur grâce à l'évacuation B12. Découvrir les dossiers compromettants qu'il tient sur chaque député.",
+      "unlocks": [
+        "B20"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "coffre_directeur",
+      "time_cost": 15,
+      "clue_id": "C_B14"
+    },
+    {
+      "id": "B15",
+      "branch": "bleu",
+      "title": "L'Éclairage du Pupitre",
+      "time_label": "13h50",
+      "time_window": [
+        810,
+        870
+      ],
+      "district": "tour_de_presse",
+      "location": "Salle de Presse",
+      "required_items": [
+        "O09"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Couper les projecteurs juste avant le vote télévisé. Privé de caméras, le Général Vane refuse de prononcer son discours guerrier.",
+      "unlocks": [
+        "S18",
+        "B20"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "regie_projecteurs",
+      "time_cost": 15,
+      "clue_id": "C_B15"
+    },
+    {
+      "id": "B16",
+      "branch": "bleu",
+      "title": "La Trahison du Ministre",
+      "time_label": "14h15",
+      "time_window": [
+        840,
+        930
+      ],
+      "district": "palais_legislatif",
+      "location": "Couloir Est",
+      "required_items": [
+        "O03"
+      ],
+      "required_puzzles": [
+        "B10"
+      ],
+      "mechanic": "Faire écouter au Général Vane l'enregistrement où Delcour le traite de marionnette. Leur alliance explose en direct.",
+      "unlocks": [
+        "B18",
+        "B20"
+      ],
+      "trigger_kind": "npc",
+      "trigger_target": "general_vane",
+      "time_cost": 15,
+      "clue_id": "C_B16"
+    },
+    {
+      "id": "B17",
+      "branch": "bleu",
+      "title": "Le Téléprompteur Saboté",
+      "time_label": "10h15",
+      "time_window": [
+        600,
+        690
+      ],
+      "district": "tour_de_presse",
+      "location": "Salle de Presse",
+      "required_items": [
+        "O05",
+        "O09"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Insérer les vrais chiffres (12,4 %) dans le prompteur du Directeur. Il les lit machinalement devant la foule avant de réaliser.",
+      "unlocks": [
+        "H06",
+        "S06"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "teleprompteur",
+      "time_cost": 15,
+      "clue_id": "C_B17"
+    },
+    {
+      "id": "B18",
+      "branch": "bleu",
+      "title": "Le Duel du Général",
+      "time_label": "14h00",
+      "time_window": [
+        810,
+        960
+      ],
+      "district": "palais_legislatif",
+      "location": "Hall du Parlement",
+      "required_items": [
+        "O03",
+        "O07"
+      ],
+      "required_puzzles": [
+        "B11"
+      ],
+      "verrou": "verrou_2_code",
+      "mechanic": "Grand duel rhétorique contre le Général Hector Vane. Vaincu, il panique et lâche la première moitié du Code d'Urgence du Protocole.",
+      "unlocks": [
+        "R06"
+      ],
+      "trigger_kind": "duel",
+      "trigger_target": "general_vane",
+      "time_cost": 30,
+      "clue_id": "C_B18"
+    },
+    {
+      "id": "B19",
+      "branch": "bleu",
+      "title": "Le Vote Fantôme",
+      "time_label": "14h30",
+      "time_window": [
+        840,
+        1380
+      ],
+      "district": "palais_legislatif",
+      "location": "Hémicycle du Parlement",
+      "required_items": [
+        "O01",
+        "O13"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Observer l'urne électronique avec les Lunettes de Stabilité : les voix « Pour la guerre » s'incrémentent toutes seules même sans députés.",
+      "unlocks": [
+        "R02"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "urne_electronique",
+      "time_cost": 15,
+      "clue_id": "C_B19"
+    },
+    {
+      "id": "B20",
+      "branch": "bleu",
+      "title": "L'Annulation de la Guerre",
+      "time_label": "22h30",
+      "time_window": [
+        840,
+        1380
+      ],
+      "district": "palais_legislatif",
+      "location": "Hémicycle du Parlement",
+      "required_items": [],
+      "required_puzzles": [
+        "B14",
+        "B15",
+        "B18"
+      ],
+      "verrou": "verrou_3_faille",
+      "mechanic": "Combiner les preuves pour faire capoter le vote de la guerre préventive. L'alarme temporelle sonne : tous les Correcteurs quittent leurs postes.",
+      "unlocks": [
+        "R05"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "hemicycle_tribune",
+      "time_cost": 30,
+      "clue_id": "C_B20"
+    },
+    {
+      "id": "V01",
+      "branch": "vert",
+      "title": "La Chaîne du Journal",
+      "time_label": "08h30",
+      "time_window": [
+        480,
+        600
+      ],
+      "district": "tour_de_presse",
+      "location": "Salle de Presse / Imprimerie",
+      "required_items": [
+        "O04"
+      ],
+      "required_puzzles": [],
+      "reward_item": "O06",
+      "mechanic": "Tamponner « Ajourné » sur l'ordre d'impression. Le journal arrive en retard ; à 11h00 le vigile Kael quitte les Archives pour râler au Café, laissant O06.",
+      "unlocks": [
+        "V14"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "imprimerie_ordre",
+      "time_cost": 15,
+      "clue_id": "C_V01"
+    },
+    {
+      "id": "V02",
+      "branch": "vert",
+      "title": "Le Slogan Mutant",
+      "time_label": "08h15",
+      "time_window": [
+        480,
+        1440
+      ],
+      "district": "palais_legislatif",
+      "location": "Hall du Parlement",
+      "required_items": [
+        "O01"
+      ],
+      "required_puzzles": [],
+      "min_loop": 2,
+      "mechanic": "Noter le mot qui change sur l'affiche sur 3 boucles (Révolution → Réforme → Transition). Les initiales R-R-T ouvrent le casier des Archives.",
+      "unlocks": [
+        "V04",
+        "V06"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "banniere_slogan",
+      "time_cost": 0,
+      "clue_id": "C_V02"
+    },
+    {
+      "id": "V03",
+      "branch": "vert",
+      "title": "La Clé dans la Tasse",
+      "time_label": "09h00",
+      "time_window": [
+        510,
+        630
+      ],
+      "district": "esplanade_centrale",
+      "location": "Café du Coin",
+      "required_items": [
+        "O08"
+      ],
+      "required_puzzles": [],
+      "reward_item": "O10",
+      "mechanic": "Offrir le Café Spécial au typographe endormi. Il se réveille et laisse tomber la Clé de l'Imprimerie (O10) en partant en courant.",
+      "unlocks": [
+        "V08"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "cafe_typographe",
+      "time_cost": 15,
+      "clue_id": "C_V03"
+    },
+    {
+      "id": "V04",
+      "branch": "vert",
+      "title": "Le Dictaphone Oublié",
+      "time_label": "11h15",
+      "time_window": [
+        630,
+        810
+      ],
+      "district": "archives_nationales",
+      "location": "Archives Nationales",
+      "required_items": [
+        "O06"
+      ],
+      "required_puzzles": [
+        "V02"
+      ],
+      "reward_item": "O03",
+      "mechanic": "Dans le casier R-R-T des Archives, récupérer le Dictaphone à Bande Magnétique (O03) laissé par un ancien employé.",
+      "unlocks": [
+        "B01",
+        "V19"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "casier_rrt",
+      "time_cost": 15,
+      "clue_id": "C_V04"
+    },
+    {
+      "id": "V05",
+      "branch": "vert",
+      "title": "La Fausse Alerte Boursière",
+      "time_label": "11h00",
+      "time_window": [
+        630,
+        720
+      ],
+      "district": "tour_de_presse",
+      "location": "Imprimerie",
+      "required_items": [
+        "O10"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Imprimer une édition spéciale annonçant un krach. Le Ministre Delcour quitte son bureau 20 min pour appeler sa banque.",
+      "unlocks": [
+        "B06"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "imprimerie_rotatives",
+      "time_cost": 15,
+      "clue_id": "C_V05"
+    },
+    {
+      "id": "V06",
+      "branch": "vert",
+      "title": "Les Plans d'Architecte",
+      "time_label": "11h30",
+      "time_window": [
+        660,
+        840
+      ],
+      "district": "archives_nationales",
+      "location": "Archives Nationales",
+      "required_items": [
+        "O06"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Superposer deux plans du Hall (1985 et actuel) sur la table lumineuse : un mur entier a été avancé de 3 mètres.",
+      "unlocks": [
+        "V15"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "table_lumineuse",
+      "time_cost": 15,
+      "clue_id": "C_V06"
+    },
+    {
+      "id": "V07",
+      "branch": "vert",
+      "title": "Le Badge de la Stagiaire",
+      "time_label": "08h45",
+      "time_window": [
+        510,
+        630
+      ],
+      "district": "tour_de_presse",
+      "location": "Salle de Presse",
+      "required_items": [
+        "O08"
+      ],
+      "required_puzzles": [],
+      "reward_item": "O09",
+      "mechanic": "Apporter un café à la journaliste débordée. En remerciement, elle te prête son Badge Presse Officiel (O09).",
+      "unlocks": [
+        "H04",
+        "B05"
+      ],
+      "trigger_kind": "npc",
+      "trigger_target": "claire_moreau",
+      "time_cost": 15,
+      "clue_id": "C_V07"
+    },
+    {
+      "id": "V08",
+      "branch": "vert",
+      "title": "Le Bourrage Papier",
+      "time_label": "13h45",
+      "time_window": [
+        780,
+        870
+      ],
+      "district": "tour_de_presse",
+      "location": "Imprimerie",
+      "required_items": [
+        "O10",
+        "O04"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Bloquer les rotatives avec le Tampon « Ajourné » puis déclencher la surchauffe. L'alarme incendie retentit dans tout le bâtiment.",
+      "unlocks": [
+        "V17"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "imprimerie_rotatives",
+      "time_cost": 15,
+      "clue_id": "C_V08"
+    },
+    {
+      "id": "V09",
+      "branch": "vert",
+      "title": "L'Article Censuré",
+      "time_label": "10h00",
+      "time_window": [
+        570,
+        690
+      ],
+      "district": "tour_de_presse",
+      "location": "Salle de Presse",
+      "required_items": [
+        "O09"
+      ],
+      "required_puzzles": [
+        "B09"
+      ],
+      "mechanic": "Fouiller la corbeille de Claire Moreau après le pot-de-vin (B09). Reconstituer les bandelettes de l'article sur la « Commission ».",
+      "unlocks": [
+        "V13",
+        "S01"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "corbeille_presse",
+      "time_cost": 15,
+      "clue_id": "C_V09"
+    },
+    {
+      "id": "V10",
+      "branch": "vert",
+      "title": "L'Horloge du Hall",
+      "time_label": "12h00",
+      "time_window": [
+        690,
+        810
+      ],
+      "district": "palais_legislatif",
+      "location": "Hall du Parlement",
+      "required_items": [
+        "O02"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Comparer l'horloge murale du Hall avec la Montre à Décalage : l'horloge perd 15 secondes exactes à chaque fois qu'un Correcteur passe.",
+      "unlocks": [
+        "S03"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "horloge_hall",
+      "time_cost": 15,
+      "clue_id": "C_V10"
+    },
+    {
+      "id": "V11",
+      "branch": "vert",
+      "title": "La Livraison de Café",
+      "time_label": "08h30",
+      "time_window": [
+        480,
+        570
+      ],
+      "district": "esplanade_centrale",
+      "location": "Café du Coin",
+      "required_items": [
+        "O04"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Retarder la livraison de grains du Café. Le patron ferme à 10h30, forçant le Général Vane et Delcour à se voir dans le couloir.",
+      "unlocks": [
+        "B01"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "cafe_livraison",
+      "time_cost": 15,
+      "clue_id": "C_V11"
+    },
+    {
+      "id": "V12",
+      "branch": "vert",
+      "title": "Le Registre des Entrées",
+      "time_label": "11h15",
+      "time_window": [
+        630,
+        810
+      ],
+      "district": "archives_nationales",
+      "location": "Loge du Vigile",
+      "required_items": [
+        "O06"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Consulter le registre papier du vigile : chaque jour, un visiteur « M. Nul » signe à 07h59, avant même le début de la boucle.",
+      "unlocks": [
+        "S07",
+        "H11"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "registre_entrees",
+      "time_cost": 15,
+      "clue_id": "C_V12"
+    },
+    {
+      "id": "V13",
+      "branch": "vert",
+      "title": "Le Duel du Rédacteur",
+      "time_label": "12h30",
+      "time_window": [
+        720,
+        840
+      ],
+      "district": "tour_de_presse",
+      "location": "Salle de Presse",
+      "required_items": [
+        "O12"
+      ],
+      "required_puzzles": [
+        "V09"
+      ],
+      "mechanic": "Duel rhétorique contre Claire Moreau. Vaincue, elle accepte de publier la vérité en Une de l'édition de 14h00.",
+      "unlocks": [
+        "R05"
+      ],
+      "trigger_kind": "duel",
+      "trigger_target": "claire_moreau",
+      "time_cost": 30,
+      "clue_id": "C_V13"
+    },
+    {
+      "id": "V14",
+      "branch": "vert",
+      "title": "La Contre-Mesure du Kiosque",
+      "time_label": "11h00",
+      "time_window": [
+        630,
+        720
+      ],
+      "district": "esplanade_centrale",
+      "location": "Kiosque / Café",
+      "required_items": [
+        "O01"
+      ],
+      "required_puzzles": [
+        "V01"
+      ],
+      "min_loop": 2,
+      "mechanic": "Après avoir réussi V01 une fois, un Figurant donne un journal neuf au vigile pour bloquer ton plan. Observer son absence d'ombre.",
+      "unlocks": [
+        "S03"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "kiosque_esplanade",
+      "time_cost": 15,
+      "clue_id": "C_V14"
+    },
+    {
+      "id": "V15",
+      "branch": "vert",
+      "title": "Le Conduit d'Aération",
+      "time_label": "12h00",
+      "time_window": [
+        690,
+        840
+      ],
+      "district": "archives_nationales",
+      "location": "Archives Profondes",
+      "required_items": [
+        "O06"
+      ],
+      "required_puzzles": [
+        "V06"
+      ],
+      "mechanic": "Grâce aux plans V06, dévisser la grille de ventilation derrière l'étagère C4 pour observer l'arrière du mur du Hall.",
+      "unlocks": [
+        "H12"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "conduit_aeration",
+      "time_cost": 15,
+      "clue_id": "C_V15"
+    },
+    {
+      "id": "V16",
+      "branch": "vert",
+      "title": "L'Interrupteur de Secours",
+      "time_label": "13h00",
+      "time_window": [
+        750,
+        870
+      ],
+      "district": "archives_nationales",
+      "location": "Sous-sol Technique",
+      "required_items": [
+        "O06"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Trouver le disjoncteur général. Couper le courant de l'aile Est désactive les caméras de surveillance pendant 15 minutes.",
+      "unlocks": [
+        "S09",
+        "V17"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "disjoncteur_sous_sol",
+      "time_cost": 15,
+      "clue_id": "C_V16"
+    },
+    {
+      "id": "V17",
+      "branch": "vert",
+      "title": "La Double Diversion",
+      "time_label": "13h45",
+      "time_window": [
+        780,
+        900
+      ],
+      "district": "tour_de_presse",
+      "location": "Imprimerie + Hall",
+      "required_items": [
+        "O04"
+      ],
+      "required_puzzles": [
+        "V08",
+        "V16"
+      ],
+      "mechanic": "Déclencher l'alarme incendie (V08) pendant que le courant est coupé (V16). Le personnel et les Correcteurs sont saturés.",
+      "unlocks": [
+        "S19"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "imprimerie_rotatives",
+      "time_cost": 15,
+      "clue_id": "C_V17"
+    },
+    {
+      "id": "V18",
+      "branch": "vert",
+      "title": "Les Mots Croisés Codés",
+      "time_label": "09h30",
+      "time_window": [
+        540,
+        720
+      ],
+      "district": "tour_de_presse",
+      "location": "Salle de Presse / Kiosque",
+      "required_items": [
+        "O05"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Remplir les mots croisés du journal avec les noms des ministres : la diagonale grise forme un code à 4 chiffres (1908).",
+      "unlocks": [
+        "H12"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "kiosque_esplanade",
+      "time_cost": 15,
+      "clue_id": "C_V18"
+    },
+    {
+      "id": "V19",
+      "branch": "vert",
+      "title": "La Bande Sonore Inversée",
+      "time_label": "15h30",
+      "time_window": [
+        900,
+        1080
+      ],
+      "district": "tour_de_presse",
+      "location": "Salle de Presse",
+      "required_items": [
+        "O03"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Passer la bande du Dictaphone à l'envers sur le magnéto de la radio : on entend une voix métallique dicter l'heure du reset.",
+      "unlocks": [
+        "S14"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "studio_magneto",
+      "time_cost": 15,
+      "clue_id": "C_V19"
+    },
+    {
+      "id": "V20",
+      "branch": "vert",
+      "title": "Le Routage du Courrier",
+      "time_label": "09h00",
+      "time_window": [
+        510,
+        630
+      ],
+      "district": "palais_legislatif",
+      "location": "Hall du Parlement",
+      "required_items": [
+        "O04"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Intervertir deux dossiers sur le chariot postal : le Général Vane reçoit le relevé bancaire de Delcour et inversement.",
+      "unlocks": [
+        "B16"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "chariot_postal",
+      "time_cost": 15,
+      "clue_id": "C_V20"
+    },
+    {
+      "id": "S01",
+      "branch": "violet",
+      "title": "Le Visage Effacé",
+      "time_label": "10h00",
+      "time_window": [
+        570,
+        720
+      ],
+      "district": "palais_legislatif",
+      "location": "Hall du Parlement",
+      "required_items": [
+        "O01"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Examiner la photo de groupe officielle : un personnage au fond a le visage flouté qui devient plus net à chaque boucle.",
+      "unlocks": [
+        "S02"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "photo_officielle",
+      "time_cost": 0,
+      "clue_id": "C_S01"
+    },
+    {
+      "id": "S02",
+      "branch": "violet",
+      "title": "L'Avertissement Poli",
+      "time_label": "09h45",
+      "time_window": [
+        570,
+        690
+      ],
+      "district": "palais_legislatif",
+      "location": "Couloir du Parlement",
+      "required_items": [],
+      "required_puzzles": [
+        "B04"
+      ],
+      "mechanic": "M. Vermeer, en imperméable gris, t'appelle par ton prénom et te conseille poliment de « laisser la journée suivre son cours ». Noter son tic vocal.",
+      "unlocks": [
+        "S05"
+      ],
+      "trigger_kind": "npc",
+      "trigger_target": "correcteur_vermeer",
+      "time_cost": 15,
+      "clue_id": "C_S02"
+    },
+    {
+      "id": "S03",
+      "branch": "violet",
+      "title": "L'Homme Sans Ombre",
+      "time_label": "12h00",
+      "time_window": [
+        690,
+        780
+      ],
+      "district": "palais_legislatif",
+      "location": "Hall du Parlement",
+      "required_items": [],
+      "required_any": [
+        "V10",
+        "V14"
+      ],
+      "mechanic": "Suivre discrètement le Figurant du kiosque sans te faire voir. À 12h30, il disparaît à travers un mur plein du Hall.",
+      "unlocks": [
+        "S12"
+      ],
+      "trigger_kind": "npc",
+      "trigger_target": "correcteur_vermeer",
+      "time_cost": 15,
+      "clue_id": "C_S03"
+    },
+    {
+      "id": "S04",
+      "branch": "violet",
+      "title": "Le Murmure au Général",
+      "time_label": "13h30",
+      "time_window": [
+        780,
+        870
+      ],
+      "district": "palais_legislatif",
+      "location": "Couloir Est",
+      "required_items": [
+        "O01"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Observer un Figurant glisser un mot à l'oreille du Général Vane. Ses yeux s'éteignent et il oublie sa prise de conscience.",
+      "unlocks": [
+        "S08"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "couloir_est_murmure",
+      "time_cost": 15,
+      "clue_id": "C_S04"
+    },
+    {
+      "id": "S05",
+      "branch": "violet",
+      "title": "Les Lunettes de Stabilité",
+      "time_label": "12h15",
+      "time_window": [
+        690,
+        780
+      ],
+      "district": "palais_legislatif",
+      "location": "Couloir du Parlement",
+      "required_items": [],
+      "required_puzzles": [
+        "S02"
+      ],
+      "reward_item": "O13",
+      "mechanic": "Provoquer une contradiction temporelle (réciter la fin du journal à 08h30). Un Correcteur accourt, trébuche sur ta diversion et perd ses Lunettes (O13).",
+      "unlocks": [
+        "S07",
+        "S10",
+        "S12"
+      ],
+      "trigger_kind": "npc",
+      "trigger_target": "correcteur_vermeer",
+      "time_cost": 15,
+      "clue_id": "C_S05"
+    },
+    {
+      "id": "S06",
+      "branch": "violet",
+      "title": "Le Piège du Paradoxe",
+      "time_label": "10h30",
+      "time_window": [
+        600,
+        690
+      ],
+      "district": "tour_de_presse",
+      "location": "Salle de Presse",
+      "required_items": [],
+      "required_any": [
+        "B17",
+        "B04"
+      ],
+      "mechanic": "Forcer deux événements contradictoires simultanés pour obliger un Correcteur à matérialiser son terminal de correction.",
+      "unlocks": [
+        "S09"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "regie_paradoxe",
+      "time_cost": 15,
+      "clue_id": "C_S06"
+    },
+    {
+      "id": "S07",
+      "branch": "violet",
+      "title": "La Porte « En Travaux »",
+      "time_label": "11h00",
+      "time_window": [
+        630,
+        840
+      ],
+      "district": "palais_legislatif",
+      "location": "Couloir Nord",
+      "required_items": [
+        "O13"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Regarder la porte barrée « En travaux » avec les Lunettes : derrière les planches peintes, il n'y a aucun chantier, juste un sas gris.",
+      "unlocks": [
+        "S16"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "porte_en_travaux",
+      "time_cost": 15,
+      "clue_id": "C_S07"
+    },
+    {
+      "id": "S08",
+      "branch": "violet",
+      "title": "Briser l'Hypnose",
+      "time_label": "13h30",
+      "time_window": [
+        780,
+        870
+      ],
+      "district": "palais_legislatif",
+      "location": "Couloir Est",
+      "required_items": [
+        "O03"
+      ],
+      "required_puzzles": [
+        "S04"
+      ],
+      "mechanic": "Intercepter le Figurant avant qu'il n'atteigne le Général en lui faisant écouter sa propre voix enregistrée : il se fige 30 secondes.",
+      "unlocks": [
+        "B18"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "couloir_est_murmure",
+      "time_cost": 15,
+      "clue_id": "C_S08"
+    },
+    {
+      "id": "S09",
+      "branch": "violet",
+      "title": "Le Vol du Badge Blanc",
+      "time_label": "10h45",
+      "time_window": [
+        630,
+        720
+      ],
+      "district": "palais_legislatif",
+      "location": "Couloir Nord",
+      "required_items": [],
+      "required_puzzles": [
+        "S06",
+        "V16"
+      ],
+      "reward_item": "O14",
+      "mechanic": "Pendant que le Correcteur répare le paradoxe S06 dans le noir (V16), lui subtiliser le Badge Blanc Sans Nom (O14).",
+      "unlocks": [
+        "S16"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "porte_en_travaux",
+      "time_cost": 15,
+      "clue_id": "C_S09"
+    },
+    {
+      "id": "S10",
+      "branch": "violet",
+      "title": "Les Traces Figées",
+      "time_label": "08h30",
+      "time_window": [
+        480,
+        660
+      ],
+      "district": "palais_legislatif",
+      "location": "Hall du Parlement",
+      "required_items": [
+        "O13"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Avec les Lunettes, suivre les empreintes de pas argentées laissées par tes propres boucles précédentes jusqu'à une trappe.",
+      "unlocks": [
+        "S13"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "traces_figees",
+      "time_cost": 15,
+      "clue_id": "C_S10"
+    },
+    {
+      "id": "S11",
+      "branch": "violet",
+      "title": "Le Secrétaire Sans Visage",
+      "time_label": "12h30",
+      "time_window": [
+        720,
+        810
+      ],
+      "district": "palais_legislatif",
+      "location": "Bureau du Directeur",
+      "required_items": [
+        "O13"
+      ],
+      "required_puzzles": [
+        "B12"
+      ],
+      "mechanic": "La secrétaire qui bloque le couloir n'a pas de pupilles. En citant le nom du Cycle 0, elle se met en veille et libère le passage.",
+      "unlocks": [
+        "B14"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "bureau_directeur_acces",
+      "time_cost": 15,
+      "clue_id": "C_S11"
+    },
+    {
+      "id": "S12",
+      "branch": "violet",
+      "title": "La Porte Invisible du Hall",
+      "time_label": "12h30",
+      "time_window": [
+        720,
+        840
+      ],
+      "district": "palais_legislatif",
+      "location": "Hall Nord du Parlement",
+      "required_items": [
+        "O13"
+      ],
+      "required_puzzles": [
+        "S03"
+      ],
+      "verrou": "verrou_1_acces",
+      "mechanic": "Examiner le mur traversé par le Figurant avec les Lunettes : une porte marquée « Commission de Stabilité — Archiviste Zéro » apparaît.",
+      "unlocks": [
+        "S20",
+        "R02"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "porte_invisible",
+      "time_cost": 15,
+      "clue_id": "C_S12"
+    },
+    {
+      "id": "S13",
+      "branch": "violet",
+      "title": "La Cache d'Anomalies",
+      "time_label": "09h15",
+      "time_window": [
+        540,
+        720
+      ],
+      "district": "archives_nationales",
+      "location": "Sous-sol des Archives",
+      "required_items": [
+        "O06"
+      ],
+      "required_puzzles": [
+        "S10"
+      ],
+      "mechanic": "Ouvrir la trappe des empreintes figées : y trouver 4 carnets identiques au tien, remplis d'anciennes tentatives ratées.",
+      "unlocks": [
+        "H13"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "trappe_anomalies",
+      "time_cost": 15,
+      "clue_id": "C_S13"
+    },
+    {
+      "id": "S14",
+      "branch": "violet",
+      "title": "Le Signal de 23h45",
+      "time_label": "23h45",
+      "time_window": [
+        1380,
+        1440
+      ],
+      "district": "tour_de_presse",
+      "location": "Toit Tour de Presse",
+      "required_items": [
+        "O13"
+      ],
+      "required_puzzles": [
+        "V19"
+      ],
+      "mechanic": "Rester jusqu'aux dernières minutes avant le reset : les antennes du toit émettent une onde bleue qui efface les souvenirs avant minuit.",
+      "unlocks": [
+        "R01"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "toit_antennes",
+      "time_cost": 15,
+      "clue_id": "C_S14"
+    },
+    {
+      "id": "S15",
+      "branch": "violet",
+      "title": "Le Duel du Correcteur",
+      "time_label": "14h30",
+      "time_window": [
+        840,
+        960
+      ],
+      "district": "palais_legislatif",
+      "location": "Couloir Nord",
+      "required_items": [
+        "O13",
+        "O14"
+      ],
+      "required_puzzles": [],
+      "mechanic": "M. Vermeer bloque ta route. Combat atypique : ses projectiles ralentissent le temps. Il faut esquiver vers l'arrière pour briser sa boucle.",
+      "unlocks": [
+        "R04"
+      ],
+      "trigger_kind": "duel",
+      "trigger_target": "correcteur_vermeer",
+      "time_cost": 30,
+      "clue_id": "C_S15"
+    },
+    {
+      "id": "S16",
+      "branch": "violet",
+      "title": "Le Sas de Maintenance",
+      "time_label": "13h00",
+      "time_window": [
+        750,
+        900
+      ],
+      "district": "palais_legislatif",
+      "location": "Couloir Nord",
+      "required_items": [
+        "O14"
+      ],
+      "required_puzzles": [
+        "S07"
+      ],
+      "verrou": "verrou_2_code",
+      "mechanic": "Ouvrir la porte « En travaux » avec le Badge Blanc. À l'intérieur, un moniteur affiche la jauge de Dissonance de la journée en temps réel.",
+      "unlocks": [
+        "R05"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "porte_en_travaux",
+      "time_cost": 15,
+      "clue_id": "C_S16"
+    },
+    {
+      "id": "S17",
+      "branch": "violet",
+      "title": "Le PNJ Remplacé",
+      "time_label": "15h00",
+      "time_window": [
+        870,
+        990
+      ],
+      "district": "esplanade_centrale",
+      "location": "Café du Coin",
+      "required_items": [
+        "O13"
+      ],
+      "required_puzzles": [],
+      "min_loop": 5,
+      "mechanic": "À partir de la boucle 5, un client habituel est remplacé par un sosie qui ne cligne pas. Le démasquer révèle les horaires de patrouille des Correcteurs.",
+      "unlocks": [
+        "R06"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "cafe_sosie",
+      "time_cost": 15,
+      "clue_id": "C_S17"
+    },
+    {
+      "id": "S18",
+      "branch": "violet",
+      "title": "La Saturation du Système",
+      "time_label": "14h00",
+      "time_window": [
+        810,
+        960
+      ],
+      "district": "palais_legislatif",
+      "location": "Parlement",
+      "required_items": [],
+      "required_any": [
+        "B15",
+        "B20"
+      ],
+      "mechanic": "Observer comment les Correcteurs réagissent à une crise politique : ils ne peuvent colmater qu'une zone à la fois.",
+      "unlocks": [
+        "S19"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "hemicycle_tribune",
+      "time_cost": 15,
+      "clue_id": "C_S18"
+    },
+    {
+      "id": "S19",
+      "branch": "violet",
+      "title": "La Brèche Simultanée",
+      "time_label": "14h00",
+      "time_window": [
+        810,
+        930
+      ],
+      "district": "palais_legislatif",
+      "location": "Hall du Parlement",
+      "required_items": [],
+      "required_puzzles": [
+        "S18",
+        "V17"
+      ],
+      "verrou": "verrou_3_faille",
+      "mechanic": "Déclencher un paradoxe politique + l'alarme de l'imprimerie en même temps : le Correcteur de la Porte Invisible est forcé de partir.",
+      "unlocks": [
+        "S20",
+        "R05"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "porte_invisible",
+      "time_cost": 15,
+      "clue_id": "C_S19"
+    },
+    {
+      "id": "S20",
+      "branch": "violet",
+      "title": "Le Carnet du Veilleur",
+      "time_label": "14h15",
+      "time_window": [
+        840,
+        1440
+      ],
+      "district": "salle_des_horloges",
+      "location": "Sas Protocole",
+      "required_items": [],
+      "required_puzzles": [
+        "S12",
+        "S19"
+      ],
+      "mechanic": "Dans l'antichambre de la Salle des Horloges, lire les dates barrées sur le registre du Gardien : 4 812 cycles déjà écoulés.",
+      "unlocks": [
+        "R07"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "registre_veilleur",
+      "time_cost": 15,
+      "clue_id": "C_S20"
+    },
+    {
+      "id": "H01",
+      "branch": "orange",
+      "title": "Le Déjà-Vu du Boulanger",
+      "time_label": "08h30",
+      "time_window": [
+        480,
+        1440
+      ],
+      "district": "esplanade_centrale",
+      "location": "Café du Coin",
+      "required_items": [
+        "O08"
+      ],
+      "required_puzzles": [],
+      "min_loop": 2,
+      "mechanic": "Parler au patron du Café sur plusieurs boucles en commandant sa boisson secrète. Sa mémoire résiduelle s'éveille : il se souvient d'hier.",
+      "unlocks": [
+        "H05",
+        "H09",
+        "H15"
+      ],
+      "trigger_kind": "npc",
+      "trigger_target": "boulanger",
+      "time_cost": 15,
+      "clue_id": "C_H01"
+    },
+    {
+      "id": "H02",
+      "branch": "orange",
+      "title": "Le Sacrifice Moral",
+      "time_label": "09h30",
+      "time_window": [
+        540,
+        660
+      ],
+      "district": "palais_legislatif",
+      "location": "Hall du Parlement",
+      "required_items": [],
+      "required_puzzles": [],
+      "mechanic": "Choix moral : tu peux dénoncer la jeune journaliste (ou utiliser le laissez-passer de Léo) pour entrer vite chez le Directeur. Mémorisé par le Gardien.",
+      "unlocks": [
+        "B14",
+        "H16"
+      ],
+      "trigger_kind": "npc",
+      "trigger_target": "directeur",
+      "time_cost": 15,
+      "clue_id": "C_H02"
+    },
+    {
+      "id": "H03",
+      "branch": "orange",
+      "title": "Sauver la Journaliste",
+      "time_label": "09h20",
+      "time_window": [
+        540,
+        600
+      ],
+      "district": "tour_de_presse",
+      "location": "Salle de Presse",
+      "required_items": [
+        "O01"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Prévenir la journaliste avant l'arrivée des gardes grâce à une info d'une boucle précédente. Elle te confie ses notes sur le Cycle 0.",
+      "unlocks": [
+        "H07"
+      ],
+      "trigger_kind": "npc",
+      "trigger_target": "claire_moreau",
+      "time_cost": 15,
+      "clue_id": "C_H03"
+    },
+    {
+      "id": "H04",
+      "branch": "orange",
+      "title": "Le Thé au Lieu du Café",
+      "time_label": "10h00",
+      "time_window": [
+        570,
+        720
+      ],
+      "district": "esplanade_centrale",
+      "location": "Café du Coin",
+      "required_items": [
+        "O08"
+      ],
+      "required_puzzles": [],
+      "min_loop": 2,
+      "mechanic": "Léo Marchand change de boisson entre deux boucles (thé au lieu de café). Lui demander pourquoi révèle qu'il fait le même cauchemar de guerre chaque nuit.",
+      "unlocks": [
+        "H09"
+      ],
+      "trigger_kind": "npc",
+      "trigger_target": "leo_marchand",
+      "time_cost": 15,
+      "clue_id": "C_H04"
+    },
+    {
+      "id": "H05",
+      "branch": "orange",
+      "title": "La Recette d'Avant",
+      "time_label": "11h00",
+      "time_window": [
+        630,
+        840
+      ],
+      "district": "esplanade_centrale",
+      "location": "Café du Coin",
+      "required_items": [],
+      "required_puzzles": [
+        "H01"
+      ],
+      "mechanic": "Le boulanger te donne une vieille clé rouillée trouvée « avant le premier matin ». Elle ouvre le tiroir condamné des Archives.",
+      "unlocks": [
+        "H12"
+      ],
+      "trigger_kind": "npc",
+      "trigger_target": "boulanger",
+      "time_cost": 15,
+      "clue_id": "C_H05"
+    },
+    {
+      "id": "H06",
+      "branch": "orange",
+      "title": "La Révolte des Figurants",
+      "time_label": "11h30",
+      "time_window": [
+        660,
+        780
+      ],
+      "district": "palais_legislatif",
+      "location": "Hall du Parlement",
+      "required_items": [],
+      "required_puzzles": [
+        "B17"
+      ],
+      "mechanic": "Après la gaffe du prompteur, écouter les citoyens ordinaires : même en sachant qu'on leur ment, la moitié préfère ne rien changer.",
+      "unlocks": [
+        "R07"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "hall_citoyens",
+      "time_cost": 15,
+      "clue_id": "C_H06"
+    },
+    {
+      "id": "H07",
+      "branch": "orange",
+      "title": "L'Enquête Perdue",
+      "time_label": "12h00",
+      "time_window": [
+        690,
+        840
+      ],
+      "district": "tour_de_presse",
+      "location": "Salle de Presse",
+      "required_items": [],
+      "required_puzzles": [
+        "H03"
+      ],
+      "mechanic": "Lire le carnet caché de la journaliste : elle avait photographié un homme qui te ressemble trait pour trait en train d'installer le Protocole.",
+      "unlocks": [
+        "H14"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "carnet_journaliste",
+      "time_cost": 15,
+      "clue_id": "C_H07"
+    },
+    {
+      "id": "H08",
+      "branch": "orange",
+      "title": "Le Vigile Philosophe",
+      "time_label": "11h15",
+      "time_window": [
+        660,
+        750
+      ],
+      "district": "esplanade_centrale",
+      "location": "Café du Coin",
+      "required_items": [
+        "O08"
+      ],
+      "required_puzzles": [
+        "V01"
+      ],
+      "reward_item": "O06",
+      "mechanic": "T'asseoir avec Sébastien Kael pendant qu'il râle pour son journal. Il t'avoue qu'il sait que la porte ne protège rien, mais il aime sa routine.",
+      "unlocks": [
+        "H11"
+      ],
+      "trigger_kind": "npc",
+      "trigger_target": "vigile",
+      "time_cost": 15,
+      "clue_id": "C_H08"
+    },
+    {
+      "id": "H09",
+      "branch": "orange",
+      "title": "Le Réveil Collectif",
+      "time_label": "16h00",
+      "time_window": [
+        930,
+        1080
+      ],
+      "district": "esplanade_centrale",
+      "location": "Café du Coin",
+      "required_items": [],
+      "required_puzzles": [
+        "H01",
+        "H04"
+      ],
+      "mechanic": "Réunir le boulanger et Léo au Café : en croisant leurs cauchemars, ils réalisent la boucle pendant 2 minutes avant de paniquer.",
+      "unlocks": [
+        "R08"
+      ],
+      "trigger_kind": "npc",
+      "trigger_target": "boulanger",
+      "time_cost": 15,
+      "clue_id": "C_H09"
+    },
+    {
+      "id": "H10",
+      "branch": "orange",
+      "title": "Le Choix du Médecin",
+      "time_label": "15h00",
+      "time_window": [
+        870,
+        1020
+      ],
+      "district": "palais_legislatif",
+      "location": "Hall du Parlement",
+      "required_items": [
+        "O01"
+      ],
+      "required_puzzles": [],
+      "mechanic": "Un vieux médecin hésite à publier un rapport sur le stress chronique de la ville. L'aider ou le dissuader modifie son destin final.",
+      "unlocks": [
+        "H16",
+        "R08"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "hall_medecin",
+      "time_cost": 15,
+      "clue_id": "C_H10"
+    },
+    {
+      "id": "H11",
+      "branch": "orange",
+      "title": "Qui est « M. Nul » ?",
+      "time_label": "12h30",
+      "time_window": [
+        720,
+        900
+      ],
+      "district": "archives_nationales",
+      "location": "Archives Nationales",
+      "required_items": [
+        "O06"
+      ],
+      "required_puzzles": [
+        "V12"
+      ],
+      "mechanic": "Croiser la signature de « M. Nul » (07h59) avec les fiches de paie du ministère : c'est ton propre matricule d'Archiviste.",
+      "unlocks": [
+        "H14"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "registre_entrees",
+      "time_cost": 15,
+      "clue_id": "C_H11"
+    },
+    {
+      "id": "H12",
+      "branch": "orange",
+      "title": "Le Tiroir Condamné",
+      "time_label": "13h00",
+      "time_window": [
+        750,
+        960
+      ],
+      "district": "archives_nationales",
+      "location": "Archives Profondes",
+      "required_items": [],
+      "required_any": [
+        "V18",
+        "H05"
+      ],
+      "verrou": "verrou_1_acces",
+      "mechanic": "Ouvrir le tiroir secret (code 1908 ou clé du boulanger). Contient les plans originaux de la Salle des Horloges et un dossier scellé.",
+      "unlocks": [
+        "H14"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "tiroir_condamne",
+      "time_cost": 15,
+      "clue_id": "C_H12"
+    },
+    {
+      "id": "H13",
+      "branch": "orange",
+      "title": "Les Quatre Carnets",
+      "time_label": "10h00",
+      "time_window": [
+        570,
+        780
+      ],
+      "district": "archives_nationales",
+      "location": "Sous-sol des Archives",
+      "required_items": [],
+      "required_puzzles": [
+        "S13"
+      ],
+      "mechanic": "Comparer l'écriture des 4 vieux carnets : les 3 premiers voulaient briser la boucle, le 4e a écrit « Ne touchez à rien ».",
+      "unlocks": [
+        "R07"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "trappe_anomalies",
+      "time_cost": 15,
+      "clue_id": "C_H13"
+    },
+    {
+      "id": "H14",
+      "branch": "orange",
+      "title": "Ta Propre Signature",
+      "time_label": "13h15",
+      "time_window": [
+        780,
+        960
+      ],
+      "district": "archives_nationales",
+      "location": "Archives Profondes",
+      "required_items": [],
+      "required_puzzles": [
+        "H11",
+        "H12"
+      ],
+      "reward_item": "O15",
+      "mechanic": "Trouver la Page Arrachée du Cycle 0 (O15) : c'est toi qui as co-signé l'activation de la boucle pour stopper une vraie guerre irréversible.",
+      "unlocks": [
+        "H15",
+        "R07"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "tiroir_condamne",
+      "time_cost": 15,
+      "clue_id": "C_H14"
+    },
+    {
+      "id": "H15",
+      "branch": "orange",
+      "title": "L'Adieu au Boulanger",
+      "time_label": "17h00",
+      "time_window": [
+        990,
+        1140
+      ],
+      "district": "esplanade_centrale",
+      "location": "Café du Coin",
+      "required_items": [],
+      "required_puzzles": [
+        "H01",
+        "H14"
+      ],
+      "mechanic": "Dire au boulanger que demain pourrait être un vrai lendemain. Il te demande simplement : « Est-ce que mon fils grandira enfin ? »",
+      "unlocks": [
+        "R08"
+      ],
+      "trigger_kind": "npc",
+      "trigger_target": "boulanger",
+      "time_cost": 15,
+      "clue_id": "C_H15"
+    },
+    {
+      "id": "H16",
+      "branch": "orange",
+      "title": "Le Poids des Sacrifices",
+      "time_label": "17h30",
+      "time_window": [
+        1020,
+        1440
+      ],
+      "district": "palais_legislatif",
+      "location": "Hall du Parlement",
+      "required_items": [],
+      "required_any": [
+        "H02",
+        "H03",
+        "H10"
+      ],
+      "mechanic": "Synthèse invisible de tous tes actes de « joueur pressé » (vols, dénonciations, trahisons faites parce que « tout recommence »).",
+      "unlocks": [
+        "R07"
+      ],
+      "trigger_kind": "synthesis",
+      "trigger_target": "carnet_synthese",
+      "time_cost": 0,
+      "clue_id": "C_H16"
+    },
+    {
+      "id": "R01",
+      "branch": "rouge",
+      "title": "Comprendre le Reset",
+      "time_label": "23h45",
+      "time_window": [
+        1380,
+        1440
+      ],
+      "district": "palais_legislatif",
+      "location": "Tout lieu",
+      "required_items": [
+        "O01"
+      ],
+      "required_puzzles": [
+        "S14"
+      ],
+      "mechanic": "Relier sur le Graphe l'horaire de minuit, l'onde bleue des antennes et la catastrophe politique : la boucle se déclenche à l'impact.",
+      "unlocks": [
+        "R02"
+      ],
+      "trigger_kind": "synthesis",
+      "trigger_target": "carnet_synthese",
+      "time_cost": 0,
+      "clue_id": "C_R01"
+    },
+    {
+      "id": "R02",
+      "branch": "rouge",
+      "title": "La Preuve Absolue",
+      "time_label": "Variable",
+      "time_window": [
+        480,
+        1440
+      ],
+      "district": "palais_legislatif",
+      "location": "Graphe de Corrélation",
+      "required_items": [
+        "O01"
+      ],
+      "required_puzzles": [
+        "B19",
+        "S12"
+      ],
+      "mechanic": "Relier sur le Graphe le truquage du vote (B19) et l'existence de la Commission (S12) pour formuler l'Hypothèse Finale.",
+      "unlocks": [
+        "R03"
+      ],
+      "trigger_kind": "synthesis",
+      "trigger_target": "carnet_synthese",
+      "time_cost": 0,
+      "clue_id": "C_R02"
+    },
+    {
+      "id": "R03",
+      "branch": "rouge",
+      "title": "Le Plan de la Boucle Parfaite",
+      "time_label": "08h00",
+      "time_window": [
+        480,
+        1440
+      ],
+      "district": "esplanade_centrale",
+      "location": "Graphe de Corrélation",
+      "required_items": [
+        "O01",
+        "O02"
+      ],
+      "required_puzzles": [],
+      "requires_all_verrous": true,
+      "mechanic": "Planifier son itinéraire chronologique complet sur la Montre à Décalage pour tout exécuter en une seule journée.",
+      "unlocks": [
+        "R04"
+      ],
+      "trigger_kind": "synthesis",
+      "trigger_target": "carnet_synthese",
+      "time_cost": 0,
+      "clue_id": "C_R03"
+    },
+    {
+      "id": "R04",
+      "branch": "rouge",
+      "title": "La Course Contre l'Horloge",
+      "time_label": "08h30 → 13h45",
+      "time_window": [
+        510,
+        840
+      ],
+      "district": "palais_legislatif",
+      "location": "Toute la capitale",
+      "required_items": [
+        "O04",
+        "O06",
+        "O13"
+      ],
+      "required_puzzles": [
+        "R03"
+      ],
+      "mechanic": "Exécuter sans erreur sa chaîne d'effets papillon (Chemin A ou B) pour rassembler l'Accès, le Code/Badge et la Diversion.",
+      "unlocks": [
+        "R05"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "quai_conscrits",
+      "time_cost": 15,
+      "clue_id": "C_R04"
+    },
+    {
+      "id": "R05",
+      "branch": "rouge",
+      "title": "L'Assaut de 14h00",
+      "time_label": "14h00",
+      "time_window": [
+        810,
+        900
+      ],
+      "district": "palais_legislatif",
+      "location": "Hall Nord du Parlement",
+      "required_items": [],
+      "required_any": [
+        "B20",
+        "S19"
+      ],
+      "mechanic": "Pendant que les Correcteurs courent colmater le chaos simultané, franchir la Porte Invisible du Hall avant qu'elle ne se referme.",
+      "unlocks": [
+        "R06"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "porte_invisible",
+      "time_cost": 15,
+      "clue_id": "C_R05"
+    },
+    {
+      "id": "R06",
+      "branch": "rouge",
+      "title": "L'Antichambre du Temps",
+      "time_label": "14h15",
+      "time_window": [
+        840,
+        1440
+      ],
+      "district": "salle_des_horloges",
+      "location": "Salle des Horloges",
+      "required_items": [],
+      "required_any": [
+        "B18",
+        "S16"
+      ],
+      "mechanic": "Déverrouiller la porte scellée (Code du Général OU Badge Blanc). Les murs affichent des flashs en noir et blanc du monde hors-boucle.",
+      "unlocks": [
+        "R07"
+      ],
+      "trigger_kind": "interactable",
+      "trigger_target": "sas_protocole",
+      "time_cost": 0,
+      "clue_id": "C_R06"
+    },
+    {
+      "id": "R07",
+      "branch": "rouge",
+      "title": "Le Face-à-Face du Gardien",
+      "time_label": "Hors du temps",
+      "time_window": [
+        0,
+        1440
+      ],
+      "district": "salle_des_horloges",
+      "location": "Salle des Horloges",
+      "required_items": [
+        "O01"
+      ],
+      "required_puzzles": [
+        "R06"
+      ],
+      "mechanic": "Duel Inversé façon Undertale : les projectiles te ralentissent avec des souvenirs doux. Le bouton MAINTENIR grossit, BRISER vibre. O15 débloque le dialogue caché.",
+      "unlocks": [
+        "R08"
+      ],
+      "trigger_kind": "duel",
+      "trigger_target": "gardien",
+      "time_cost": 0,
+      "clue_id": "C_R07"
+    },
+    {
+      "id": "R08",
+      "branch": "rouge",
+      "title": "Le Choix & Le Double Bilan",
+      "time_label": "Fin du jeu",
+      "time_window": [
+        0,
+        1440
+      ],
+      "district": "salle_des_horloges",
+      "location": "Écran de Fin",
+      "required_items": [],
+      "required_puzzles": [
+        "R07"
+      ],
+      "mechanic": "Briser la boucle (futur imprévisible, bilan instable, ciel nouveau) OU Maintenir la boucle (tu deviens le nouveau Gardien, bilan figé, « À demain, 08h00 »).",
+      "unlocks": [],
+      "trigger_kind": "synthesis",
+      "trigger_target": "carnet_synthese",
+      "time_cost": 0,
+      "clue_id": "C_R08"
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="1_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/npc.tscn" id="2_res"]
+[ext_resource type="Script" path="res://scripts/entities/interactable.gd" id="3_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/cafe_du_coin.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_lampe.png" id="5_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_poubelle.png" id="6_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_kiosque.png" id="7_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_chaise.png" id="8_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_bureau.png" id="9_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_pile_cartons.png" id="10_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_banc.png" id="11_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_bouche_egout.png" id="12_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectShape_inter"]
+size = Vector2(92, 68)
+
+[node name="EsplanadeCentrale" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Ground" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -820.0
+offset_top = -520.0
+offset_right = 820.0
+offset_bottom = 520.0
+color = Color(0.18, 0.19, 0.22, 1)
+
+[node name="FloorPlaza" type="ColorRect" parent="."]
+z_index = -9
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.33, 0.32, 0.30, 1)
+
+[node name="AccentRect_0" type="ColorRect" parent="."]
+z_index = -8
+offset_left = -640.0
+offset_top = 260.0
+offset_right = 640.0
+offset_bottom = 355.0
+color = Color(0.14, 0.15, 0.18, 1)
+
+[node name="Decor_0" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-300, -180)
+texture = ExtResource("4_tex")
+
+[node name="Decor_1" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-70, -160)
+texture = ExtResource("5_tex")
+
+[node name="Decor_2" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(360, -160)
+texture = ExtResource("5_tex")
+
+[node name="Decor_3" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-155, -75)
+texture = ExtResource("6_tex")
+
+[node name="Kiosque" type="Node2D" parent="."]
+position = Vector2(220, -150)
+script = ExtResource("3_res")
+interactable_id = "kiosque_esplanade"
+prompt_label = "Kiosque à Journaux (O05 / V14 / V18)"
+action_type = "kiosk"
+flavour_text = "Édition Spéciale du 14 octobre : « CRISE FRONTALIÈRE : LE VOTE CE SOIR »."
+
+[node name="Sprite2D" type="Sprite2D" parent="Kiosque"]
+texture_filter = 1
+texture = ExtResource("7_tex")
+
+[node name="TitleTag" type="Label" parent="Kiosque"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Kiosque à Journaux"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="Kiosque"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Kiosque/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="BanniereSlogan" type="Node2D" parent="."]
+position = Vector2(-480, 120)
+script = ExtResource("3_res")
+interactable_id = "banniere_slogan"
+prompt_label = "Bannière du Congrès (V02)"
+action_type = "puzzle_station"
+flavour_text = "Grande bannière officielle de l'Esplanade."
+
+[node name="Visual" type="ColorRect" parent="BanniereSlogan"]
+offset_left = -30.0
+offset_top = -22.0
+offset_right = 30.0
+offset_bottom = 22.0
+color = Color(0.55, 0.16, 0.22, 1)
+
+[node name="TitleTag" type="Label" parent="BanniereSlogan"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Bannière Slogan"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="BanniereSlogan"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BanniereSlogan/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="CafeArriereSalle" type="Node2D" parent="."]
+position = Vector2(-440, -100)
+script = ExtResource("3_res")
+interactable_id = "cafe_arriere_salle"
+prompt_label = "Arrière-salle du Café (B01 — 15h00)"
+action_type = "puzzle_station"
+flavour_text = "Une alcôve discrète derrière le Café où les notables se croient à l'abri des oreilles."
+
+[node name="Sprite2D" type="Sprite2D" parent="CafeArriereSalle"]
+texture_filter = 1
+texture = ExtResource("8_tex")
+
+[node name="TitleTag" type="Label" parent="CafeArriereSalle"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Arrière-salle (15h)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="CafeArriereSalle"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CafeArriereSalle/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="CafeServeur" type="Node2D" parent="."]
+position = Vector2(-180, -40)
+script = ExtResource("3_res")
+interactable_id = "cafe_serveur"
+prompt_label = "Table du Serveur — Enveloppe brune (B09)"
+action_type = "puzzle_station"
+flavour_text = "Un serveur glisse discrètement une enveloppe brune sous un plateau."
+
+[node name="Sprite2D" type="Sprite2D" parent="CafeServeur"]
+texture_filter = 1
+texture = ExtResource("9_tex")
+
+[node name="TitleTag" type="Label" parent="CafeServeur"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Table du Serveur"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="CafeServeur"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CafeServeur/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="CafeTypographe" type="Node2D" parent="."]
+position = Vector2(-380, 10)
+script = ExtResource("3_res")
+interactable_id = "cafe_typographe"
+prompt_label = "Typographe endormi (V03 -> O10)"
+action_type = "puzzle_station"
+flavour_text = "Un typographe de la Tour de Presse somnole devant une tasse vide."
+
+[node name="Sprite2D" type="Sprite2D" parent="CafeTypographe"]
+texture_filter = 1
+texture = ExtResource("8_tex")
+
+[node name="TitleTag" type="Label" parent="CafeTypographe"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Typographe (V03)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="CafeTypographe"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CafeTypographe/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="CafeLivraison" type="Node2D" parent="."]
+position = Vector2(-520, -20)
+script = ExtResource("3_res")
+interactable_id = "cafe_livraison"
+prompt_label = "Livraison de grains de Café (V11)"
+action_type = "puzzle_station"
+flavour_text = "Des sacs de café attendent le tampon de réception matinal."
+
+[node name="Sprite2D" type="Sprite2D" parent="CafeLivraison"]
+texture_filter = 1
+texture = ExtResource("10_tex")
+
+[node name="TitleTag" type="Label" parent="CafeLivraison"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Livraison Café"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="CafeLivraison"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CafeLivraison/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="CafeSosie" type="Node2D" parent="."]
+position = Vector2(-110, 45)
+script = ExtResource("3_res")
+interactable_id = "cafe_sosie"
+prompt_label = "Client qui ne cligne pas (S17 — Boucle 5+)"
+action_type = "puzzle_station"
+flavour_text = "Un habitué immobile fixe le vide sans jamais cligner des paupières."
+
+[node name="Sprite2D" type="Sprite2D" parent="CafeSosie"]
+texture_filter = 1
+texture = ExtResource("8_tex")
+
+[node name="TitleTag" type="Label" parent="CafeSosie"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Client étrange (S17)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="CafeSosie"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CafeSosie/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="BancEsplanade" type="Node2D" parent="."]
+position = Vector2(20, 130)
+script = ExtResource("3_res")
+interactable_id = "banc_esplanade"
+prompt_label = "Banc — Montre à Décalage (Passer le temps)"
+action_type = "bench"
+flavour_text = "Vous examinez cet endroit."
+
+[node name="Sprite2D" type="Sprite2D" parent="BancEsplanade"]
+texture_filter = 1
+texture = ExtResource("11_tex")
+
+[node name="TitleTag" type="Label" parent="BancEsplanade"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Banc (Horloge O02)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="BancEsplanade"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BancEsplanade/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="StationMetro" type="Node2D" parent="."]
+position = Vector2(420, 180)
+script = ExtResource("3_res")
+interactable_id = "metro_esplanade"
+prompt_label = "Prendre le Métro de Valcorne (-15 min)"
+action_type = "metro"
+flavour_text = "Vous examinez cet endroit."
+
+[node name="Sprite2D" type="Sprite2D" parent="StationMetro"]
+texture_filter = 1
+texture = ExtResource("12_tex")
+
+[node name="TitleTag" type="Label" parent="StationMetro"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.55, 0.85, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Ⓜ MÉTRO — ESPLANADE"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="StationMetro"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StationMetro/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="Player" parent="." instance=ExtResource("1_res")]
+position = Vector2(0, 30)
+
+[node name="NPC_boulanger" parent="." instance=ExtResource("2_res")]
+position = Vector2(-270, -50)
+npc_id = "boulanger"
+district_id = "esplanade_centrale"
+always_visible_in_slice = true
+
+[node name="NPC_vigile" parent="." instance=ExtResource("2_res")]
+position = Vector2(170, -45)
+npc_id = "vigile"
+district_id = "esplanade_centrale"
+always_visible_in_slice = true
+
+[node name="NPC_correcteur_vermeer" parent="." instance=ExtResource("2_res")]
+position = Vector2(350, -40)
+npc_id = "correcteur_vermeer"
+district_id = "esplanade_centrale"
+always_visible_in_slice = true

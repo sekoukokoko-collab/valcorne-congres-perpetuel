@@ -1,0 +1,141 @@
+{
+  "districts": [
+    {
+      "id": "esplanade_centrale",
+      "name": "Esplanade Centrale",
+      "subtitle": "Kiosque, Café du Coin, Affiches (Point de départ — 08h00)",
+      "scene_path": "res://scenes/districts/esplanade_centrale.tscn",
+      "playable": true,
+      "metro_cost_minutes": 15,
+      "connections": ["palais_legislatif", "etat_major", "archives_nationales", "tour_de_presse", "gare_centrale"],
+      "palette_hint": "#c2a253",
+      "map_pos": [0.5, 0.52],
+      "ambient_briefs": [
+        "Les tramways grincent sur l'Esplanade. Une odeur de pain chaud sort du Café du Coin.",
+        "Des haut-parleurs répètent que l'incident frontalier est « mineur et maîtrisé ».",
+        "Un vendeur empile les éditions spéciales devant le kiosque à journaux."
+      ],
+      "loop_variations": {
+        "1": "Affiche géante : « SÉCURITÉ NATIONALE — Déficit maîtrisé à 12 % »",
+        "2": "Affiche géante : « SAUVEGARDE NATIONALE — Déficit ajusté à 12,4 % »",
+        "3": "Affiche géante : « PRÉVENTION NATIONALE — Le kiosque sert du thé au lieu du café »",
+        "4": "Affiche géante : « TRANSITION NATIONALE — Un homme en imperméable gris observe le Café »"
+      }
+    },
+    {
+      "id": "palais_legislatif",
+      "name": "Palais Législatif",
+      "subtitle": "Hall du Parlement, Salle du Conseil & Bureaux (Vote de guerre à 22h30)",
+      "scene_path": "res://scenes/districts/palais_legislatif.tscn",
+      "playable": true,
+      "metro_cost_minutes": 15,
+      "connections": ["esplanade_centrale", "archives_nationales", "etat_major", "tour_de_presse"],
+      "palette_hint": "#7c233a",
+      "map_pos": [0.5, 0.18],
+      "ambient_briefs": [
+        "Les colonnes de marbre froid résonnent des pas pressés des attachés parlementaires.",
+        "La grande horloge murale du Hall bat la mesure avec un léger décalage.",
+        "Les couloirs feutrés sentent la cire, le vieux papier et les promesses électorales."
+      ],
+      "loop_variations": {
+        "1": "Bannière du Hall : « RÉVOLUTION & SÉCURITÉ » — Budget affiché : 12,0 %",
+        "2": "Bannière du Hall : « RÉFORME & PRÉVENTION » — Budget affiché : 12,4 %",
+        "3": "Bannière du Hall : « TRANSITION & STABILITÉ » — Un portrait officiel a été flouté",
+        "4": "Bannière du Hall : « STABILITÉ PERPÉTUELLE » — Le portrait du mur nord a disparu"
+      }
+    },
+    {
+      "id": "etat_major",
+      "name": "État-Major & Ministère Défense",
+      "subtitle": "Plans de mobilisation, Salle de Guerre & Bureau du Général Vane",
+      "scene_path": "res://scenes/districts/etat_major.tscn",
+      "playable": true,
+      "metro_cost_minutes": 15,
+      "connections": ["esplanade_centrale", "palais_legislatif", "gare_centrale"],
+      "palette_hint": "#2b4b73",
+      "map_pos": [0.82, 0.24],
+      "ambient_briefs": [
+        "Écrans radar ambre et cartes murales couvertes de pions rouges.",
+        "Un téléphone rouge grésille dans le couloir de l'État-Major."
+      ],
+      "loop_variations": {
+        "1": "Tableau des pertes estimées : 0,8 %",
+        "2": "Tableau des pertes estimées : 1,2 %",
+        "3": "Tableau des pertes estimées : effacé à l'éponge humide"
+      }
+    },
+    {
+      "id": "archives_nationales",
+      "name": "Archives Nationales",
+      "subtitle": "Registres Civils, Loge du Vigile & Archives Profondes (Traces des cycles 0 à N)",
+      "scene_path": "res://scenes/districts/archives_nationales.tscn",
+      "playable": true,
+      "metro_cost_minutes": 15,
+      "connections": ["esplanade_centrale", "palais_legislatif", "salle_des_horloges"],
+      "palette_hint": "#2b4b73",
+      "map_pos": [0.18, 0.24],
+      "ambient_briefs": [
+        "Bois sombre, poussière ocre et lampes de bureau vertes.",
+        "Le registre des entrées porte la signature de « M. Nul » à 07h59."
+      ],
+      "loop_variations": {
+        "1": "Rayonnage C4 : dossiers du 14 octobre classés normalement.",
+        "3": "Un classeur daté du « 15 octobre » apparaît brièvement avant de devenir vide."
+      }
+    },
+    {
+      "id": "tour_de_presse",
+      "name": "Tour de Presse & Radio Nationale",
+      "subtitle": "Salle de Presse, Imprimerie & Régie (Slogans & opinion publique)",
+      "scene_path": "res://scenes/districts/tour_de_presse.tscn",
+      "playable": true,
+      "metro_cost_minutes": 15,
+      "connections": ["esplanade_centrale", "palais_legislatif"],
+      "palette_hint": "#2b4b73",
+      "map_pos": [0.18, 0.72],
+      "ambient_briefs": [
+        "Bleu néon clinique, bandes magnétiques et odeur d'encre chaude.",
+        "Les rotatives vibrent sous le plancher de la rédaction."
+      ],
+      "loop_variations": {
+        "1": "Pendule du studio synchronisée à la seconde.",
+        "3": "La pendule du studio retarde de 2 minutes ; un technicien inconnu observe derrière la vitre."
+      }
+    },
+    {
+      "id": "gare_centrale",
+      "name": "Gare Centrale & Quartier Populaire",
+      "subtitle": "Quais des conscrits (train de 13h30), familles & coût humain",
+      "scene_path": "res://scenes/districts/gare_centrale.tscn",
+      "playable": true,
+      "metro_cost_minutes": 15,
+      "connections": ["esplanade_centrale", "etat_major"],
+      "palette_hint": "#2b4b73",
+      "map_pos": [0.82, 0.72],
+      "ambient_briefs": [
+        "Brique chaude, vapeur blanche et éclairages sodium sur les quais bondés.",
+        "Des garçons de 19 ans serrent leurs sacs de mobilisation en silence."
+      ],
+      "loop_variations": {
+        "1": "Départ du train des conscrits affiché à 13h30 — Voie 4.",
+        "2": "Un convoi supplémentaire est ajouté sur le tableau des départs."
+      }
+    },
+    {
+      "id": "salle_des_horloges",
+      "name": "La Salle des Horloges",
+      "subtitle": "Lieu Hors-Temps — Accès secret en fin d'enquête (Confrontation avec le Gardien)",
+      "scene_path": "res://scenes/districts/salle_des_horloges.tscn",
+      "playable": true,
+      "locked_by_verrous": true,
+      "metro_cost_minutes": 0,
+      "connections": ["archives_nationales", "palais_legislatif"],
+      "palette_hint": "#3d1261",
+      "map_pos": [0.5, 0.88],
+      "ambient_briefs": [
+        "Noir pur, lignes blanches minimalistes, or pâle. Le tic-tac s'est arrêté."
+      ],
+      "loop_variations": {}
+    }
+  ]
+}

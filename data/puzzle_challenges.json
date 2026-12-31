@@ -1,0 +1,1644 @@
+{
+  "challenges": {
+    "B01": {
+      "mode": "tape",
+      "title": "Le Double Visage — Arrière-salle du Café (15h00)",
+      "prompt": "Derrière le rideau, le Général Vane et le Ministre Delcour rient ensemble de leur fausse querelle télévisée. Capturez leur aveu avec le Dictaphone (O03) !",
+      "track_name": "Arrière-salle du Café du Coin — 15h00",
+      "initial_audio": "« Hahaha ! Armand, tu aurais vu leurs têtes quand j'ai parlé d'honneur ! »",
+      "target_action": "record",
+      "revealed_audio": "VANE : « L'opération Bouclier Creux tiendra bien jusqu'au vote de 22h30 ! »",
+      "wrong_action_text": "Il faut ENREGISTRER leur conversation avant qu'ils ne se séparent !",
+      "success_text": "Preuve audio capturée ! Citation « Bouclier Creux » ajoutée au Carnet."
+    },
+    "B02": {
+      "mode": "compare",
+      "title": "Le Chiffre qui Glisse — Comparaison Inter-Boucles",
+      "prompt": "Comparez l'affiche budgétaire de la Boucle 1 avec celle d'aujourd'hui et cliquez sur l'anomalie qui trahit le trucage.",
+      "left_doc": {
+        "header": "AFFICHE — BOUCLE 1 (14 Octobre)",
+        "lines": [
+          {
+            "text": "Capitale : Valcorne (2,4 M d'habitants)",
+            "anomaly": false
+          },
+          {
+            "text": "Déficit budgétaire officiel : 12,0 %",
+            "anomaly": false
+          },
+          {
+            "text": "Vote parlementaire prévu à 22h30",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "AFFICHE — BOUCLE ACTUELLE (14 Octobre)",
+        "lines": [
+          {
+            "text": "Capitale : Valcorne (2,4 M d'habitants)",
+            "anomaly": false
+          },
+          {
+            "text": "Déficit budgétaire officiel : 12,4 % (ajustement silencieux)",
+            "anomaly": true
+          },
+          {
+            "text": "Vote parlementaire prévu à 22h30",
+            "anomaly": false
+          }
+        ]
+      },
+      "success_text": "12,0 % → 12,4 % ! Un écart de 4,7 milliards dissimulé sans aucun décret !"
+    },
+    "B03": {
+      "mode": "deduction",
+      "title": "L'Alibi du Ministre Delcour",
+      "prompt": "La secrétaire affirme qu'Armand Delcour était en « réunion de crise secrète » à 09h15. Quelle contradiction prouve qu'il ment ?",
+      "options": [
+        {
+          "label": "Son costume est froissé aujourd'hui.",
+          "correct": false,
+          "reply": "La secrétaire hausse les épaules : « Les réunions de crise sont longues. »"
+        },
+        {
+          "label": "Ce reçu de pressing horodaté 09h15 porte le tampon de la rue du Café du Coin.",
+          "correct": true,
+          "reply": "La secrétaire blêmit et laisse la porte du bureau entrouverte !"
+        },
+        {
+          "label": "Il n'aime pas le café trop sucré.",
+          "correct": false,
+          "reply": "Aucun rapport avec son alibi de 09h15."
+        }
+      ]
+    },
+    "B04": {
+      "mode": "deduction",
+      "title": "La Citation Prématurée — Piéger le Général Vane",
+      "prompt": "Il n'est pas encore 15h00. Quelle phrase future allez-vous citer au Général Vane pour briser son assurance ?",
+      "options": [
+        {
+          "label": "« Général, vous allez voter contre le budget à 22h30. »",
+          "correct": false,
+          "reply": "Vane éclate de rire : « Absurde ! Je défends la sécurité nationale ! »"
+        },
+        {
+          "label": "« L'opération Bouclier Creux tiendra bien jusqu'au vote, pas vrai Général ? »",
+          "correct": true,
+          "reply": "Vane se fige, livide : « Qui... qui vous a soufflé ce nom de code ?! »"
+        },
+        {
+          "label": "« Il va pleuvoir sur l'Esplanade à midi. »",
+          "correct": false,
+          "reply": "Vane vous ignore royalement."
+        }
+      ]
+    },
+    "B05": {
+      "mode": "tuner",
+      "title": "Le Micro Oublié — Régie Son du Hall",
+      "prompt": "Le Général Vane se vante en coulisses pendant la pause pub. Calez la console sur la fréquence du micro HF du Hall (88,5 MHz) pour diffuser sa vantardise en direct !",
+      "min_val": 80.0,
+      "max_val": 100.0,
+      "target_val": 88.5,
+      "tolerance": 1.0,
+      "step": 0.5,
+      "unit": "MHz",
+      "hint": "Canal HF du pupitre officiel : autour de 88,5 MHz.",
+      "success_text": "Tout le Hall entend Vane rire de ses propres radars ! Son aura martiale se fissure."
+    },
+    "B06": {
+      "mode": "keypad",
+      "title": "Le Coffre Comptable — Bureau de Delcour",
+      "prompt": "Le coffre-fort du Ministre cache la Bande Perforée du Budget (O07). Le code correspond au montant exact du déficit caché en milliards (sans virgule).",
+      "hint": "4,7 milliards dissimulés entre 12,0 % et 12,4 % → essayez 47 ou 4700.",
+      "placeholder": "Ex: 47",
+      "answers": [
+        "47",
+        "4,7",
+        "4.7",
+        "4700",
+        "124"
+      ],
+      "success_text": "CLAC ! La Bande Perforée du Budget (O07) sort du coffre : 4,7 milliards maquillés en crédits de guerre !"
+    },
+    "B07": {
+      "mode": "deduction",
+      "title": "Le Faux Discours — Piéger le Directeur",
+      "prompt": "Vous avez décalé le Directeur de 30 minutes avec le Tampon « Ajourné ». Pris de court sans ses fiches, il improvise. Quelle question le fait déraper ?",
+      "options": [
+        {
+          "label": "« Monsieur le Directeur, quelle est la couleur du dossier B-12 ? »",
+          "correct": false,
+          "reply": "« Bleu pastel, formulaire Cerfa 14. Suivant ! » Il retrouve son calme bureaucratique."
+        },
+        {
+          "label": "« Qui supervise vraiment l'ordre du jour quand le Parlement hésite ? »",
+          "correct": true,
+          "reply": "Il bredouille en sueur : « Mais... la Commission de Stabilité, évidemment ! ... Oubliez ce nom ! »"
+        },
+        {
+          "label": "« Avez-vous pris votre café ce matin ? »",
+          "correct": false,
+          "reply": "« Déca, sans sucre, 08h04. Aucun intérêt. »"
+        }
+      ]
+    },
+    "B08": {
+      "mode": "tuner",
+      "title": "Le Téléphone Rouge — État-Major",
+      "prompt": "La ligne directe « Menace Frontalière » grésille. Synchronisez le démodulateur sur 14,0 kHz pour entendre qui est réellement au bout du fil.",
+      "min_val": 5.0,
+      "max_val": 25.0,
+      "target_val": 14.0,
+      "tolerance": 1.0,
+      "step": 0.5,
+      "unit": "kHz",
+      "hint": "Fréquence de la boucle d'attente militaire : 14,0 kHz.",
+      "success_text": "Aucune armée ennemie ! Juste un répondeur mécanique qui répète « Veuillez patienter » en boucle."
+    },
+    "B09": {
+      "mode": "deduction",
+      "title": "L'Enveloppe du Café — Interception",
+      "prompt": "Le serveur tient une enveloppe brune destinée à la Tour de Presse. Comment la récupérer sans alerter Armand Delcour ?",
+      "options": [
+        {
+          "label": "Lui arracher des mains en criant « Police financière ! »",
+          "correct": false,
+          "reply": "Le serveur hurle, Delcour se retourne et détruit l'enveloppe dans son espresso."
+        },
+        {
+          "label": "Échanger l'enveloppe contre un menu plié en lui murmurant que M. Delcour change de table.",
+          "correct": true,
+          "reply": "Le serveur hoche la tête. L'Enveloppe de Pots-de-vin (O12) glisse dans votre manteau !"
+        },
+        {
+          "label": "Payer 500 francs pour la voir.",
+          "correct": false,
+          "reply": "Votre salaire d'archiviste fait rire même le percolateur."
+        }
+      ]
+    },
+    "B11": {
+      "mode": "compare",
+      "title": "La Faveur Secrète — Dossier Classé 1998",
+      "prompt": "Comparez le communiqué officiel de 1998 et la note manuscrite de Delcour. Cliquez sur la ligne qui prouve leur complicité.",
+      "left_doc": {
+        "header": "COMMUNIQUÉ PUBLIC — 1998",
+        "lines": [
+          {
+            "text": "Exercice frontalier Nord : zéro incident signalé",
+            "anomaly": false
+          },
+          {
+            "text": "Promotion du Colonel Hector Vane au rang de Général",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "NOTE SECRÈTE — ARCHIVE DELCOUR",
+        "lines": [
+          {
+            "text": "Budget de la Défense voté en octobre",
+            "anomaly": false
+          },
+          {
+            "text": "« J'ai enterré ta bavure de 1998, Hector. Tu me dois ce vote. — A.D. »",
+            "anomaly": true
+          }
+        ]
+      },
+      "success_text": "Leur rivalité télévisée est un pur théâtre : Delcour tient Vane depuis 1998 !"
+    },
+    "B12": {
+      "mode": "sequence",
+      "title": "L'Ordre Inversé — Table de Mobilisation",
+      "prompt": "Substituez l'ordre d'exercice incendie pour vider le couloir du Directeur pendant 20 minutes. Exécutez les 3 gestes dans le bon ordre !",
+      "steps": [
+        {
+          "order": 1,
+          "label": "Tamponner la fiche d'exercice avec « Ajourné » inversé (Urgence)"
+        },
+        {
+          "order": 2,
+          "label": "Glisser la fiche sous le bordereau du messager de 10h00"
+        },
+        {
+          "order": 3,
+          "label": "Déclencher le bip de confirmation dans le couloir Est"
+        }
+      ],
+      "success_text": "Les secrétaires évacuent en file indienne : le couloir du Directeur est libre pendant 20 minutes !"
+    },
+    "B13": {
+      "mode": "compare",
+      "title": "La Médaille Truquée — Vitrine du Hall",
+      "prompt": "Inspectez la plaque de la médaille d'honneur exposée dans le Hall du Parlement. Cliquez sur le détail impossible.",
+      "left_doc": {
+        "header": "DATE DU JOUR",
+        "lines": [
+          {
+            "text": "Aujourd'hui : 14 Octobre",
+            "anomaly": false
+          },
+          {
+            "text": "Statut : Avant le vote de 22h30",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "MÉDAILLE D'HONNEUR DU GÉNÉRAL VANE",
+        "lines": [
+          {
+            "text": "Décernée au Général Hector Vane",
+            "anomaly": false
+          },
+          {
+            "text": "Pour la Victoire Préventive du 16 Octobre",
+            "anomaly": true
+          }
+        ]
+      },
+      "success_text": "La médaille célèbre déjà une victoire datée du 16 octobre... deux jours dans le futur !"
+    },
+    "B14": {
+      "mode": "keypad",
+      "title": "Le Chantage du Directeur — Coffre Mural",
+      "prompt": "Le coffre derrière le bureau du Directeur renferme les dossiers sur les députés. Le code est le pourcentage exact promis pour le vote de ce soir.",
+      "hint": "Le vote de 22h30 passe toujours à 89 %.",
+      "placeholder": "Ex: 89",
+      "answers": [
+        "89",
+        "89%",
+        "0089"
+      ],
+      "success_text": "Le coffre s'ouvre : des dizaines de dossiers de chantage garantissaient mécaniquement les 89 % !"
+    },
+    "B15": {
+      "mode": "tuner",
+      "title": "L'Éclairage du Pupitre — Régie Projecteurs",
+      "prompt": "Le Général Vane refuse de parler s'il n'a pas son profil doré. Baissez l'intensité du projecteur principal à 0 % (noir complet) pour saboter son allocution !",
+      "min_val": 0.0,
+      "max_val": 100.0,
+      "target_val": 0.0,
+      "tolerance": 3.0,
+      "step": 2.0,
+      "unit": "%",
+      "hint": "Ramenez le variateur complètement à 0 %.",
+      "success_text": "Clic. Noir total sur le pupitre. Par pur orgueil, Vane quitte la tribune en fulminant !"
+    },
+    "B16": {
+      "mode": "tape",
+      "title": "La Trahison du Ministre — Confrontation",
+      "prompt": "Vous faites face au Général Vane. Faites-lui écouter la bande où Delcour le traite de « marionnette en uniforme » !",
+      "track_name": "Bande Café — Remarque de Delcour",
+      "initial_audio": "Vane croise les bras : « Armand ? Un ami loyal ! Que me chantez-vous là ? »",
+      "target_action": "play",
+      "revealed_audio": "DELCOUR (bande) : « Hector est une marionnette bruyante, mais il fait peur aux députés, c'est tout ce que je lui demande. »",
+      "wrong_action_text": "Il faut LIRE la bande devant le Général pour briser leur alliance !",
+      "success_text": "Vane devient écarlate et déchire le communiqué commun : leur pacte explose en public !"
+    },
+    "B17": {
+      "mode": "compare",
+      "title": "Le Téléprompteur Saboté — Hémicycle",
+      "prompt": "Avant que le Directeur ne lise machinalement le discours, cliquez sur la ligne truquée à remplacer par le vrai déficit (12,4 %).",
+      "left_doc": {
+        "header": "TEXTE OFFICIEL DU PROMPTEUR",
+        "lines": [
+          {
+            "text": "« Mesdames et Messieurs les Députés, bonsoir. »",
+            "anomaly": false
+          },
+          {
+            "text": "« Grâce à nos finances saines (12,0 %), la guerre ne coûtera rien. »",
+            "anomaly": true
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "CORRECTIF DE L'ARCHIVISTE",
+        "lines": [
+          {
+            "text": "« Le déficit réel est de 12,4 % : 4,7 milliards dissimulés. »",
+            "anomaly": false
+          },
+          {
+            "text": "« Le vote de 22h30 sert à masquer cet audit. »",
+            "anomaly": false
+          }
+        ]
+      },
+      "success_text": "Le Directeur lit votre ligne mot pour mot sans lever les yeux ! Stupeur dans tout le pays !"
+    },
+    "B19": {
+      "mode": "compare",
+      "title": "Le Vote Fantôme — Urne Électronique",
+      "prompt": "Avec les Lunettes de Stabilité (O13), comparez le nombre de députés présents et le compteur de l'urne électronique.",
+      "left_doc": {
+        "header": "SALLE DE L'HÉMICYCLE (21h00)",
+        "lines": [
+          {
+            "text": "Députés physiquement présents : 0",
+            "anomaly": false
+          },
+          {
+            "text": "Séance officielle : pas encore ouverte",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "COMPTEUR URNE (LUNETTES O13)",
+        "lines": [
+          {
+            "text": "Bulletins « POUR LA GUERRE » : +142 déjà enregistrés en boucle !",
+            "anomaly": true
+          },
+          {
+            "text": "Alimentation électrique : normale",
+            "anomaly": false
+          }
+        ]
+      },
+      "success_text": "Le vote de 89 % est pré-rempli par le système lui-même, même dans une salle vide !"
+    },
+    "B20": {
+      "mode": "sequence",
+      "title": "L'Annulation de la Guerre — Tribune de l'Hémicycle",
+      "prompt": "Faites capoter le vote solennel de 22h30 en enchaînant les 3 révélations dans l'ordre exact pour déclencher l'alarme temporelle !",
+      "steps": [
+        {
+          "order": 1,
+          "label": "Projeter la Bande Perforée du déficit (4,7 milliards)"
+        },
+        {
+          "order": 2,
+          "label": "Exposer les bulletins fantômes de l'urne électronique"
+        },
+        {
+          "order": 3,
+          "label": "Demander l'ajournement immédiat avant le coup de marteau"
+        }
+      ],
+      "success_text": "LE VOTE CAPOTE ! Une alarme temporelle retentit : tous les Correcteurs quittent leurs postes (Verrou 3 — Chemin A) !"
+    },
+    "H01": {
+      "mode": "deduction",
+      "title": "Le Déjà-Vu du Boulanger — Café du Coin",
+      "prompt": "Henri vous sert votre Café Spécial avec un léger tremblement dans la main. Quelle phrase réveille sa mémoire résiduelle ?",
+      "options": [
+        {
+          "label": "« Henri, ton café est trop amer aujourd'hui. »",
+          "correct": false,
+          "reply": "« Oh, pardon l'archiviste, j'en refais un ! » Le moment passe."
+        },
+        {
+          "label": "« Tu as posé la tasse avant même que j'ouvre la porte, Henri. Ce n'est pas la première fois qu'on vit ce mardi. »",
+          "correct": true,
+          "reply": "Henri pose son torchon, les yeux humides : « Alors... je ne deviens pas fou ? »"
+        },
+        {
+          "label": "« Tu devrais acheter un nouveau percolateur. »",
+          "correct": false,
+          "reply": "Il sourit poliment et change de sujet."
+        }
+      ]
+    },
+    "H02": {
+      "mode": "deduction",
+      "title": "Le Sacrifice Moral — Bureau du Directeur",
+      "prompt": "Le Directeur vous propose un accès immédiat contre le nom de la source de Claire Moreau. La journée recommence à minuit... Allez-vous céder ?",
+      "options": [
+        {
+          "label": "Livrer la piste de la journaliste pour gagner du temps dans cette boucle.",
+          "correct": true,
+          "reply": "Le Directeur sourit froidement et signe votre laissez-passer. Un frisson glacé vous parcourt : le Veilleur s'en souviendra."
+        },
+        {
+          "label": "Refuser catégoriquement et fermer la porte.",
+          "correct": false,
+          "reply": "Vous gardez votre conscience intacte. (Fermez cette fenêtre pour choisir une autre voie !)"
+        }
+      ]
+    },
+    "H03": {
+      "mode": "deduction",
+      "title": "Sauver la Journaliste — Tour de Presse",
+      "prompt": "Vous savez par une boucle précédente que la police va saisir la rédaction à 11h00. Que dites-vous à Claire Moreau ?",
+      "options": [
+        {
+          "label": "« Planquez vos notes sur le Cycle 0 maintenant : ils débarquent à 11h00 par l'escalier B. »",
+          "correct": true,
+          "reply": "Claire vous dévisage, puis vide son tiroir en vitesse : « Prends ces notes sur le Cycle 0. Merci, archiviste. »"
+        },
+        {
+          "label": "« Vous devriez écrire sur la météo. »",
+          "correct": false,
+          "reply": "« Merci pour le conseil éditorial, au revoir ! »"
+        },
+        {
+          "label": "« Il va se passer un truc bizarre aujourd'hui. »",
+          "correct": false,
+          "reply": "« C'est Valcorne, il se passe un truc bizarre tous les jours. »"
+        }
+      ]
+    },
+    "H04": {
+      "mode": "deduction",
+      "title": "Le Thé au Lieu du Café — Léo Marchand",
+      "prompt": "Léo tient un gobelet de thé brûlant. Il a les cernes creusés. Comment briser sa carapace ?",
+      "options": [
+        {
+          "label": "« C'est bon pour la santé, le thé. »",
+          "correct": false,
+          "reply": "Il esquisse un sourire forcé et regarde ses chaussures."
+        },
+        {
+          "label": "« Toi aussi tu entends les sirènes de minuit quand tu fermes les yeux, Léo ? »",
+          "correct": true,
+          "reply": "Son gobelet tremble : « Comment... comment tu sais pour les sirènes ? Je n'en ai parlé à personne... »"
+        },
+        {
+          "label": "« Tu vas rater ton train de 13h30 ! »",
+          "correct": false,
+          "reply": "Il se referme aussitôt."
+        }
+      ]
+    },
+    "H05": {
+      "mode": "deduction",
+      "title": "La Recette d'Avant — La Clé d'Henri",
+      "prompt": "Henri sort une vieille clé rouillée de sous le comptoir. « Je l'ai trouvée avant le premier matin... Qu'est-ce que j'en fais ? »",
+      "options": [
+        {
+          "label": "« Confie-la-moi, Henri. Elle ouvre peut-être le tiroir condamné des Archives qui explique pourquoi ton fils ne grandit plus. »",
+          "correct": true,
+          "reply": "Il referme vos doigts sur la clé : « Alors va chercher notre mercredi, l'archiviste. »"
+        },
+        {
+          "label": "« Jette-la, ça porte malheur. »",
+          "correct": false,
+          "reply": "Henri la remet tristement sous le comptoir."
+        },
+        {
+          "label": "« C'est sûrement la clé de ta réserve de farine. »",
+          "correct": false,
+          "reply": "« J'ai pas de serrure en bronze sur ma farine, mon ami. »"
+        }
+      ]
+    },
+    "H06": {
+      "mode": "deduction",
+      "title": "La Révolte des Figurants — Hall du Palais",
+      "prompt": "Malgré la vérité du prompteur, la moitié des passants baisse les yeux et reprend son chemin. Pourquoi ?",
+      "options": [
+        {
+          "label": "Parce que le confort d'une routine sans surprise rassure plus qu'une liberté incertaine.",
+          "correct": true,
+          "reply": "Une leçon amère : même sans les Correcteurs, une partie de Valcorne préfère le mardi éternel."
+        },
+        {
+          "label": "Parce que les haut-parleurs étaient cassés.",
+          "correct": false,
+          "reply": "Tout le monde a parfaitement entendu."
+        },
+        {
+          "label": "Parce qu'ils sont tous des robots.",
+          "correct": false,
+          "reply": "Non. Ils sont humains — et c'est justement ce qui rend ça si troublant."
+        }
+      ]
+    },
+    "H07": {
+      "mode": "compare",
+      "title": "L'Enquête Perdue — Carnet de la Journaliste",
+      "prompt": "Ouvrez le carnet caché de Claire Moreau et comparez la vieille photo avec votre propre reflet.",
+      "left_doc": {
+        "header": "VOTRE CARTE D'ARCHIVISTE",
+        "lines": [
+          {
+            "text": "Matricule : ARC-000-VAL",
+            "anomaly": false
+          },
+          {
+            "text": "Manteau gris sombre, regard fatigué",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "PHOTO VOLÉE DU PROTOCOLE-00",
+        "lines": [
+          {
+            "text": "Un homme qui vous ressemble trait pour trait au cœur de la Salle des Horloges !",
+            "anomaly": true
+          },
+          {
+            "text": "Date illisible, coin brûlé",
+            "anomaly": false
+          }
+        ]
+      },
+      "success_text": "Sur la photo du Protocole-00... c'est vous. Ou celui que vous étiez avant."
+    },
+    "H08": {
+      "mode": "deduction",
+      "title": "Le Vigile Philosophe — Sébastien Kael",
+      "prompt": "Kael pose son stylo de mots croisés. « Je sais que cette porte ne protège rien. Mais ma routine ne tue personne. Pourquoi je t'aiderais ? »",
+      "options": [
+        {
+          "label": "« Parce qu'une vie où rien ne change n'est pas une vie, Sébastien — même si elle est confortable. »",
+          "correct": true,
+          "reply": "Kael soupire, sourit avec tendresse et pose le Passe-Partout devant vous : « File, collègue. Avant que je change d'avis. »"
+        },
+        {
+          "label": "« C'est un ordre du Général Vane ! »",
+          "correct": false,
+          "reply": "« Vane ne sait même pas où sont les Archives. »"
+        },
+        {
+          "label": "« Je te donne la réponse du 4 horizontal. »",
+          "correct": false,
+          "reply": "« 1-9-0-8 ? Je la connais déjà par cœur, va savoir pourquoi. »"
+        }
+      ]
+    },
+    "H09": {
+      "mode": "deduction",
+      "title": "Le Réveil Collectif — Henri & Léo",
+      "prompt": "Henri et Léo se tiennent côte à côte devant le Café. Comment provoquer leur échange décisif avant que l'oubli ne les reprenne ?",
+      "options": [
+        {
+          "label": "Leur demander de comparer le cauchemar qu'ils font tous les deux juste avant 08h00.",
+          "correct": true,
+          "reply": "Leurs regards se croisent. Pendant deux minutes bouleversantes, ils se souviennent ensemble..."
+        },
+        {
+          "label": "Leur lire le budget du Ministère.",
+          "correct": false,
+          "reply": "Ils s'endorment presque sur place."
+        },
+        {
+          "label": "Leur dire que tout va bien se passer.",
+          "correct": false,
+          "reply": "Ils ont entendu ce mensonge 4 812 fois."
+        }
+      ]
+    },
+    "H10": {
+      "mode": "deduction",
+      "title": "Le Choix du Médecin — Hall du Palais",
+      "prompt": "Le vieux médecin serre son rapport sur « l'épuisement chronique inexpliqué » des habitants de Valcorne. Comment l'aider ?",
+      "options": [
+        {
+          "label": "Transmettre son rapport à Claire Moreau avec vos annotations d'archives pour qu'il soit pris au sérieux.",
+          "correct": true,
+          "reply": "« Merci, jeune homme. Même si demain personne ne s'en souvient, quelqu'un l'aura enfin écrit. »"
+        },
+        {
+          "label": "Lui dire de prescrire plus de café.",
+          "correct": false,
+          "reply": "Il secoue la tête tristement."
+        },
+        {
+          "label": "Ranger son rapport dans un tiroir.",
+          "correct": false,
+          "reply": "C'est déjà ce que fait la bureaucratie depuis des années."
+        }
+      ]
+    },
+    "H11": {
+      "mode": "compare",
+      "title": "Qui est « M. Nul » ? — Registre de 07h59",
+      "prompt": "Comparez la signature quotidienne de « M. Nul » à 07h59 avec les fiches de matricule du ministère.",
+      "left_doc": {
+        "header": "REGISTRE DES ARCHIVES (07h59)",
+        "lines": [
+          {
+            "text": "Nom inscrit : M. Nul",
+            "anomaly": false
+          },
+          {
+            "text": "Matricule griffonné : ARC-000-VAL",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "FICHE PERSONNELLE DU MINISTÈRE",
+        "lines": [
+          {
+            "text": "Sébastien Kael : VIG-104-VAL",
+            "anomaly": false
+          },
+          {
+            "text": "Archiviste (Vous) : ARC-000-VAL — écriture identique !",
+            "anomaly": true
+          }
+        ]
+      },
+      "success_text": "C'est VOTRE propre matricule et votre écriture... avant même le réveil de 08h00 !"
+    },
+    "H12": {
+      "mode": "keypad",
+      "title": "Le Tiroir Condamné des Archives Profondes",
+      "prompt": "Un verrou à 4 chiffres scelle les plans originaux de la Salle des Horloges. Entrez le code trouvé dans les Mots Croisés (V18) ou tapez CLE si vous avez la vieille clé d'Henri (H05).",
+      "hint": "Code de la diagonale grise des Mots Croisés (4 chiffres) ou CLE.",
+      "placeholder": "1908 ou CLE",
+      "answers": [
+        "1908",
+        "CLE",
+        "CLÉ"
+      ],
+      "success_text": "Le tiroir blindé s'ouvre ! Les plans originaux de la Salle des Horloges (Verrou 1 — Chemin B) sont à vous."
+    },
+    "H13": {
+      "mode": "compare",
+      "title": "Les Quatre Carnets — Trappe des Archives",
+      "prompt": "Comparez les trois premiers carnets retrouvés sous la trappe avec le quatrième. Cliquez sur l'avertissement final.",
+      "left_doc": {
+        "header": "CARNETS 1, 2 & 3",
+        "lines": [
+          {
+            "text": "« Il faut briser la boucle à tout prix ! »",
+            "anomaly": false
+          },
+          {
+            "text": "Plans d'infiltration du Hall Nord",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "CARNET 4 (DERNIÈRE PAGE)",
+        "lines": [
+          {
+            "text": "« J'ai vu le 15 octobre. Ne touchez à rien. Pitié. — Moi »",
+            "anomaly": true
+          },
+          {
+            "text": "Couverture usée jusqu'à la corde",
+            "anomaly": false
+          }
+        ]
+      },
+      "success_text": "Votre propre main vous supplie de ne pas briser la boucle... Qu'avez-vous donc vu le 15 octobre ?"
+    },
+    "H14": {
+      "mode": "compare",
+      "title": "Ta Propre Signature — Procès-Verbal du Cycle 0",
+      "prompt": "Ouvrez le feuillet scellé du tiroir condamné (O15) et comparez la signature du bas avec la vôtre.",
+      "left_doc": {
+        "header": "VOTRE SIGNATURE (CARNET O01)",
+        "lines": [
+          {
+            "text": "Boucle serrée sur le 'r', trait final descendant",
+            "anomaly": false
+          },
+          {
+            "text": "Matricule ARC-000-VAL",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "PROCÈS-VERBAL DU CYCLE 0 (O15)",
+        "lines": [
+          {
+            "text": "« Activation du confinement du 14 octobre — Signé : Archiviste Zéro » (VOTRE signature !)",
+            "anomaly": true
+          },
+          {
+            "text": "Horodatage : 14 octobre, 23h58",
+            "anomaly": false
+          }
+        ]
+      },
+      "success_text": "La Page Arrachée du Cycle 0 (O15 — Relique) tremble dans vos mains : c'est VOUS qui avez verrouillé le temps."
+    },
+    "H15": {
+      "mode": "deduction",
+      "title": "L'Adieu au Boulanger — Dernier Café",
+      "prompt": "Henri vous sert un dernier café, les yeux brillants : « Si demain existe enfin... est-ce que mon fils grandira pour de bon ? »",
+      "options": [
+        {
+          "label": "« Oui, Henri. Il grandira, il aura peur, il rira — et il dépassera enfin son encoche d'1m14. »",
+          "correct": true,
+          "reply": "Henri sourit, une larme dans sa moustache : « Alors ça vaut le coup de risquer un mercredi. »"
+        },
+        {
+          "label": "« Je ne peux rien te promettre, mais je te jure de ne pas choisir par lâcheté. »",
+          "correct": true,
+          "reply": "Henri hoche lentement la tête : « C'est tout ce qu'on demande à un être humain, mon ami. »"
+        }
+      ]
+    },
+    "R04": {
+      "mode": "sequence",
+      "title": "La Course Contre l'Horloge — Quai des Conscrits",
+      "prompt": "Synchronisez sans fausse note la protection de Léo, vos preuves et l'approche du Hall Nord.",
+      "steps": [
+        {
+          "order": 1,
+          "label": "Retarder le train de 13h30 Voie 4 sans exposer Léo"
+        },
+        {
+          "order": 2,
+          "label": "Rassembler les preuves des 3 Verrous dans le Carnet"
+        },
+        {
+          "order": 3,
+          "label": "Prendre le Métro vers le Palais Législatif avant 14h00"
+        }
+      ],
+      "success_text": "Chronométrage millimétré ! Léo est en sécurité et vous arrivez au Palais pile pour la fenêtre de 14h00."
+    },
+    "R05": {
+      "mode": "sequence",
+      "title": "L'Assaut de 14h00 — Porte Nord",
+      "prompt": "Profitez de la brèche simultanée pour franchir la Porte Nord avant le retour des Correcteurs !",
+      "steps": [
+        {
+          "order": 1,
+          "label": "Révéler la Porte Nord (Lunettes O13 ou Plans H12)"
+        },
+        {
+          "order": 2,
+          "label": "Déverrouiller le sas pendant l'absence du Correcteur"
+        },
+        {
+          "order": 3,
+          "label": "Franchir le seuil vers la Salle des Horloges"
+        }
+      ],
+      "success_text": "La porte se referme derrière vous dans un silence absolu : la Salle des Horloges vous est ouverte !"
+    },
+    "R06": {
+      "mode": "keypad",
+      "title": "L'Antichambre du Temps — Verrou Final",
+      "prompt": "Déverrouillez la porte scellée de la Salle des Horloges en saisissant le Code d'Urgence du Général (4-B) ou BADGE si vous possédez le Badge Blanc Sans Nom (O14).",
+      "hint": "Le Général Vane a crié « Protocole 4-B » en duel (B18), ou utilisez BADGE (O14).",
+      "placeholder": "4-B ou BADGE",
+      "answers": [
+        "4B",
+        "4-B",
+        "PROTOCOLE4B",
+        "BADGE"
+      ],
+      "success_text": "Les serrures cèdent dans un silence absolu. Le Veilleur vous attend dans la Salle des Horloges."
+    },
+    "S01": {
+      "mode": "compare",
+      "title": "Le Visage Effacé — Photo Officielle du Hall",
+      "prompt": "Examinez la photo officielle du Congrès. Cliquez sur l'anomalie qui devient plus nette à chaque boucle.",
+      "left_doc": {
+        "header": "PREMIER PLAN",
+        "lines": [
+          {
+            "text": "Le Général Vane et le Ministre Delcour sourient",
+            "anomaly": false
+          },
+          {
+            "text": "Le Directeur tient le parchemin officiel",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "ARRIÈRE-PLAN (PRÈS DU MUR NORD)",
+        "lines": [
+          {
+            "text": "Un inconnu en imperméable gris au visage flouté fixe l'objectif",
+            "anomaly": true
+          },
+          {
+            "text": "Les drapeaux de Valcorne",
+            "anomaly": false
+          }
+        ]
+      },
+      "success_text": "Cet homme n'était pas sur la photo hier... Les Correcteurs surveillent le Hall."
+    },
+    "S02": {
+      "mode": "deduction",
+      "title": "L'Avertissement Poli — M. Vermeer",
+      "prompt": "M. Vermeer vous aborde poliment par votre nom sans que vous ne vous soyez présenté. Comment réagir pour le tester ?",
+      "options": [
+        {
+          "label": "« Enchanté, je m'appelle Jean Dupont ! »",
+          "correct": false,
+          "reply": "Il ne sourit même pas : « Inutile, Archiviste. »"
+        },
+        {
+          "label": "« Pourquoi n'avez-vous aucune ombre sur le pavé, Monsieur Vermeer ? »",
+          "correct": true,
+          "reply": "Son regard vacille une demi-seconde : « Veuillez laisser la journée suivre son cours, Archiviste. » (Citation enregistrée !)"
+        },
+        {
+          "label": "Partir en courant.",
+          "correct": false,
+          "reply": "Vous n'apprenez rien de lui."
+        }
+      ]
+    },
+    "S03": {
+      "mode": "deduction",
+      "title": "L'Homme Sans Ombre — Filature",
+      "prompt": "Vous suivez le Figurant en gris dans le Hall Nord. Il s'arrête face à un mur plein, jette un œil autour, et disparaît. Que consigner ?",
+      "options": [
+        {
+          "label": "Il existe un passage dérobé invisible exactement à l'emplacement des 40 m² manquants.",
+          "correct": true,
+          "reply": "Tout se recoupe : le mur Nord cache une porte que nos yeux normaux refusent de voir !"
+        },
+        {
+          "label": "C'est probablement un magicien engagé pour le Congrès.",
+          "correct": false,
+          "reply": "Un magicien qui efface la mémoire des généraux ? Peu probable."
+        },
+        {
+          "label": "Mes lunettes ont besoin d'être nettoyées.",
+          "correct": false,
+          "reply": "Votre vue est excellente — c'est le mur qui ment."
+        }
+      ]
+    },
+    "S04": {
+      "mode": "deduction",
+      "title": "Le Murmure au Général — Couloir Est",
+      "prompt": "Un Figurant gris murmure une phrase à l'oreille du Général Vane, dont les yeux se vident aussitôt. Que vient-il de faire ?",
+      "options": [
+        {
+          "label": "Il lui a soufflé le score d'un match.",
+          "correct": false,
+          "reply": "Vane n'aurait pas soudain oublié tout votre entretien."
+        },
+        {
+          "label": "Il a déclenché un protocole vocal d'effacement pour réinitialiser la Mémoire Résiduelle de Vane.",
+          "correct": true,
+          "reply": "Compris ! Il faudra utiliser le Dictaphone pour court-circuiter ce tic vocal."
+        },
+        {
+          "label": "Il l'a invité à déjeuner.",
+          "correct": false,
+          "reply": "Les Correcteurs ne mangent jamais."
+        }
+      ]
+    },
+    "S05": {
+      "mode": "deduction",
+      "title": "Le Piège à Paradoxe — Désarçonner un Correcteur",
+      "prompt": "Comment forcer un Correcteur à intervenir en urgence et à perdre ses Lunettes de Stabilité (O13) ?",
+      "options": [
+        {
+          "label": "Lui demander poliment ses papiers d'identité.",
+          "correct": false,
+          "reply": "Il sourit poliment et disparaît au coin du couloir."
+        },
+        {
+          "label": "Réciter à haute voix l'édition spéciale de midi dès le matin pour créer un paradoxe temporel.",
+          "correct": true,
+          "reply": "Un Correcteur accourt, trébuche sur la dissonance et laisse tomber ses Lunettes (O13) !"
+        },
+        {
+          "label": "Lui offrir un café bien sucré.",
+          "correct": false,
+          "reply": "Les Correcteurs ne boivent jamais rien."
+        }
+      ]
+    },
+    "S06": {
+      "mode": "tuner",
+      "title": "Le Piège du Paradoxe — Régie Paradoxe",
+      "prompt": "Synchronisez la diffusion de deux annonces contradictoires sur 0,0 s d'écart pour forcer un Correcteur à ouvrir son terminal !",
+      "min_val": -10.0,
+      "max_val": 10.0,
+      "target_val": 0.0,
+      "tolerance": 0.8,
+      "step": 0.2,
+      "unit": "s",
+      "hint": "Calez le décalage exactement sur 0,0 s.",
+      "success_text": "DOUBLE PARADOXE ! Un Correcteur surgit en urgence et ouvre son terminal gris dans le couloir !"
+    },
+    "S07": {
+      "mode": "compare",
+      "title": "La Porte « En Travaux » — Inspection O13",
+      "prompt": "Regardez la palissade « En Travaux » à travers les Lunettes de Stabilité (O13). Cliquez sur ce que révèle le filtre.",
+      "left_doc": {
+        "header": "À L'ŒIL NU",
+        "lines": [
+          {
+            "text": "Planches de bois poussiéreuses",
+            "anomaly": false
+          },
+          {
+            "text": "Panneau « Travaux de plomberie »",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "AVEC LUNETTES DE STABILITÉ (O13)",
+        "lines": [
+          {
+            "text": "Sas métallique gris intact — Lecteur de Badge Blanc",
+            "anomaly": true
+          },
+          {
+            "text": "Mur latéral en pierre",
+            "anomaly": false
+          }
+        ]
+      },
+      "success_text": "Les planches sont une illusion cognitive : c'est un sas de maintenance des Correcteurs !"
+    },
+    "S08": {
+      "mode": "tape",
+      "title": "Briser l'Hypnose — Intercepter le Figurant",
+      "prompt": "Le Figurant s'apprête à murmurer un mot d'oubli à l'oreille du Général Vane. Utilisez votre Dictaphone !",
+      "track_name": "Tic vocal de M. Vermeer",
+      "initial_audio": "Le Figurant ouvre la bouche pour effacer la mémoire de Vane...",
+      "target_action": "play",
+      "revealed_audio": "DICTAPHONE : « Veuillez laisser la journée suivre son cours, Archiviste. » — Le Figurant se fige net !",
+      "wrong_action_text": "Il faut LIRE son propre enregistrement vocal pour court-circuiter son protocole !",
+      "success_text": "Le Figurant reste figé 30 secondes : le Général garde sa prise de conscience !"
+    },
+    "S09": {
+      "mode": "sequence",
+      "title": "Le Vol du Badge Blanc — Blackout",
+      "prompt": "Profitez du noir complet (V16) pour subtiliser le Badge Blanc Sans Nom (O14) du Correcteur absorbé par son terminal.",
+      "steps": [
+        {
+          "order": 1,
+          "label": "S'approcher sans bruit pendant le redémarrage du terminal"
+        },
+        {
+          "order": 2,
+          "label": "Détacher le Badge Blanc magnétique de son revers gris"
+        },
+        {
+          "order": 3,
+          "label": "Se glisser derrière la colonne avant le retour du courant"
+        }
+      ],
+      "success_text": "Réussi ! Le Badge Blanc Sans Nom (O14 — Relique) est désormais entre vos mains !"
+    },
+    "S10": {
+      "mode": "compare",
+      "title": "Les Traces Figées — Archives Nationales",
+      "prompt": "Avec les Lunettes de Stabilité (O13), analysez les empreintes lumineuses au sol des Archives.",
+      "left_doc": {
+        "header": "SOL DES ARCHIVES (ŒIL NU)",
+        "lines": [
+          {
+            "text": "Parquet ciré parfaitement propre",
+            "anomaly": false
+          },
+          {
+            "text": "Allée centrale vers la loge",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "EMPREINTES TEMPORELLES (O13)",
+        "lines": [
+          {
+            "text": "Vos propres pas de boucles oubliées — menant droit à une trappe sous l'étagère C4 !",
+            "anomaly": true
+          },
+          {
+            "text": "Poussière immobile dans les coins",
+            "anomaly": false
+          }
+        ]
+      },
+      "success_text": "Vous avez déjà parcouru ce trajet des dizaines de fois... jusqu'à une trappe secrète !"
+    },
+    "S11": {
+      "mode": "deduction",
+      "title": "La Secrétaire Sans Visage",
+      "prompt": "La secrétaire devant le bureau du Directeur n'a pas de pupilles. Quelle phrase la met en mode veille ?",
+      "options": [
+        {
+          "label": "« J'ai rendez-vous pour le budget ! »",
+          "correct": false,
+          "reply": "« Accès refusé. Veuillez reprendre votre routine. »"
+        },
+        {
+          "label": "« Protocole-00-Valcorne : mise en veille Cycle 0. »",
+          "correct": true,
+          "reply": "Ses yeux se ferment lentement. « Commande Archiviste Zéro reconnue. Passage libre. »"
+        },
+        {
+          "label": "« Au feu ! Évacuez le bâtiment ! »",
+          "correct": false,
+          "reply": "Elle ne réagit même pas à la peur."
+        }
+      ]
+    },
+    "S12": {
+      "mode": "deduction",
+      "title": "La Porte Invisible du Hall — Révélation",
+      "prompt": "À travers les Lunettes (O13), une plaque gravée apparaît sur le mur Nord. Que lisez-vous ?",
+      "options": [
+        {
+          "label": "« Vestiaire des Députés — Accès réservé »",
+          "correct": false,
+          "reply": "Non, le métal est trop froid et ancien pour un vestiaire."
+        },
+        {
+          "label": "« COMMISSION DE STABILITÉ — ARCHIVISTE ZÉRO »",
+          "correct": true,
+          "reply": "La porte se matérialise ! (Verrou 1 — Chemin A débloqué !)"
+        },
+        {
+          "label": "« Sortie de secours — Ne pas encombrer »",
+          "correct": false,
+          "reply": "Aucune sortie de secours n'est emmurée sur les plans de 1985."
+        }
+      ]
+    },
+    "S13": {
+      "mode": "compare",
+      "title": "La Cache d'Anomalies — Sous la Trappe",
+      "prompt": "Sous la trappe des Archives dorment quatre vieux carnets identiques au vôtre. Cliquez sur le détail glaçant.",
+      "left_doc": {
+        "header": "VOTRE CARNET ACTUEL (O01)",
+        "lines": [
+          {
+            "text": "Couverture cuir gris, reliure cousue",
+            "anomaly": false
+          },
+          {
+            "text": "Écriture nerveuse à l'encre noire",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "LES QUATRE CARNETS DE LA CACHE",
+        "lines": [
+          {
+            "text": "Exactement votre écriture — datés des Cycles 14, 189, 1024 et 3890 !",
+            "anomaly": true
+          },
+          {
+            "text": "Pages jaunies par la poussière",
+            "anomaly": false
+          }
+        ]
+      },
+      "success_text": "Vous n'êtes pas le premier à mener cette enquête. Ce sont VOS anciens carnets."
+    },
+    "S14": {
+      "mode": "tuner",
+      "title": "Le Signal de 23h45 — Toit de la Tour de Presse",
+      "prompt": "Les antennes s'illuminent d'une onde bleue à 23h45. Calez le récepteur sur 23,5 MHz pour enregistrer la fréquence d'effacement.",
+      "min_val": 20.0,
+      "max_val": 30.0,
+      "target_val": 23.5,
+      "tolerance": 0.6,
+      "step": 0.1,
+      "unit": "MHz",
+      "hint": "Fréquence calée sur l'heure de l'onde : 23,5 MHz.",
+      "success_text": "L'onde bleue n'est pas une arme ennemie : c'est le signal de rembobinage de la mémoire collective !"
+    },
+    "S16": {
+      "mode": "keypad",
+      "title": "Le Sas de Maintenance — Badge Blanc",
+      "prompt": "Passez votre Badge Blanc Sans Nom (O14) sur le lecteur gris et confirmez l'identifiant d'accès.",
+      "hint": "Saisissez BADGE ou 00 pour valider le Badge Blanc Sans Nom.",
+      "placeholder": "BADGE ou 00",
+      "answers": [
+        "BADGE",
+        "00",
+        "O14",
+        "BLANC"
+      ],
+      "success_text": "BIP VERT ! Le Sas de Maintenance s'ouvre (Verrou 2 — Chemin B) et affiche la jauge de Dissonance !"
+    },
+    "S17": {
+      "mode": "compare",
+      "title": "Le PNJ Remplacé — Café du Coin",
+      "prompt": "Un client au fond du Café vous observe sans bouger depuis deux heures. Comparez son comportement à un vrai habitant.",
+      "left_doc": {
+        "header": "HABITUÉ NORMAL DU CAFÉ",
+        "lines": [
+          {
+            "text": "Cligne des yeux toutes les 4 secondes",
+            "anomaly": false
+          },
+          {
+            "text": "Boit son café et projette une ombre au sol",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "CLIENT TABLE DU FOND",
+        "lines": [
+          {
+            "text": "Ne cligne jamais, tasse pleine froide depuis 08h00, aucune ombre",
+            "anomaly": true
+          },
+          {
+            "text": "Porte un manteau gris ordinaire",
+            "anomaly": false
+          }
+        ]
+      },
+      "success_text": "Démasqué ! En fuyant, le sosie laisse échapper le planning des rondes des Correcteurs."
+    },
+    "S18": {
+      "mode": "deduction",
+      "title": "La Saturation du Système — Faille Critique",
+      "prompt": "En observant la panique des Correcteurs pendant la crise, quelle limite structurelle de leur protocole découvrez-vous ?",
+      "options": [
+        {
+          "label": "Ils ne peuvent colmater qu'une seule anomalie majeure à la fois.",
+          "correct": true,
+          "reply": "EURÊKA ! Deux crises majeures simultanées les forcent à abandonner la Porte Nord !"
+        },
+        {
+          "label": "Ils ont peur des chats.",
+          "correct": false,
+          "reply": "Ce serait plus simple, mais non."
+        },
+        {
+          "label": "Ils arrêtent de travailler à 17h00.",
+          "correct": false,
+          "reply": "Ils travaillent jusqu'à 23h59:59."
+        }
+      ]
+    },
+    "S19": {
+      "mode": "sequence",
+      "title": "La Brèche Simultanée — Porte Nord",
+      "prompt": "Créez une double surcharge (paradoxe politique + alarme incendie) pour forcer le Correcteur à quitter la Porte Nord.",
+      "steps": [
+        {
+          "order": 1,
+          "label": "Lancer la double diversion (alarme + blackout)"
+        },
+        {
+          "order": 2,
+          "label": "Déclencher le paradoxe public en Hémicycle"
+        },
+        {
+          "order": 3,
+          "label": "Foncer vers la Porte Nord dès que le Correcteur s'éloigne"
+        }
+      ],
+      "success_text": "Le Correcteur quitte son poste ! La Porte Nord est sans garde (Verrou 3 — Chemin B) !"
+    },
+    "S20": {
+      "mode": "compare",
+      "title": "Le Carnet du Veilleur — Antichambre",
+      "prompt": "Ouvrez le registre posé dans l'antichambre de la Salle des Horloges. Cliquez sur l'inscription qui trahit l'état du Gardien.",
+      "left_doc": {
+        "header": "PREMIÈRES PAGES",
+        "lines": [
+          {
+            "text": "« Cycle 1 — Ils vivent tous encore. Ça valait le coup. »",
+            "anomaly": false
+          },
+          {
+            "text": "« Cycle 12 — Henri a souri ce matin. »",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "DERNIÈRE PAGE",
+        "lines": [
+          {
+            "text": "« Cycle 4 812 — 4 812 mardis barrés. Je ne me souviens plus de la couleur d'un mercredi. »",
+            "anomaly": true
+          },
+          {
+            "text": "Page tachée de café froid",
+            "anomaly": false
+          }
+        ]
+      },
+      "success_text": "4 812 cycles... Le Veilleur n'est pas un monstre. Il est juste épuisé de porter ce monde seul."
+    },
+    "V01": {
+      "mode": "sequence",
+      "title": "La Chaîne du Journal — Imprimerie",
+      "prompt": "Retardez l'Édition Spéciale de 30 minutes pour forcer le vigile Kael à quitter sa loge à 11h00.",
+      "steps": [
+        {
+          "order": 1,
+          "label": "Apposer le Tampon « Ajourné » (O04) sur le bon de tirage"
+        },
+        {
+          "order": 2,
+          "label": "Glisser le bon dans le panier du chef rotativiste"
+        },
+        {
+          "order": 3,
+          "label": "Attendre que Kael quitte sa loge pour chercher ses mots croisés"
+        }
+      ],
+      "success_text": "Le journal part en retard ! Kael file au kiosque et laisse le Passe-Partout des Archives (O06) sans surveillance."
+    },
+    "V02": {
+      "mode": "compare",
+      "title": "Le Slogan Mutant — Érosion du Cycle",
+      "prompt": "Observez la bannière officielle sur plusieurs boucles : quel mot glisse systématiquement ?",
+      "left_doc": {
+        "header": "BANNIÈRE — BOUCLE 1",
+        "lines": [
+          {
+            "text": "RÉVOLUTION & SÉCURITÉ",
+            "anomaly": false
+          },
+          {
+            "text": "Palais Législatif de Valcorne",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "BANNIÈRE — BOUCLES SUIVANTES",
+        "lines": [
+          {
+            "text": "RÉFORME → TRANSITION (Initiales : R - R - T)",
+            "anomaly": true
+          },
+          {
+            "text": "Palais Législatif de Valcorne",
+            "anomaly": false
+          }
+        ]
+      },
+      "success_text": "Les initiales mutantes R-R-T forment le code du casier scellé aux Archives !"
+    },
+    "V03": {
+      "mode": "deduction",
+      "title": "La Clé dans la Tasse — Café du Coin",
+      "prompt": "Le typographe somnole sur sa table à côté de la Clé de l'Imprimerie (O10). Comment le faire partir en l'oubliant ?",
+      "options": [
+        {
+          "label": "Secouer sa chaise brutalement.",
+          "correct": false,
+          "reply": "Il sursaute, empoche ses clés et vous traite de brute."
+        },
+        {
+          "label": "Lui servir le Café Spécial d'Henri en lui annonçant que la rotative n°2 vient de démarrer sans lui.",
+          "correct": true,
+          "reply": "Coup de fouet instantané ! Il avale sa tasse et file en courant, oubliant la Clé de l'Imprimerie (O10) !"
+        },
+        {
+          "label": "Chanter une berceuse.",
+          "correct": false,
+          "reply": "Il ronfle encore plus fort, la main crispée sur la clé."
+        }
+      ]
+    },
+    "V04": {
+      "mode": "keypad",
+      "title": "Le Casier Scellé des Archives Nationales",
+      "prompt": "Un cadenas à 3 lettres protège le casier d'un ancien archiviste. Entrez les initiales des 3 slogans mutants observés sur la bannière (V02).",
+      "hint": "Révolution → Réforme → Transition (3 lettres).",
+      "placeholder": "Ex: A-B-C",
+      "answers": [
+        "RRT",
+        "R-R-T"
+      ],
+      "success_text": "CLIC ! Le casier s'ouvre : vous récupérez le Dictaphone à Bande (O03) !"
+    },
+    "V05": {
+      "mode": "deduction",
+      "title": "La Fausse Alerte Boursière — Rotatives",
+      "prompt": "Vous avez accès aux rotatives. Quelle fausse dépêche fera sortir Armand Delcour de son bureau pendant 20 minutes ?",
+      "options": [
+        {
+          "label": "« Pénurie de croissants sur l'Esplanade Centrale »",
+          "correct": false,
+          "reply": "Delcour ne mange jamais de glucides avant un vote."
+        },
+        {
+          "label": "« URGENT : Gel immédiat des comptes numérotés à la Banque du Nord »",
+          "correct": true,
+          "reply": "En moins de deux minutes, Delcour sort en trombe de son bureau, téléphone collé à l'oreille !"
+        },
+        {
+          "label": "« Le Général Vane adopte un chaton »",
+          "correct": false,
+          "reply": "Mignon, mais totalement inefficace sur un ministre des Finances."
+        }
+      ]
+    },
+    "V06": {
+      "mode": "compare",
+      "title": "Table Lumineuse — Plans d'Architecte (1985 vs Actuel)",
+      "prompt": "Superposez le plan d'origine du Palais Législatif (1985) et le plan officiel actuel. Cliquez sur la modification dissimulée.",
+      "left_doc": {
+        "header": "PLAN D'ORIGINE — 1985",
+        "lines": [
+          {
+            "text": "Hall Nord : profondeur 24 mètres",
+            "anomaly": false
+          },
+          {
+            "text": "Aile Ouest : bureaux ministériels",
+            "anomaly": false
+          },
+          {
+            "text": "Hémicycle : 240 sièges numérotés",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "PLAN OFFICIEL — ACTUEL",
+        "lines": [
+          {
+            "text": "Hall Nord : profondeur 21 mètres (mur avancé de 3 m — 40 m² cachés !)",
+            "anomaly": true
+          },
+          {
+            "text": "Aile Ouest : bureaux ministériels",
+            "anomaly": false
+          },
+          {
+            "text": "Hémicycle : 240 sièges numérotés",
+            "anomaly": false
+          }
+        ]
+      },
+      "success_text": "Une pièce entière de 40 m² sans porte a été emmurée derrière le Hall Nord !"
+    },
+    "V07": {
+      "mode": "deduction",
+      "title": "Le Badge de la Stagiaire — Tour de Presse",
+      "prompt": "La rédaction est en plein bouclage chaotique. Comment convaincre Claire Moreau de vous prêter un Badge Presse (O09) ?",
+      "options": [
+        {
+          "label": "Exiger un accès au nom du Ministère des Archives.",
+          "correct": false,
+          "reply": "Claire rit jaune : « Les fonctionnaires, c'est par l'entrée de service. »"
+        },
+        {
+          "label": "Offrir le Café Spécial brûlant (O08) et lui glisser un tuyau vérifiable sur le Palais.",
+          "correct": true,
+          "reply": "« Enfin quelqu'un d'utile dans cette ville ! Tiens, prends le Badge Presse (O09), ne le perds pas. »"
+        },
+        {
+          "label": "Faire semblant d'être le photographe officiel.",
+          "correct": false,
+          "reply": "« Sans appareil photo ? Jolie tentative. »"
+        }
+      ]
+    },
+    "V08": {
+      "mode": "sequence",
+      "title": "Le Bourrage Papier — Rotatives",
+      "prompt": "Provoquez une surchauffe contrôlée des rotatives pour déclencher l'alarme incendie générale.",
+      "steps": [
+        {
+          "order": 1,
+          "label": "Coincer le Tampon « Ajourné » dans le rouleau d'alimentation"
+        },
+        {
+          "order": 2,
+          "label": "Passer la vitesse de tirage sur « Édition Spéciale x4 »"
+        },
+        {
+          "order": 3,
+          "label": "Laisser la fumée atteindre le détecteur du plafond"
+        }
+      ],
+      "success_text": "DRIIIIING ! L'alarme incendie hurle dans toute la Tour et mobilise la sécurité du quartier !"
+    },
+    "V09": {
+      "mode": "compare",
+      "title": "L'Article Censuré — Corbeille de Claire Moreau",
+      "prompt": "Reconstituez les bandelettes déchirées de la corbeille. Cliquez sur le fragment censuré par la direction.",
+      "left_doc": {
+        "header": "BROUILLON BANAL",
+        "lines": [
+          {
+            "text": "« Le temps restera frais sur l'Esplanade ce mardi. »",
+            "anomaly": false
+          },
+          {
+            "text": "« Circulation fluide sur la ligne 1 du Métro. »",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "BANDELETTES RECOLLÉES",
+        "lines": [
+          {
+            "text": "« ...une mystérieuse 'Commission de Stabilité' hors de tout contrôle parlementaire... »",
+            "anomaly": true
+          },
+          {
+            "text": "« ...réunion prévue au Palais en fin d'après-midi. »",
+            "anomaly": false
+          }
+        ]
+      },
+      "success_text": "Claire enquêtait déjà sur la Commission de Stabilité avant qu'on lui coupe son papier !"
+    },
+    "V10": {
+      "mode": "compare",
+      "title": "L'Horloge du Hall Désynchronisée",
+      "prompt": "Comparez votre Montre à Décalage (O02) avec la grande horloge murale du Hall du Parlement.",
+      "left_doc": {
+        "header": "MONTRE À DÉCALAGE (O02)",
+        "lines": [
+          {
+            "text": "12h00:00 — Synchronisée",
+            "anomaly": false
+          },
+          {
+            "text": "Balancier régulier",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "GRANDE HORLOGE DU HALL",
+        "lines": [
+          {
+            "text": "11h59:45 — Perd exactement 15 secondes au passage d'un homme en gris",
+            "anomaly": true
+          },
+          {
+            "text": "Cadran doré d'origine",
+            "anomaly": false
+          }
+        ]
+      },
+      "success_text": "Chaque passage d'un Correcteur fige les horloges alentour de 15 secondes !"
+    },
+    "V11": {
+      "mode": "deduction",
+      "title": "La Livraison de Café — Décalage Logistique",
+      "prompt": "Si vous retardez la livraison de grains de 15 minutes, où le Général Vane et Delcour seront-ils forcés de tenir leur conciliabule ?",
+      "options": [
+        {
+          "label": "Dans le couloir ouvert près des tables, à portée d'écoute.",
+          "correct": true,
+          "reply": "Bien vu ! Privés de l'arrière-salle encombrée par les sacs, ils murmurent à deux pas de vous."
+        },
+        {
+          "label": "Sur le toit de la Gare Centrale.",
+          "correct": false,
+          "reply": "Le Général Vane a le vertige dès le deuxième étage."
+        },
+        {
+          "label": "Ils annuleront définitivement la guerre.",
+          "correct": false,
+          "reply": "Si seulement une panne de café suffisait à sauver Valcorne..."
+        }
+      ]
+    },
+    "V12": {
+      "mode": "compare",
+      "title": "Le Registre des Entrées — Archives Nationales",
+      "prompt": "Examinez les signatures d'entrée du mardi 14 octobre. Cliquez sur l'horodatage impossible.",
+      "left_doc": {
+        "header": "ENTRÉES NORMALES",
+        "lines": [
+          {
+            "text": "08h05 — Sébastien Kael (Ouverture officielle)",
+            "anomaly": false
+          },
+          {
+            "text": "08h30 — Employé de maintenance",
+            "anomaly": false
+          }
+        ]
+      },
+      "right_doc": {
+        "header": "HAUT DE PAGE",
+        "lines": [
+          {
+            "text": "07h59 — « M. Nul » — Accès Archives Profondes (avant même le début de la boucle !)",
+            "anomaly": true
+          },
+          {
+            "text": "Date : Mardi 14 Octobre",
+            "anomaly": false
+          }
+        ]
+      },
+      "success_text": "Quelqu'un signe « M. Nul » à 07h59 chaque matin, avant que la boucle ne commence !"
+    },
+    "V14": {
+      "mode": "deduction",
+      "title": "La Contre-Mesure du Kiosque — Réaction du Système",
+      "prompt": "Un homme gris sans ombre tend un journal neuf au vigile pour annuler votre ruse V01. Que venez-vous de prouver ?",
+      "options": [
+        {
+          "label": "Que le kiosquier a embauché un livreur très ponctuel.",
+          "correct": false,
+          "reply": "Un livreur sans ombre qui disparaît au coin de la rue ? Non."
+        },
+        {
+          "label": "Que la boucle possède un système immunitaire adaptatif qui colmate mes failles d'une boucle à l'autre.",
+          "correct": true,
+          "reply": "Exact. Chaque raccourci exploité provoque une contre-mesure des Correcteurs au cycle suivant."
+        },
+        {
+          "label": "Que le journal est imprimé en avance depuis 1985.",
+          "correct": false,
+          "reply": "Pas cette fois : c'est une intervention ciblée sur votre ruse."
+        }
+      ]
+    },
+    "V15": {
+      "mode": "tuner",
+      "title": "Le Conduit d'Aération — Étagère C4",
+      "prompt": "Orientez le miroir d'inspection dans le conduit jusqu'à l'angle exact (45°) pour voir derrière le mur nord du Hall.",
+      "min_val": 0.0,
+      "max_val": 90.0,
+      "target_val": 45.0,
+      "tolerance": 4.0,
+      "step": 1.0,
+      "unit": "°",
+      "hint": "Un angle droit coupé en deux : 45°.",
+      "success_text": "Dans le miroir apparaît une pièce blanche sans porte, éclairée par un néon froid... derrière le mur plein !"
+    },
+    "V16": {
+      "mode": "tuner",
+      "title": "L'Interrupteur de Secours — Sous-Sol",
+      "prompt": "Faites chuter la tension de l'aile Est à 0 Volt pour couper caméras et éclairage pendant 15 minutes.",
+      "min_val": 0.0,
+      "max_val": 220.0,
+      "target_val": 0.0,
+      "tolerance": 5.0,
+      "step": 10.0,
+      "unit": "V",
+      "hint": "Abaissez le levier jusqu'à 0 V.",
+      "success_text": "BZZZT— Noir complet dans l'aile Est ! Vous avez 15 minutes sans caméras."
+    },
+    "V17": {
+      "mode": "sequence",
+      "title": "La Double Diversion — Saturation Sécuritaire",
+      "prompt": "Combinez l'alarme incendie (V08) et la coupure de courant (V16) pour saturer entièrement la sécurité du quartier.",
+      "steps": [
+        {
+          "order": 1,
+          "label": "Déclencher le bourrage fumant aux rotatives (V08)"
+        },
+        {
+          "order": 2,
+          "label": "Basculer le disjoncteur général du sous-sol (V16)"
+        },
+        {
+          "order": 3,
+          "label": "Traverser le couloir Est pendant que les gardes convergent"
+        }
+      ],
+      "success_text": "Sirène + blackout : les deux équipes se croisent dans le noir, la voie est totalement dégagée !"
+    },
+    "V18": {
+      "mode": "crossword",
+      "title": "Les Mots Croisés Codés du Journal",
+      "prompt": "Résolvez la grille de mots croisés du Vigile dans l'Édition Spéciale pour extraire le code caché en diagonale.",
+      "success_text": "Code 1908 consigné dans le Carnet ! Il ouvre le tiroir condamné des Archives."
+    },
+    "V19": {
+      "mode": "tape",
+      "title": "La Bande Sonore Inversée — Studio Radio",
+      "prompt": "Chargez votre bande magnétique sur le magnétophone de la radio et trouvez comment déchiffrer le bruit parasite.",
+      "track_name": "Bande parasite — Fréquence 00h00",
+      "initial_audio": "En lecture normale, on n'entend qu'un grésillement métallique incompréhensible...",
+      "target_action": "reverse",
+      "revealed_audio": "VOIX MÉTALLIQUE : « Protocole Valcorne. Réinitialisation calée sur 00h00:00. Onde d'effacement à 23h45. »",
+      "wrong_action_text": "En lecture normale, la voix est incompréhensible. Essayez d'INVERSER LA BANDE !",
+      "success_text": "L'heure exacte de l'onde d'effacement (23h45) est maintenant consignée !"
+    },
+    "V20": {
+      "mode": "sequence",
+      "title": "Le Routage du Courrier — Chariot Postal",
+      "prompt": "Échangez deux enveloppes sur le chariot postal pour que le Général Vane reçoive le relevé bancaire secret de Delcour.",
+      "steps": [
+        {
+          "order": 1,
+          "label": "Retirer l'enveloppe « Confidentiel — Finances » du casier Delcour"
+        },
+        {
+          "order": 2,
+          "label": "La glisser dans la chemise rouge « Urgent — État-Major »"
+        },
+        {
+          "order": 3,
+          "label": "Replacer le dossier militaire factice dans le casier de Delcour"
+        }
+      ],
+      "success_text": "Échange parfait ! À 11h00, Vane découvre les virements secrets de son « allié »."
+    }
+  }
+}

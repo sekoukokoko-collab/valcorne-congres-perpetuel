@@ -1,0 +1,953 @@
+{
+  "clues": [
+    {
+      "id": "C_B01",
+      "puzzle_id": "B01",
+      "branch": "bleu",
+      "title": "Rire complice en arrière-salle",
+      "text": "À 15h00 au Café du Coin, Vane et Delcour rient ensemble de leur fausse querelle télévisée et évoquent l'opération « Bouclier Creux ».",
+      "district": "esplanade_centrale",
+      "unlocks_puzzles": [
+        "B04",
+        "B11"
+      ]
+    },
+    {
+      "id": "C_B02",
+      "puzzle_id": "B02",
+      "branch": "bleu",
+      "title": "Glissement budgétaire (12 % → 12,4 %)",
+      "text": "Entre la Boucle 1 et la Boucle 2, le déficit officiel sur l'affiche du Hall glisse de 12 % à 12,4 % (4,7 milliards cachés).",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "V02",
+        "B06"
+      ]
+    },
+    {
+      "id": "C_B03",
+      "puzzle_id": "B03",
+      "branch": "bleu",
+      "title": "Reçu de pressing du Ministre",
+      "text": "Un reçu de pressing horodaté 09h15 prouve qu'Armand Delcour était au Café du Coin et non en réunion de crise.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "B06"
+      ]
+    },
+    {
+      "id": "C_B04",
+      "puzzle_id": "B04",
+      "branch": "bleu",
+      "title": "Aveu involontaire : « Bouclier Creux »",
+      "text": "Pris de court par sa propre citation de 15h00, le Général Vane laisse échapper le nom de l'opération « Bouclier Creux ».",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "B11",
+        "S02"
+      ]
+    },
+    {
+      "id": "C_B05",
+      "puzzle_id": "B05",
+      "branch": "bleu",
+      "title": "Micro d'ambiance ouvert en direct",
+      "text": "La vantardise du Général Vane a été diffusée dans tout le Hall pendant la pause publicitaire, fissurant son aura.",
+      "district": "tour_de_presse",
+      "unlocks_puzzles": [
+        "B18"
+      ]
+    },
+    {
+      "id": "C_B06",
+      "puzzle_id": "B06",
+      "branch": "bleu",
+      "title": "Bande Perforée du Budget (12,4 %)",
+      "text": "La bande perforée du bureau de Delcour prouve que les crédits de guerre masquent un gouffre comptable de 4,7 milliards.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "B10",
+        "B18"
+      ]
+    },
+    {
+      "id": "C_B07",
+      "puzzle_id": "B07",
+      "branch": "bleu",
+      "title": "Lapsus du Directeur : « La Commission »",
+      "text": "Décalé de 30 minutes par le Tampon « Ajourné », le Directeur improvise et mentionne l'existence de la Commission de Stabilité.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "V01",
+        "S01"
+      ]
+    },
+    {
+      "id": "C_B08",
+      "puzzle_id": "B08",
+      "branch": "bleu",
+      "title": "Ligne rouge : répondeur en boucle",
+      "text": "Au bout du téléphone rouge de l'État-Major, aucune armée ennemie — seulement un répondeur mécanique tournant en rond.",
+      "district": "etat_major",
+      "unlocks_puzzles": [
+        "B18",
+        "R03"
+      ]
+    },
+    {
+      "id": "C_B09",
+      "puzzle_id": "B09",
+      "branch": "bleu",
+      "title": "Enveloppe brune du Café",
+      "text": "Une enveloppe de pots-de-vin relie directement Armand Delcour au patron de la Tour de Presse.",
+      "district": "esplanade_centrale",
+      "unlocks_puzzles": [
+        "B10",
+        "V09"
+      ]
+    },
+    {
+      "id": "C_B10",
+      "puzzle_id": "B10",
+      "branch": "bleu",
+      "title": "Aveu de Delcour sur le Directeur",
+      "text": "Vaincu en duel rhétorique, Armand Delcour avoue que le Directeur couvre ses comptes et détient des dossiers sur les députés.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "B14",
+        "B16"
+      ]
+    },
+    {
+      "id": "C_B11",
+      "puzzle_id": "B11",
+      "branch": "bleu",
+      "title": "Dossier militaire de 1998",
+      "text": "Archive classée : en 1998, Delcour a couvert une bavure du Général Vane. Leur rivalité publique est un pur théâtre.",
+      "district": "archives_nationales",
+      "unlocks_puzzles": [
+        "B18"
+      ]
+    },
+    {
+      "id": "C_B12",
+      "puzzle_id": "B12",
+      "branch": "bleu",
+      "title": "Évacuation du couloir Ouest",
+      "text": "L'ordre d'exercice incendie substitué vide le couloir du Directeur pendant 20 minutes.",
+      "district": "etat_major",
+      "unlocks_puzzles": [
+        "B14",
+        "S11"
+      ]
+    },
+    {
+      "id": "C_B13",
+      "puzzle_id": "B13",
+      "branch": "bleu",
+      "title": "Médaille datée du futur",
+      "text": "Une médaille de « Victoire » dans la vitrine du Hall porte une date postérieure au 14 octobre.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "S04"
+      ]
+    },
+    {
+      "id": "C_B14",
+      "puzzle_id": "B14",
+      "branch": "bleu",
+      "title": "Dossiers de chantage sur les députés",
+      "text": "Le coffre mural du Directeur contient des dossiers compromettants utilisés pour garantir le vote de guerre à 89 %.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "B20"
+      ]
+    },
+    {
+      "id": "C_B15",
+      "puzzle_id": "B15",
+      "branch": "bleu",
+      "title": "Panne des projecteurs du pupitre",
+      "text": "Sans caméras ni lumière flatteuse, le Général Vane refuse par orgueil de prononcer son discours guerrier.",
+      "district": "tour_de_presse",
+      "unlocks_puzzles": [
+        "S18",
+        "B20"
+      ]
+    },
+    {
+      "id": "C_B16",
+      "puzzle_id": "B16",
+      "branch": "bleu",
+      "title": "Rupture Vane–Delcour en direct",
+      "text": "En entendant Delcour le traiter de marionnette sur la bande, le Général brise publiquement leur alliance.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "B18",
+        "B20"
+      ]
+    },
+    {
+      "id": "C_B17",
+      "puzzle_id": "B17",
+      "branch": "bleu",
+      "title": "12,4 % lus en direct au prompteur",
+      "text": "Le Directeur a lu machinalement le vrai déficit (12,4 %) devant tout le pays, provoquant un choc dans l'opinion.",
+      "district": "tour_de_presse",
+      "unlocks_puzzles": [
+        "H06",
+        "S06"
+      ]
+    },
+    {
+      "id": "C_B18",
+      "puzzle_id": "B18",
+      "branch": "bleu",
+      "title": "Code d'Urgence du Protocole (1re clé)",
+      "text": "Vaincu en duel rhétorique, le Général Vane panique et lâche le Code d'Urgence du Protocole (Verrou 2 — Chemin A).",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "R06"
+      ]
+    },
+    {
+      "id": "C_B19",
+      "puzzle_id": "B19",
+      "branch": "bleu",
+      "title": "Urne truquée : voix fantômes",
+      "text": "À travers les Lunettes de Stabilité, les voix « Pour la guerre » s'incrémentent toutes seules dans une salle vide.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "R02"
+      ]
+    },
+    {
+      "id": "C_B20",
+      "puzzle_id": "B20",
+      "branch": "bleu",
+      "title": "Vote de guerre annulé — Alarme temporelle",
+      "text": "Le vote de 22h30 capote : une alarme temporelle force tous les Correcteurs à quitter leurs postes (Verrou 3 — Chemin A).",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "R05"
+      ]
+    },
+    {
+      "id": "C_V01",
+      "puzzle_id": "V01",
+      "branch": "vert",
+      "title": "Journal retardé — Loge du Vigile vide",
+      "text": "Avec le bon d'impression tamponné « Ajourné », le journal arrive en retard et Kael quitte sa loge à 11h00, laissant le Passe-Partout.",
+      "district": "tour_de_presse",
+      "unlocks_puzzles": [
+        "V14"
+      ]
+    },
+    {
+      "id": "C_V02",
+      "puzzle_id": "V02",
+      "branch": "vert",
+      "title": "Code R-R-T des Slogans Mutants",
+      "text": "La bannière mute à chaque cycle : Révolution → Réforme → Transition. Les initiales R-R-T forment un code de casier.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "V04",
+        "V06"
+      ]
+    },
+    {
+      "id": "C_V03",
+      "puzzle_id": "V03",
+      "branch": "vert",
+      "title": "Clé de l'Imprimerie du typographe",
+      "text": "Réveillé par le Café Spécial, le typographe file en oubliant la Clé de l'Imprimerie (O10) sur la table.",
+      "district": "esplanade_centrale",
+      "unlocks_puzzles": [
+        "V08"
+      ]
+    },
+    {
+      "id": "C_V04",
+      "puzzle_id": "V04",
+      "branch": "vert",
+      "title": "Dictaphone à Bande magnétique (O03)",
+      "text": "Le casier R-R-T des Archives contenait le Dictaphone à Bande laissé par un ancien archiviste.",
+      "district": "archives_nationales",
+      "unlocks_puzzles": [
+        "B01",
+        "V19"
+      ]
+    },
+    {
+      "id": "C_V05",
+      "puzzle_id": "V05",
+      "branch": "vert",
+      "title": "Édition spéciale : faux krach boursier",
+      "text": "La fausse alerte boursière fait sortir Armand Delcour de son bureau pendant 20 minutes pour appeler sa banque.",
+      "district": "tour_de_presse",
+      "unlocks_puzzles": [
+        "B06"
+      ]
+    },
+    {
+      "id": "C_V06",
+      "puzzle_id": "V06",
+      "branch": "vert",
+      "title": "Plan d'architecte : mur avancé de 3 m",
+      "text": "En superposant les plans de 1985 et d'aujourd'hui, une salle cachée de 40 m² apparaît derrière le mur nord du Hall.",
+      "district": "archives_nationales",
+      "unlocks_puzzles": [
+        "V15"
+      ]
+    },
+    {
+      "id": "C_V07",
+      "puzzle_id": "V07",
+      "branch": "vert",
+      "title": "Badge Presse Officiel prêté",
+      "text": "Touchée par le café apporté en plein bouclage, la rédaction vous prête un Badge Presse Officiel (O09).",
+      "district": "tour_de_presse",
+      "unlocks_puzzles": [
+        "H04",
+        "B05"
+      ]
+    },
+    {
+      "id": "C_V08",
+      "puzzle_id": "V08",
+      "branch": "vert",
+      "title": "Bourrage papier & alarme incendie",
+      "text": "Le Tampon « Ajourné » dans les rotatives déclenche une surchauffe et l'alarme incendie générale.",
+      "district": "tour_de_presse",
+      "unlocks_puzzles": [
+        "V17"
+      ]
+    },
+    {
+      "id": "C_V09",
+      "puzzle_id": "V09",
+      "branch": "vert",
+      "title": "Article censuré sur « La Commission »",
+      "text": "Les bandelettes reconstituées de la corbeille de Claire Moreau décrivent une « Commission de Stabilité » hors de tout contrôle.",
+      "district": "tour_de_presse",
+      "unlocks_puzzles": [
+        "V13",
+        "S01"
+      ]
+    },
+    {
+      "id": "C_V10",
+      "puzzle_id": "V10",
+      "branch": "vert",
+      "title": "Retard de 15 s par passage de Correcteur",
+      "text": "L'horloge murale du Hall perd exactement 15 secondes chaque fois qu'un homme en imperméable gris traverse la pièce.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "S03"
+      ]
+    },
+    {
+      "id": "C_V11",
+      "puzzle_id": "V11",
+      "branch": "vert",
+      "title": "Fermeture anticipée du Café",
+      "text": "La livraison de grains retardée oblige Vane et Delcour à tenir leur échange complice dans le couloir.",
+      "district": "esplanade_centrale",
+      "unlocks_puzzles": [
+        "B01"
+      ]
+    },
+    {
+      "id": "C_V12",
+      "puzzle_id": "V12",
+      "branch": "vert",
+      "title": "Signature de « M. Nul » à 07h59",
+      "text": "Chaque matin, avant même le début de la boucle (07h59), un visiteur nommé « M. Nul » signe le registre des Archives.",
+      "district": "archives_nationales",
+      "unlocks_puzzles": [
+        "S07",
+        "H11"
+      ]
+    },
+    {
+      "id": "C_V13",
+      "puzzle_id": "V13",
+      "branch": "vert",
+      "title": "Une de vérité publiée à 14h00",
+      "text": "Vaincue en duel rhétorique, Claire Moreau accepte de publier la vérité en Une, provoquant une mobilisation pacifique.",
+      "district": "tour_de_presse",
+      "unlocks_puzzles": [
+        "R05"
+      ]
+    },
+    {
+      "id": "C_V14",
+      "puzzle_id": "V14",
+      "branch": "vert",
+      "title": "Contre-mesure du Figurant au Kiosque",
+      "text": "Un homme en gris sans ombre donne un journal neuf au vigile pour colmater la faille V01 : le système immunitaire réagit.",
+      "district": "esplanade_centrale",
+      "unlocks_puzzles": [
+        "S03"
+      ]
+    },
+    {
+      "id": "C_V15",
+      "puzzle_id": "V15",
+      "branch": "vert",
+      "title": "Vue sur la salle cachée derrière le Hall",
+      "text": "Depuis le conduit derrière l'étagère C4, on distingue une pièce blanche sans porte derrière le mur nord du Hall.",
+      "district": "archives_nationales",
+      "unlocks_puzzles": [
+        "H12"
+      ]
+    },
+    {
+      "id": "C_V16",
+      "puzzle_id": "V16",
+      "branch": "vert",
+      "title": "Coupure de courant de l'aile Est",
+      "text": "Le disjoncteur général coupe les caméras et l'éclairage de l'aile Est pendant 15 minutes.",
+      "district": "archives_nationales",
+      "unlocks_puzzles": [
+        "S09",
+        "V17"
+      ]
+    },
+    {
+      "id": "C_V17",
+      "puzzle_id": "V17",
+      "branch": "vert",
+      "title": "Double diversion : alarme + blackout",
+      "text": "Combiner l'alarme incendie (V08) et la coupure de courant (V16) sature complètement la sécurité.",
+      "district": "tour_de_presse",
+      "unlocks_puzzles": [
+        "S19"
+      ]
+    },
+    {
+      "id": "C_V18",
+      "puzzle_id": "V18",
+      "branch": "vert",
+      "title": "Code 1908 des Mots Croisés",
+      "text": "En remplissant la grille du journal avec les noms des ministres, la diagonale grise révèle le code 1908.",
+      "district": "tour_de_presse",
+      "unlocks_puzzles": [
+        "H12"
+      ]
+    },
+    {
+      "id": "C_V19",
+      "puzzle_id": "V19",
+      "branch": "vert",
+      "title": "Voix métallique : heure exacte du reset",
+      "text": "Passée à l'envers sur le magnéto radio, la bande du Dictaphone révèle un signal mécanique calé sur minuit.",
+      "district": "tour_de_presse",
+      "unlocks_puzzles": [
+        "S14"
+      ]
+    },
+    {
+      "id": "C_V20",
+      "puzzle_id": "V20",
+      "branch": "vert",
+      "title": "Courriers inversés Vane / Delcour",
+      "text": "En échangeant deux enveloppes sur le chariot postal, Vane reçoit le relevé bancaire secret de Delcour.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "B16"
+      ]
+    },
+    {
+      "id": "C_S01",
+      "puzzle_id": "S01",
+      "branch": "violet",
+      "title": "Visage flouté qui se précise",
+      "text": "Sur la photo officielle du Hall, une silhouette grise au fond devient plus nette à chaque boucle.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "S02"
+      ]
+    },
+    {
+      "id": "C_S02",
+      "puzzle_id": "S02",
+      "branch": "violet",
+      "title": "Avertissement poli de M. Vermeer",
+      "text": "M. Vermeer vous appelle par votre nom et vous conseille de « laisser la journée suivre son cours ».",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "S05"
+      ]
+    },
+    {
+      "id": "C_S03",
+      "puzzle_id": "S03",
+      "branch": "violet",
+      "title": "Filature : traversée du mur nord",
+      "text": "Suivi discrètement, le Figurant sans ombre traverse un mur plein dans le Hall Nord et disparaît.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "S12"
+      ]
+    },
+    {
+      "id": "C_S04",
+      "puzzle_id": "S04",
+      "branch": "violet",
+      "title": "Effacement mémoriel par murmure",
+      "text": "Un Figurant murmure un mot à l'oreille du Général Vane : ses yeux se vident et il oublie sa prise de conscience.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "S08"
+      ]
+    },
+    {
+      "id": "C_S05",
+      "puzzle_id": "S05",
+      "branch": "violet",
+      "title": "Lunettes de Stabilité récupérées (O13)",
+      "text": "Pris dans une contradiction temporelle, un Correcteur trébuche et perd ses Lunettes de Stabilité (Relique).",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "S07",
+        "S10",
+        "S12"
+      ]
+    },
+    {
+      "id": "C_S06",
+      "puzzle_id": "S06",
+      "branch": "violet",
+      "title": "Terminal de correction matérialisé",
+      "text": "Deux événements contradictoires simultanés forcent un Correcteur à ouvrir son terminal dans le couloir.",
+      "district": "tour_de_presse",
+      "unlocks_puzzles": [
+        "S09"
+      ]
+    },
+    {
+      "id": "C_S07",
+      "puzzle_id": "S07",
+      "branch": "violet",
+      "title": "Faux chantier : sas gris caché",
+      "text": "Avec les Lunettes (O13), les planches « En travaux » révèlent un sas de maintenance gris intact.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "S16"
+      ]
+    },
+    {
+      "id": "C_S08",
+      "puzzle_id": "S08",
+      "branch": "violet",
+      "title": "Figurant figé par sa propre voix",
+      "text": "En lui diffusant son propre tic vocal au Dictaphone, le Figurant se fige 30 secondes avant d'hypnotiser Vane.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "B18"
+      ]
+    },
+    {
+      "id": "C_S09",
+      "puzzle_id": "S09",
+      "branch": "violet",
+      "title": "Badge Blanc Sans Nom subtilisé (O14)",
+      "text": "Dans le noir du blackout (V16), vous subtilisez le Badge Blanc Sans Nom du Correcteur occupé sur son terminal.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "S16"
+      ]
+    },
+    {
+      "id": "C_S10",
+      "puzzle_id": "S10",
+      "branch": "violet",
+      "title": "Empreintes argentées vers une trappe",
+      "text": "Les Lunettes révèlent vos propres empreintes de pas des boucles passées menant vers une trappe aux Archives.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "S13"
+      ]
+    },
+    {
+      "id": "C_S11",
+      "puzzle_id": "S11",
+      "branch": "violet",
+      "title": "Secrétaire sans pupilles mise en veille",
+      "text": "En citant le nom du Cycle 0, la secrétaire sans visage se fige et libère l'accès au bureau du Directeur.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "B14"
+      ]
+    },
+    {
+      "id": "C_S12",
+      "puzzle_id": "S12",
+      "branch": "violet",
+      "title": "Porte Invisible du Hall Nord révélée",
+      "text": "Grâce aux Lunettes, la porte « Commission de Stabilité — Archiviste Zéro » apparaît (Verrou 1 — Chemin A).",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "S20",
+        "R02"
+      ]
+    },
+    {
+      "id": "C_S13",
+      "puzzle_id": "S13",
+      "branch": "violet",
+      "title": "Cache des 4 anciens carnets",
+      "text": "Sous la trappe des Archives dorment quatre carnets identiques au vôtre, remplis d'anciennes tentatives.",
+      "district": "archives_nationales",
+      "unlocks_puzzles": [
+        "H13"
+      ]
+    },
+    {
+      "id": "C_S14",
+      "puzzle_id": "S14",
+      "branch": "violet",
+      "title": "Onde bleue d'effacement à 23h45",
+      "text": "Depuis le toit de la Tour de Presse, les antennes émettent une onde bleue avant minuit pour effacer la mémoire collective.",
+      "district": "tour_de_presse",
+      "unlocks_puzzles": [
+        "R01"
+      ]
+    },
+    {
+      "id": "C_S15",
+      "puzzle_id": "S15",
+      "branch": "violet",
+      "title": "Boucle de M. Vermeer brisée",
+      "text": "En esquivant à rebours ses projectiles qui ralentissent le temps, vous brisez l'emprise de M. Vermeer.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "R04"
+      ]
+    },
+    {
+      "id": "C_S16",
+      "puzzle_id": "S16",
+      "branch": "violet",
+      "title": "Sas de Maintenance & Jauge de Dissonance",
+      "text": "Le Badge Blanc ouvre le Sas de Maintenance (Verrou 2 — Chemin B) et révèle la jauge de Dissonance en temps réel.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "R05"
+      ]
+    },
+    {
+      "id": "C_S17",
+      "puzzle_id": "S17",
+      "branch": "violet",
+      "title": "Sosie sans clignement & rondes",
+      "text": "À partir de la Boucle 5, un client du Café ne cligne jamais des yeux : le démasquer révèle les rondes des Correcteurs.",
+      "district": "esplanade_centrale",
+      "unlocks_puzzles": [
+        "R06"
+      ]
+    },
+    {
+      "id": "C_S18",
+      "puzzle_id": "S18",
+      "branch": "violet",
+      "title": "Limite des Correcteurs : 1 zone à la fois",
+      "text": "L'observation de la crise prouve que les Correcteurs ne peuvent colmater qu'une seule anomalie majeure à la fois.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "S19"
+      ]
+    },
+    {
+      "id": "C_S19",
+      "puzzle_id": "S19",
+      "branch": "violet",
+      "title": "Brèche Simultanée : sentinelle évacuée",
+      "text": "Paradoxe politique + alarme incendie simultanés : le Correcteur quitte la Porte Nord (Verrou 3 — Chemin B).",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "S20",
+        "R05"
+      ]
+    },
+    {
+      "id": "C_S20",
+      "puzzle_id": "S20",
+      "branch": "violet",
+      "title": "Registre du Veilleur : 4 812 cycles",
+      "text": "Dans l'antichambre de la Salle des Horloges, 4 812 dates barrées témoignent de l'épuisement du Gardien.",
+      "district": "salle_des_horloges",
+      "unlocks_puzzles": [
+        "R07"
+      ]
+    },
+    {
+      "id": "C_H01",
+      "puzzle_id": "H01",
+      "branch": "orange",
+      "title": "Déjà-vu d'Henri le Boulanger",
+      "text": "En commandant son Café Spécial sur plusieurs boucles, Henri hésite : il se souvient d'hier.",
+      "district": "esplanade_centrale",
+      "unlocks_puzzles": [
+        "H05",
+        "H09",
+        "H15"
+      ]
+    },
+    {
+      "id": "C_H02",
+      "puzzle_id": "H02",
+      "branch": "orange",
+      "title": "Dénonciation de la journaliste (Sacrifice)",
+      "text": "Vous avez livré la piste de la journaliste pour gagner du temps. Le Gardien n'oubliera pas ce choix.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "B14",
+        "H16"
+      ]
+    },
+    {
+      "id": "C_H03",
+      "puzzle_id": "H03",
+      "branch": "orange",
+      "title": "Journaliste prévenue avant les gardes",
+      "text": "Avertie grâce à une boucle précédente, la rédaction échappe à la saisie et vous confie des notes sur le Cycle 0.",
+      "district": "tour_de_presse",
+      "unlocks_puzzles": [
+        "H07"
+      ]
+    },
+    {
+      "id": "C_H04",
+      "puzzle_id": "H04",
+      "branch": "orange",
+      "title": "Cauchemars de Léo : du café au thé",
+      "text": "Léo Marchand passe du café au thé entre deux boucles : il rêve chaque nuit des sirènes de minuit.",
+      "district": "esplanade_centrale",
+      "unlocks_puzzles": [
+        "H09"
+      ]
+    },
+    {
+      "id": "C_H05",
+      "puzzle_id": "H05",
+      "branch": "orange",
+      "title": "Vieille clé rouillée d'avant le 1er matin",
+      "text": "Henri vous confie une vieille clé trouvée « avant le premier matin », capable d'ouvrir le tiroir condamné des Archives.",
+      "district": "esplanade_centrale",
+      "unlocks_puzzles": [
+        "H12"
+      ]
+    },
+    {
+      "id": "C_H06",
+      "puzzle_id": "H06",
+      "branch": "orange",
+      "title": "Résignation confortable de la foule",
+      "text": "Même après la vérité du prompteur, la moitié des passants préfère ne rien changer pour garder sa routine.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "R07"
+      ]
+    },
+    {
+      "id": "C_H07",
+      "puzzle_id": "H07",
+      "branch": "orange",
+      "title": "Photo d'un sosie installant le Protocole",
+      "text": "Le carnet caché de la journaliste montre une photo d'un homme qui vous ressemble trait pour trait au cœur du Protocole.",
+      "district": "tour_de_presse",
+      "unlocks_puzzles": [
+        "H14"
+      ]
+    },
+    {
+      "id": "C_H08",
+      "puzzle_id": "H08",
+      "branch": "orange",
+      "title": "Confession philosophique de Sébastien Kael",
+      "text": "Kael avoue savoir que la porte ne protège rien, mais il aime sa routine — et vous prête volontairement son Passe-Partout.",
+      "district": "esplanade_centrale",
+      "unlocks_puzzles": [
+        "H11"
+      ]
+    },
+    {
+      "id": "C_H09",
+      "puzzle_id": "H09",
+      "branch": "orange",
+      "title": "Réveil collectif au Café du Coin",
+      "text": "Henri et Léo croisent leurs cauchemars et réalisent la boucle pendant deux minutes bouleversantes.",
+      "district": "esplanade_centrale",
+      "unlocks_puzzles": [
+        "R08"
+      ]
+    },
+    {
+      "id": "C_H10",
+      "puzzle_id": "H10",
+      "branch": "orange",
+      "title": "Rapport du vieux médecin sur le stress",
+      "text": "Vous avez aidé le vieux médecin à publier son rapport sur l'épuisement silencieux de Valcorne.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "H16",
+        "R08"
+      ]
+    },
+    {
+      "id": "C_H11",
+      "puzzle_id": "H11",
+      "branch": "orange",
+      "title": "« M. Nul » = votre matricule d'Archiviste",
+      "text": "En croisant le registre de 07h59 avec les fiches du ministère, la signature « M. Nul » correspond à votre propre matricule.",
+      "district": "archives_nationales",
+      "unlocks_puzzles": [
+        "H14"
+      ]
+    },
+    {
+      "id": "C_H12",
+      "puzzle_id": "H12",
+      "branch": "orange",
+      "title": "Plans originaux de la Salle des Horloges",
+      "text": "Le tiroir condamné (code 1908 ou clé d'Henri) révèle les plans originaux du Protocole (Verrou 1 — Chemin B).",
+      "district": "archives_nationales",
+      "unlocks_puzzles": [
+        "H14"
+      ]
+    },
+    {
+      "id": "C_H13",
+      "puzzle_id": "H13",
+      "branch": "orange",
+      "title": "Le 4e Carnet : « Ne touchez à rien »",
+      "text": "Trois anciens carnets voulaient briser la boucle, mais le quatrième, écrit de votre main, supplie : « Ne touchez à rien ».",
+      "district": "archives_nationales",
+      "unlocks_puzzles": [
+        "R07"
+      ]
+    },
+    {
+      "id": "C_H14",
+      "puzzle_id": "H14",
+      "branch": "orange",
+      "title": "Page Arrachée du Cycle 0 (O15)",
+      "text": "Le procès-verbal du Cycle 0 porte votre propre signature : vous avez co-activé la boucle pour arrêter une vraie guerre.",
+      "district": "archives_nationales",
+      "unlocks_puzzles": [
+        "H15",
+        "R07"
+      ]
+    },
+    {
+      "id": "C_H15",
+      "puzzle_id": "H15",
+      "branch": "orange",
+      "title": "La question d'Henri : « Mon fils grandira-t-il ? »",
+      "text": "À l'idée d'un vrai 15 octobre, Henri pose la seule question qui compte : « Est-ce que mon fils grandira enfin ? »",
+      "district": "esplanade_centrale",
+      "unlocks_puzzles": [
+        "R08"
+      ]
+    },
+    {
+      "id": "C_H16",
+      "puzzle_id": "H16",
+      "branch": "orange",
+      "title": "Le Poids des Sacrifices",
+      "text": "Synthèse morale de tous vos choix de joueur pressé — prête à être confrontée dans la Salle des Horloges.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "R07"
+      ]
+    },
+    {
+      "id": "C_R01",
+      "puzzle_id": "R01",
+      "branch": "rouge",
+      "title": "Mécanisme du Reset à Minuit",
+      "text": "Corrélation validée : l'onde bleue des antennes et la catastrophe de minuit déclenchent la réinitialisation à l'impact.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "R02"
+      ]
+    },
+    {
+      "id": "C_R02",
+      "puzzle_id": "R02",
+      "branch": "rouge",
+      "title": "Hypothèse Finale : Guerre & Commission",
+      "text": "Corrélation validée : le vote truqué (B19) et la Porte de la Commission (S12) prouvent que la crise est entretenue artificiellement.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "R03"
+      ]
+    },
+    {
+      "id": "C_R03",
+      "puzzle_id": "R03",
+      "branch": "rouge",
+      "title": "Itinéraire de la Boucle Parfaite",
+      "text": "Les 3 Verrous sont prêts ! Votre Montre à Décalage verrouille le plan chronologique de la Boucle Parfaite.",
+      "district": "esplanade_centrale",
+      "unlocks_puzzles": [
+        "R04"
+      ]
+    },
+    {
+      "id": "C_R04",
+      "puzzle_id": "R04",
+      "branch": "rouge",
+      "title": "Exécution de la Course Contre l'Horloge",
+      "text": "Vous synchronisez le retard du train de Léo, les preuves et l'accès vers le Hall Nord sans fausse note.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "R05"
+      ]
+    },
+    {
+      "id": "C_R05",
+      "puzzle_id": "R05",
+      "branch": "rouge",
+      "title": "Franchissement de la Porte Invisible",
+      "text": "Profitant de la brèche simultanée, vous franchissez la Porte Nord avant le retour des Correcteurs.",
+      "district": "palais_legislatif",
+      "unlocks_puzzles": [
+        "R06"
+      ]
+    },
+    {
+      "id": "C_R06",
+      "puzzle_id": "R06",
+      "branch": "rouge",
+      "title": "Antichambre du Temps déverrouillée",
+      "text": "Le Code du Général ou le Badge Blanc ouvre la Salle des Horloges. Les murs projettent des flashs du monde hors-boucle.",
+      "district": "salle_des_horloges",
+      "unlocks_puzzles": [
+        "R07"
+      ]
+    },
+    {
+      "id": "C_R07",
+      "puzzle_id": "R07",
+      "branch": "rouge",
+      "title": "Face-à-face avec le Veilleur",
+      "text": "Vous avez affronté le Duel Inversé face à l'Archiviste Zéro dans la Salle des Horloges.",
+      "district": "salle_des_horloges",
+      "unlocks_puzzles": [
+        "R08"
+      ]
+    },
+    {
+      "id": "C_R08",
+      "puzzle_id": "R08",
+      "branch": "rouge",
+      "title": "Le Choix & Le Double Bilan",
+      "text": "« L'histoire est une boucle. Allez-vous avoir le courage d'aller dans l'inconnu ? »",
+      "district": "salle_des_horloges",
+      "unlocks_puzzles": []
+    }
+  ]
+}

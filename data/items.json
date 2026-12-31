@@ -1,0 +1,155 @@
+{
+  "items": [
+    {
+      "id": "O01",
+      "name": "Carnet de Persistance",
+      "category": "permanent",
+      "obtain_location": "Départ (08h00)",
+      "obtain_district": "esplanade_centrale",
+      "description": "Stocke automatiquement les faits, horaires, citations exactes et le Graphe de Corrélation.",
+      "starts_owned": true,
+      "attracts_correctors": false
+    },
+    {
+      "id": "O02",
+      "name": "Montre à Décalage",
+      "category": "permanent",
+      "obtain_location": "Départ (08h00)",
+      "obtain_district": "esplanade_centrale",
+      "description": "Affiche l'heure par tranches de 15–30 min et permet de « Passer le temps » vers un créneau déjà observé.",
+      "starts_owned": true,
+      "attracts_correctors": false
+    },
+    {
+      "id": "O03",
+      "name": "Dictaphone à Bande",
+      "category": "permanent",
+      "obtain_location": "Archives Nationales (V04)",
+      "obtain_district": "archives_nationales",
+      "description": "Enregistre 1 phrase audio par boucle. Survit au reset de 00h00 mais devient inaudible après 2 écoutes.",
+      "starts_owned": false,
+      "max_uses_per_recording": 2,
+      "attracts_correctors": false
+    },
+    {
+      "id": "O04",
+      "name": "Tampon « Ajourné »",
+      "category": "cycle",
+      "obtain_location": "Bureau du Directeur (Palais)",
+      "obtain_district": "palais_legislatif",
+      "description": "Retarde de 30 minutes n'importe quel ordre officiel, livraison ou décret.",
+      "starts_owned": false,
+      "attracts_correctors": false
+    },
+    {
+      "id": "O05",
+      "name": "Édition Spéciale du Journal",
+      "category": "cycle",
+      "obtain_location": "Tour de Presse / Kiosque",
+      "obtain_district": "tour_de_presse",
+      "description": "Contient les mots croisés du vigile et les chiffres officiels du budget. Peut être volée, retardée ou altérée.",
+      "starts_owned": false,
+      "attracts_correctors": false
+    },
+    {
+      "id": "O06",
+      "name": "Passe-Partout des Archives",
+      "category": "cycle",
+      "obtain_location": "Loge du Vigile (Archives)",
+      "obtain_district": "archives_nationales",
+      "description": "Ouvre les sous-sols, le local technique et les rayonnages classés.",
+      "starts_owned": false,
+      "attracts_correctors": false
+    },
+    {
+      "id": "O07",
+      "name": "Bande Perforée du Budget",
+      "category": "cycle",
+      "obtain_location": "Bureau du Ministre Delcour",
+      "obtain_district": "palais_legislatif",
+      "description": "Preuve comptable irréfutable (12,4 % au lieu de 12 %, déficit caché de 4,7 milliards) exposant la crise fabriquée.",
+      "starts_owned": false,
+      "attracts_correctors": false
+    },
+    {
+      "id": "O08",
+      "name": "Café « Spécial » (ou Thé)",
+      "category": "cycle",
+      "obtain_location": "Café du Coin (Esplanade)",
+      "obtain_district": "esplanade_centrale",
+      "description": "Modifie la routine d'un PNJ ou réveille sa mémoire résiduelle sur plusieurs boucles.",
+      "starts_owned": false,
+      "attracts_correctors": false
+    },
+    {
+      "id": "O09",
+      "name": "Badge Presse Officiel",
+      "category": "cycle",
+      "obtain_location": "Tour de Presse (Claire Moreau / Stagiaire)",
+      "obtain_district": "tour_de_presse",
+      "description": "Donne accès aux coulisses du Parlement et aux questions en direct lors des conférences.",
+      "starts_owned": false,
+      "attracts_correctors": false
+    },
+    {
+      "id": "O10",
+      "name": "Clé de l'Imprimerie",
+      "category": "cycle",
+      "obtain_location": "Sous-sol Presse / Café (V03)",
+      "obtain_district": "tour_de_presse",
+      "description": "Permet d'arrêter les rotatives ou d'insérer une fausse une dans le journal du matin.",
+      "starts_owned": false,
+      "attracts_correctors": false
+    },
+    {
+      "id": "O11",
+      "name": "Faux Ordre de Mobilisation",
+      "category": "cycle",
+      "obtain_location": "Bureau du Général Vane (État-Major)",
+      "obtain_district": "etat_major",
+      "description": "Déclenche une panique contrôlée ou déplace les gardes du Hall du Parlement.",
+      "starts_owned": false,
+      "attracts_correctors": false
+    },
+    {
+      "id": "O12",
+      "name": "Enveloppe de Pots-de-vin",
+      "category": "cycle",
+      "obtain_location": "Café du Coin / Coffre du Café (B09)",
+      "obtain_district": "esplanade_centrale",
+      "description": "Preuve matérielle reliant le Ministre des Finances Armand Delcour au patron de presse.",
+      "starts_owned": false,
+      "attracts_correctors": false
+    },
+    {
+      "id": "O13",
+      "name": "Lunettes de Stabilité",
+      "category": "relique",
+      "obtain_location": "Sur un Correcteur (S05)",
+      "obtain_district": "palais_legislatif",
+      "description": "Relique d'Anomalie. Révèlent les portes effacées, les traces figées et les fils invisibles des Correcteurs.",
+      "starts_owned": false,
+      "attracts_correctors": true
+    },
+    {
+      "id": "O14",
+      "name": "Badge Blanc Sans Nom",
+      "category": "relique",
+      "obtain_location": "Piège Correcteur (S09)",
+      "obtain_district": "palais_legislatif",
+      "description": "Relique d'Anomalie. Ouvre les portes marquées « En travaux » et contourne les verrous biométriques.",
+      "starts_owned": false,
+      "attracts_correctors": true
+    },
+    {
+      "id": "O15",
+      "name": "Page Arrachée du Cycle 0",
+      "category": "relique",
+      "obtain_location": "Archives Profondes (H14)",
+      "obtain_district": "archives_nationales",
+      "description": "Relique d'Anomalie. Procès-verbal signé de la main de l'Archiviste. Débloque les répliques secrètes face au Gardien.",
+      "starts_owned": false,
+      "attracts_correctors": true
+    }
+  ]
+}

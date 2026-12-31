@@ -1,0 +1,121 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="1_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/npc.tscn" id="2_res"]
+[ext_resource type="Script" path="res://scripts/entities/interactable.gd" id="3_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shells/coquille_a_studio_4x4.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_bureau.png" id="5_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectShape_inter"]
+size = Vector2(92, 68)
+
+[node name="SalleDesHorloges" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Ground" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -820.0
+offset_top = -520.0
+offset_right = 820.0
+offset_bottom = 520.0
+color = Color(0.02, 0.02, 0.03, 1)
+
+[node name="FloorPlaza" type="ColorRect" parent="."]
+z_index = -9
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.06, 0.06, 0.09, 1)
+
+[node name="AccentRect_0" type="ColorRect" parent="."]
+z_index = -8
+offset_left = -16.0
+offset_top = -320.0
+offset_right = 16.0
+offset_bottom = 320.0
+color = Color(0.85, 0.76, 0.45, 0.25)
+
+[node name="AccentRect_1" type="ColorRect" parent="."]
+z_index = -8
+offset_left = -420.0
+offset_top = -16.0
+offset_right = 420.0
+offset_bottom = 16.0
+color = Color(0.85, 0.76, 0.45, 0.25)
+
+[node name="Decor_0" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -80)
+texture = ExtResource("4_tex")
+modulate = Color(0.28, 0.26, 0.34, 0.65)
+
+[node name="SasProtocole" type="Node2D" parent="."]
+position = Vector2(0, 220)
+script = ExtResource("3_res")
+interactable_id = "sas_protocole"
+prompt_label = "Sas de l'Antichambre du Temps (R06 / Retour Palais)"
+action_type = "sas_protocole"
+flavour_text = "Les murs affichent des flashs en noir et blanc du monde hors-boucle."
+
+[node name="Visual" type="ColorRect" parent="SasProtocole"]
+offset_left = -30.0
+offset_top = -22.0
+offset_right = 30.0
+offset_bottom = 22.0
+color = Color(0.82, 0.74, 0.45, 1)
+
+[node name="TitleTag" type="Label" parent="SasProtocole"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(1, 0.90, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Antichambre (R06)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="SasProtocole"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SasProtocole/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="RegistreVeilleur" type="Node2D" parent="."]
+position = Vector2(-220, -30)
+script = ExtResource("3_res")
+interactable_id = "registre_veilleur"
+prompt_label = "Registre du Veilleur — 4 812 cycles (S20)"
+action_type = "puzzle_station"
+flavour_text = "Un registre épais rempli de milliers de « 14 octobre » rayés à la main."
+
+[node name="Sprite2D" type="Sprite2D" parent="RegistreVeilleur"]
+texture_filter = 1
+texture = ExtResource("5_tex")
+
+[node name="TitleTag" type="Label" parent="RegistreVeilleur"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(1, 0.90, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Carnet du Veilleur (S20)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="RegistreVeilleur"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RegistreVeilleur/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="Player" parent="." instance=ExtResource("1_res")]
+position = Vector2(0, 120)
+
+[node name="NPC_gardien" parent="." instance=ExtResource("2_res")]
+position = Vector2(0, -110)
+npc_id = "gardien"
+district_id = "salle_des_horloges"
+always_visible_in_slice = true

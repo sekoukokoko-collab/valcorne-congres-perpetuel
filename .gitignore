@@ -1,0 +1,11 @@
+# Godot 4
+.godot/
+*.translation
+builds/
+
+# Blender backups & OS/Python cache
+*.blend1
+*.blend2
+.DS_Store
+__pycache__/
+*.pyc

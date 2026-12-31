@@ -1,0 +1,26 @@
+{
+  "Base": {
+    "peau": "E8AC83", "cheveux": "553326", "iris": "714529",
+    "chemise": "C7D3D7", "pantalon": "465161", "cuir": "68402D",
+    "veste": "55443E", "accent": "974435", "accessoire": "382D27",
+    "coiffure": 0, "tenue": 0, "lunettes": false, "moustache": false,
+    "rides": false, "tempes": false, "tete": 1.0, "largeur_visage": 0.97,
+    "corpulence": 0.94, "taille": 1.0, "nez": 0.8, "sourcils": 0.0, "sourire": 0.45
+  },
+  "Archiviste": {
+    "peau": "A86243", "cheveux": "30201E", "iris": "653922",
+    "chemise": "F5DDC5", "pantalon": "364257", "cuir": "583A30",
+    "veste": "207C80", "accent": "C06438", "accessoire": "312426",
+    "coiffure": 2, "tenue": 2, "lunettes": true, "moustache": false,
+    "rides": false, "tempes": false, "tete": 0.99, "largeur_visage": 0.93,
+    "corpulence": 0.89, "taille": 0.97, "nez": 0.69, "sourcils": -0.12, "sourire": 0.95
+  },
+  "Ministre": {
+    "peau": "E3A77F", "cheveux": "383030", "iris": "573428",
+    "chemise": "FFF9EE", "pantalon": "333342", "cuir": "2C2530",
+    "veste": "44444E", "accent": "8A2844", "accessoire": "282530",
+    "coiffure": 3, "tenue": 1, "lunettes": false, "moustache": false,
+    "rides": true, "tempes": true, "tete": 0.98, "largeur_visage": 1.03,
+    "corpulence": 1.03, "taille": 1.015, "nez": 0.96, "sourcils": 0.26, "sourire": -0.65
+  }
+}

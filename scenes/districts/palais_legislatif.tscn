@@ -1,0 +1,653 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="1_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/npc.tscn" id="2_res"]
+[ext_resource type="Script" path="res://scripts/entities/interactable.gd" id="3_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/buildings/palais_legislatif.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_lampe.png" id="5_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_armoire.png" id="6_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_bureau.png" id="7_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_tv_annees80.png" id="8_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_pile_cartons.png" id="9_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_chaise.png" id="10_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_banc.png" id="11_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_bouche_egout.png" id="12_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectShape_inter"]
+size = Vector2(92, 68)
+
+[node name="PalaisLegislatif" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Ground" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -820.0
+offset_top = -520.0
+offset_right = 820.0
+offset_bottom = 520.0
+color = Color(0.16, 0.14, 0.18, 1)
+
+[node name="FloorPlaza" type="ColorRect" parent="."]
+z_index = -9
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.35, 0.33, 0.37, 1)
+
+[node name="AccentRect_0" type="ColorRect" parent="."]
+z_index = -8
+offset_left = -70.0
+offset_top = -290.0
+offset_right = 70.0
+offset_bottom = 320.0
+color = Color(0.48, 0.13, 0.18, 1)
+
+[node name="Decor_0" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -250)
+texture = ExtResource("4_tex")
+
+[node name="Decor_1" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-520, -220)
+texture = ExtResource("5_tex")
+
+[node name="Decor_2" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(520, -220)
+texture = ExtResource("5_tex")
+
+[node name="AfficheBudget" type="Node2D" parent="."]
+position = Vector2(-240, -190)
+script = ExtResource("3_res")
+interactable_id = "affiche_budget"
+prompt_label = "Affiche Budgétaire (B02 : 12% → 12,4%)"
+action_type = "puzzle_station"
+flavour_text = "Vous examinez cet endroit."
+
+[node name="Visual" type="ColorRect" parent="AfficheBudget"]
+offset_left = -30.0
+offset_top = -22.0
+offset_right = 30.0
+offset_bottom = 22.0
+color = Color(0.16, 0.28, 0.48, 1)
+
+[node name="TitleTag" type="Label" parent="AfficheBudget"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Affiche Budget"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="AfficheBudget"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AfficheBudget/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="HorlogeHall" type="Node2D" parent="."]
+position = Vector2(240, -190)
+script = ExtResource("3_res")
+interactable_id = "horloge_hall"
+prompt_label = "Grande Horloge du Hall (V10)"
+action_type = "puzzle_station"
+flavour_text = "Vous examinez cet endroit."
+
+[node name="Visual" type="ColorRect" parent="HorlogeHall"]
+offset_left = -30.0
+offset_top = -22.0
+offset_right = 30.0
+offset_bottom = 22.0
+color = Color(0.80, 0.72, 0.45, 1)
+
+[node name="TitleTag" type="Label" parent="HorlogeHall"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Horloge Murale"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="HorlogeHall"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HorlogeHall/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="PorteInvisible" type="Node2D" parent="."]
+position = Vector2(0, -105)
+script = ExtResource("3_res")
+interactable_id = "porte_invisible"
+prompt_label = "Mur Nord / Porte Invisible (S12 / S19 / R05)"
+action_type = "invisible_door"
+flavour_text = "Vous examinez cet endroit."
+
+[node name="Sprite2D" type="Sprite2D" parent="PorteInvisible"]
+texture_filter = 1
+texture = ExtResource("6_tex")
+modulate = Color(1, 1, 1, 0.15)
+
+[node name="TitleTag" type="Label" parent="PorteInvisible"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.82, 0.65, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Mur Nord (froid)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="PorteInvisible"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PorteInvisible/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="BureauMinistreRecu" type="Node2D" parent="."]
+position = Vector2(-460, -120)
+script = ExtResource("3_res")
+interactable_id = "bureau_ministre_recu"
+prompt_label = "Secrétariat Delcour — Reçu pressing (B03)"
+action_type = "puzzle_station"
+flavour_text = "Un reçu de pressing dépasse de la pochette du Ministre."
+
+[node name="Sprite2D" type="Sprite2D" parent="BureauMinistreRecu"]
+texture_filter = 1
+texture = ExtResource("7_tex")
+
+[node name="TitleTag" type="Label" parent="BureauMinistreRecu"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Alibi Delcour (B03)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="BureauMinistreRecu"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BureauMinistreRecu/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="CoffreComptable" type="Node2D" parent="."]
+position = Vector2(-460, 0)
+script = ExtResource("3_res")
+interactable_id = "coffre_comptable"
+prompt_label = "Coffre Comptable du Ministre (B06 -> O07)"
+action_type = "puzzle_station"
+flavour_text = "Le coffre métallique où Delcour enferme la Bande Perforée du Budget."
+
+[node name="Sprite2D" type="Sprite2D" parent="CoffreComptable"]
+texture_filter = 1
+texture = ExtResource("6_tex")
+
+[node name="TitleTag" type="Label" parent="CoffreComptable"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Coffre Budget (B06)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="CoffreComptable"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CoffreComptable/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="VitrineMedailles" type="Node2D" parent="."]
+position = Vector2(-260, -45)
+script = ExtResource("3_res")
+interactable_id = "vitrine_medailles"
+prompt_label = "Vitrine des Médailles (B13)"
+action_type = "puzzle_station"
+flavour_text = "Une médaille gravée d'une date postérieure au 14 octobre brille sous verre."
+
+[node name="Sprite2D" type="Sprite2D" parent="VitrineMedailles"]
+texture_filter = 1
+texture = ExtResource("8_tex")
+
+[node name="TitleTag" type="Label" parent="VitrineMedailles"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Vitrine Médailles"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="VitrineMedailles"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VitrineMedailles/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="PhotoOfficielle" type="Node2D" parent="."]
+position = Vector2(-260, 75)
+script = ExtResource("3_res")
+interactable_id = "photo_officielle"
+prompt_label = "Photo de Groupe Officielle (S01)"
+action_type = "puzzle_station"
+flavour_text = "Un personnage au fond a le visage étrangement flouté."
+
+[node name="Visual" type="ColorRect" parent="PhotoOfficielle"]
+offset_left = -30.0
+offset_top = -22.0
+offset_right = 30.0
+offset_bottom = 22.0
+color = Color(0.35, 0.30, 0.45, 1)
+
+[node name="TitleTag" type="Label" parent="PhotoOfficielle"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Photo Officielle"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="PhotoOfficielle"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PhotoOfficielle/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="TracesFigees" type="Node2D" parent="."]
+position = Vector2(-120, 125)
+script = ExtResource("3_res")
+interactable_id = "traces_figees"
+prompt_label = "Empreintes argentées au sol (S10)"
+action_type = "puzzle_station"
+flavour_text = "Des empreintes de pas à peine visibles semblent correspondre à vos propres chaussures."
+
+[node name="Visual" type="ColorRect" parent="TracesFigees"]
+offset_left = -30.0
+offset_top = -22.0
+offset_right = 30.0
+offset_bottom = 22.0
+color = Color(0.52, 0.56, 0.68, 1)
+
+[node name="TitleTag" type="Label" parent="TracesFigees"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Traces Figées (S10)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="TracesFigees"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TracesFigees/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="ChariotPostal" type="Node2D" parent="."]
+position = Vector2(120, 125)
+script = ExtResource("3_res")
+interactable_id = "chariot_postal"
+prompt_label = "Chariot Postal du Parlement (V20)"
+action_type = "puzzle_station"
+flavour_text = "Deux dossiers confidentiels destinés à Vane et Delcour reposent côte à côte."
+
+[node name="Sprite2D" type="Sprite2D" parent="ChariotPostal"]
+texture_filter = 1
+texture = ExtResource("9_tex")
+
+[node name="TitleTag" type="Label" parent="ChariotPostal"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Chariot Postal (V20)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="ChariotPostal"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChariotPostal/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="BureauDirecteurAcces" type="Node2D" parent="."]
+position = Vector2(460, -130)
+script = ExtResource("3_res")
+interactable_id = "bureau_directeur_acces"
+prompt_label = "Secrétaire sans visage (S11)"
+action_type = "puzzle_station"
+flavour_text = "Une secrétaire immobile sans pupilles barre le passage."
+
+[node name="Sprite2D" type="Sprite2D" parent="BureauDirecteurAcces"]
+texture_filter = 1
+texture = ExtResource("10_tex")
+
+[node name="TitleTag" type="Label" parent="BureauDirecteurAcces"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Couloir Directeur (S11)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="BureauDirecteurAcces"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BureauDirecteurAcces/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="CoffreDirecteur" type="Node2D" parent="."]
+position = Vector2(460, -10)
+script = ExtResource("3_res")
+interactable_id = "coffre_directeur"
+prompt_label = "Coffre Mural du Directeur (B14)"
+action_type = "puzzle_station"
+flavour_text = "Les dossiers compromettants tenus sur chaque député de l'Hémicycle."
+
+[node name="Sprite2D" type="Sprite2D" parent="CoffreDirecteur"]
+texture_filter = 1
+texture = ExtResource("6_tex")
+
+[node name="TitleTag" type="Label" parent="CoffreDirecteur"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Coffre Directeur (B14)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="CoffreDirecteur"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CoffreDirecteur/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="CouloirEstMurmure" type="Node2D" parent="."]
+position = Vector2(300, -50)
+script = ExtResource("3_res")
+interactable_id = "couloir_est_murmure"
+prompt_label = "Couloir Est — Le Murmure (S04 / S08)"
+action_type = "puzzle_station"
+flavour_text = "Un angle mort où les Correcteurs réinitialisent discrètement les élites."
+
+[node name="Visual" type="ColorRect" parent="CouloirEstMurmure"]
+offset_left = -30.0
+offset_top = -22.0
+offset_right = 30.0
+offset_bottom = 22.0
+color = Color(0.42, 0.25, 0.55, 1)
+
+[node name="TitleTag" type="Label" parent="CouloirEstMurmure"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Couloir Est (S04/S08)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="CouloirEstMurmure"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CouloirEstMurmure/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="PorteEnTravaux" type="Node2D" parent="."]
+position = Vector2(-450, 140)
+script = ExtResource("3_res")
+interactable_id = "porte_en_travaux"
+prompt_label = "Porte « En Travaux » / Sas (S07 / S09 / S16)"
+action_type = "puzzle_station"
+flavour_text = "Des planches peintes barrent un couloir qui n'a aucun bruit de chantier."
+
+[node name="Sprite2D" type="Sprite2D" parent="PorteEnTravaux"]
+texture_filter = 1
+texture = ExtResource("9_tex")
+
+[node name="TitleTag" type="Label" parent="PorteEnTravaux"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.85, 0.65, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Porte En Travaux"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="PorteEnTravaux"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PorteEnTravaux/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="UrneElectronique" type="Node2D" parent="."]
+position = Vector2(260, 75)
+script = ExtResource("3_res")
+interactable_id = "urne_electronique"
+prompt_label = "Urne Électronique du Vote (B19)"
+action_type = "puzzle_station"
+flavour_text = "L'urne officielle du vote de 22h30 clignote déjà faiblement."
+
+[node name="Sprite2D" type="Sprite2D" parent="UrneElectronique"]
+texture_filter = 1
+texture = ExtResource("8_tex")
+
+[node name="TitleTag" type="Label" parent="UrneElectronique"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Urne du Vote (B19)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="UrneElectronique"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UrneElectronique/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="HemicycleTribune" type="Node2D" parent="."]
+position = Vector2(450, 130)
+script = ExtResource("3_res")
+interactable_id = "hemicycle_tribune"
+prompt_label = "Tribune de l'Hémicycle (B20 / S18)"
+action_type = "puzzle_station"
+flavour_text = "La tribune solennelle où le Parlement vote la guerre préventive à 22h30."
+
+[node name="Sprite2D" type="Sprite2D" parent="HemicycleTribune"]
+texture_filter = 1
+texture = ExtResource("7_tex")
+
+[node name="TitleTag" type="Label" parent="HemicycleTribune"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Hémicycle (B20/S18)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="HemicycleTribune"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HemicycleTribune/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="HallCitoyens" type="Node2D" parent="."]
+position = Vector2(-260, 235)
+script = ExtResource("3_res")
+interactable_id = "hall_citoyens"
+prompt_label = "Citoyens du Hall (H06)"
+action_type = "puzzle_station"
+flavour_text = "Des spectateurs commentent les discours avec une résignation troublante."
+
+[node name="Sprite2D" type="Sprite2D" parent="HallCitoyens"]
+texture_filter = 1
+texture = ExtResource("11_tex")
+
+[node name="TitleTag" type="Label" parent="HallCitoyens"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Citoyens (H06)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="HallCitoyens"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HallCitoyens/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="HallMedecin" type="Node2D" parent="."]
+position = Vector2(140, 255)
+script = ExtResource("3_res")
+interactable_id = "hall_medecin"
+prompt_label = "Vieux Médecin — Rapport stress (H10)"
+action_type = "puzzle_station"
+flavour_text = "Un vieux médecin serre un rapport sur l'insomnie chronique de toute la ville."
+
+[node name="Sprite2D" type="Sprite2D" parent="HallMedecin"]
+texture_filter = 1
+texture = ExtResource("10_tex")
+
+[node name="TitleTag" type="Label" parent="HallMedecin"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Vieux Médecin (H10)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="HallMedecin"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HallMedecin/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="BancPalais" type="Node2D" parent="."]
+position = Vector2(-450, 260)
+script = ExtResource("3_res")
+interactable_id = "banc_palais"
+prompt_label = "Banc du Hall — Montre à Décalage"
+action_type = "bench"
+flavour_text = "Vous examinez cet endroit."
+
+[node name="Sprite2D" type="Sprite2D" parent="BancPalais"]
+texture_filter = 1
+texture = ExtResource("11_tex")
+
+[node name="TitleTag" type="Label" parent="BancPalais"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Banc (Horloge O02)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="BancPalais"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BancPalais/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="StationMetro" type="Node2D" parent="."]
+position = Vector2(460, 260)
+script = ExtResource("3_res")
+interactable_id = "metro_palais"
+prompt_label = "Prendre le Métro de Valcorne (-15 min)"
+action_type = "metro"
+flavour_text = "Vous examinez cet endroit."
+
+[node name="Sprite2D" type="Sprite2D" parent="StationMetro"]
+texture_filter = 1
+texture = ExtResource("12_tex")
+
+[node name="TitleTag" type="Label" parent="StationMetro"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.55, 0.85, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Ⓜ MÉTRO — PALAIS"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="StationMetro"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StationMetro/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="Player" parent="." instance=ExtResource("1_res")]
+position = Vector2(0, 210)
+
+[node name="NPC_general_vane" parent="." instance=ExtResource("2_res")]
+position = Vector2(145, 15)
+npc_id = "general_vane"
+district_id = "palais_legislatif"
+always_visible_in_slice = true
+
+[node name="NPC_ministre_delcour" parent="." instance=ExtResource("2_res")]
+position = Vector2(-145, 15)
+npc_id = "ministre_delcour"
+district_id = "palais_legislatif"
+always_visible_in_slice = true
+
+[node name="NPC_directeur" parent="." instance=ExtResource("2_res")]
+position = Vector2(350, -135)
+npc_id = "directeur"
+district_id = "palais_legislatif"
+always_visible_in_slice = true
+
+[node name="NPC_correcteur_vermeer" parent="." instance=ExtResource("2_res")]
+position = Vector2(0, -20)
+npc_id = "correcteur_vermeer"
+district_id = "palais_legislatif"
+always_visible_in_slice = true

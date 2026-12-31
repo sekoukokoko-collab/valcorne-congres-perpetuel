@@ -1,0 +1,360 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/entities/player.tscn" id="1_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/npc.tscn" id="2_res"]
+[ext_resource type="Script" path="res://scripts/entities/interactable.gd" id="3_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shells/coquille_b_piece_6x4.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_lampe.png" id="5_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_bureau.png" id="6_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_armoire.png" id="7_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_tv_annees80.png" id="8_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_bouche_egout.png" id="9_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_banc.png" id="10_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectShape_inter"]
+size = Vector2(92, 68)
+
+[node name="ArchivesNationales" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Ground" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -820.0
+offset_top = -520.0
+offset_right = 820.0
+offset_bottom = 520.0
+color = Color(0.14, 0.11, 0.08, 1)
+
+[node name="FloorPlaza" type="ColorRect" parent="."]
+z_index = -9
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.28, 0.23, 0.17, 1)
+
+[node name="AccentRect_0" type="ColorRect" parent="."]
+z_index = -8
+offset_left = -520.0
+offset_top = -240.0
+offset_right = 520.0
+offset_bottom = -180.0
+color = Color(0.20, 0.16, 0.11, 1)
+
+[node name="Decor_0" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -130)
+texture = ExtResource("4_tex")
+modulate = Color(0.90, 0.82, 0.68, 1)
+
+[node name="Decor_1" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-420, -180)
+texture = ExtResource("5_tex")
+
+[node name="Decor_2" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(420, -180)
+texture = ExtResource("5_tex")
+
+[node name="RegistreEntrees" type="Node2D" parent="."]
+position = Vector2(-340, -90)
+script = ExtResource("3_res")
+interactable_id = "registre_entrees"
+prompt_label = "Registre des Entrées — « M. Nul » (V12 / H11)"
+action_type = "puzzle_station"
+flavour_text = "Un gros registre relié de cuir ouvert à la date du 14 octobre."
+
+[node name="Sprite2D" type="Sprite2D" parent="RegistreEntrees"]
+texture_filter = 1
+texture = ExtResource("6_tex")
+
+[node name="TitleTag" type="Label" parent="RegistreEntrees"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Registre 07h59"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="RegistreEntrees"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RegistreEntrees/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="CasierRRT" type="Node2D" parent="."]
+position = Vector2(-120, -110)
+script = ExtResource("3_res")
+interactable_id = "casier_rrt"
+prompt_label = "Casier R-R-T des Archives (V04 -> O03)"
+action_type = "puzzle_station"
+flavour_text = "Un casier fermé par un cadenas à 3 lettres (R-R-T)."
+
+[node name="Sprite2D" type="Sprite2D" parent="CasierRRT"]
+texture_filter = 1
+texture = ExtResource("7_tex")
+
+[node name="TitleTag" type="Label" parent="CasierRRT"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Casier R-R-T (O03)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="CasierRRT"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CasierRRT/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="Dossier1998" type="Node2D" parent="."]
+position = Vector2(120, -110)
+script = ExtResource("3_res")
+interactable_id = "dossier_1998"
+prompt_label = "Rayonnage Militaire 1998 (B11)"
+action_type = "puzzle_station"
+flavour_text = "Des boîtes d'archives militaires scellées au tampon ministériel."
+
+[node name="Sprite2D" type="Sprite2D" parent="Dossier1998"]
+texture_filter = 1
+texture = ExtResource("7_tex")
+
+[node name="TitleTag" type="Label" parent="Dossier1998"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Dossier 1998 (B11)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="Dossier1998"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dossier1998/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="TableLumineuse" type="Node2D" parent="."]
+position = Vector2(340, -90)
+script = ExtResource("3_res")
+interactable_id = "table_lumineuse"
+prompt_label = "Table Lumineuse — Plans d'Architecte (V06)"
+action_type = "puzzle_station"
+flavour_text = "Deux plans du Palais Législatif (1985 et actuel) attendent d'être superposés."
+
+[node name="Sprite2D" type="Sprite2D" parent="TableLumineuse"]
+texture_filter = 1
+texture = ExtResource("6_tex")
+
+[node name="TitleTag" type="Label" parent="TableLumineuse"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Plans 1985 (V06)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="TableLumineuse"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TableLumineuse/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="ConduitAeration" type="Node2D" parent="."]
+position = Vector2(-360, 60)
+script = ExtResource("3_res")
+interactable_id = "conduit_aeration"
+prompt_label = "Grille d'Aération — Étagère C4 (V15)"
+action_type = "puzzle_station"
+flavour_text = "Une grille de ventilation derrière l'étagère C4 donne vers le mur nord du Hall."
+
+[node name="Visual" type="ColorRect" parent="ConduitAeration"]
+offset_left = -30.0
+offset_top = -22.0
+offset_right = 30.0
+offset_bottom = 22.0
+color = Color(0.38, 0.42, 0.46, 1)
+
+[node name="TitleTag" type="Label" parent="ConduitAeration"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Conduit C4 (V15)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="ConduitAeration"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ConduitAeration/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="DisjoncteurSousSol" type="Node2D" parent="."]
+position = Vector2(-130, 60)
+script = ExtResource("3_res")
+interactable_id = "disjoncteur_sous_sol"
+prompt_label = "Disjoncteur Général du Sous-sol (V16)"
+action_type = "puzzle_station"
+flavour_text = "Le panneau électrique commandant les caméras de l'aile Est."
+
+[node name="Sprite2D" type="Sprite2D" parent="DisjoncteurSousSol"]
+texture_filter = 1
+texture = ExtResource("8_tex")
+
+[node name="TitleTag" type="Label" parent="DisjoncteurSousSol"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Disjoncteur (V16)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="DisjoncteurSousSol"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DisjoncteurSousSol/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="TrappeAnomalies" type="Node2D" parent="."]
+position = Vector2(130, 60)
+script = ExtResource("3_res")
+interactable_id = "trappe_anomalies"
+prompt_label = "Trappe des Empreintes Figées (S13 / H13)"
+action_type = "puzzle_station"
+flavour_text = "Une trappe dissimulée sous la poussière mène à une vieille cache."
+
+[node name="Sprite2D" type="Sprite2D" parent="TrappeAnomalies"]
+texture_filter = 1
+texture = ExtResource("9_tex")
+
+[node name="TitleTag" type="Label" parent="TrappeAnomalies"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Cache Carnets (S13/H13)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="TrappeAnomalies"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrappeAnomalies/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="TiroirCondamne" type="Node2D" parent="."]
+position = Vector2(360, 60)
+script = ExtResource("3_res")
+interactable_id = "tiroir_condamne"
+prompt_label = "Tiroir Condamné — Cycle 0 (H12 / H14 -> O15)"
+action_type = "puzzle_station"
+flavour_text = "Un tiroir blindé marqué « Cycle 0 — Ne pas ouvrir »."
+
+[node name="Sprite2D" type="Sprite2D" parent="TiroirCondamne"]
+texture_filter = 1
+texture = ExtResource("7_tex")
+
+[node name="TitleTag" type="Label" parent="TiroirCondamne"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(1, 0.78, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Archives Profondes (O15)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="TiroirCondamne"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TiroirCondamne/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="BancArchives" type="Node2D" parent="."]
+position = Vector2(-260, 210)
+script = ExtResource("3_res")
+interactable_id = "banc_archives"
+prompt_label = "Attendre — Montre à Décalage"
+action_type = "bench"
+flavour_text = "Vous examinez cet endroit."
+
+[node name="Sprite2D" type="Sprite2D" parent="BancArchives"]
+texture_filter = 1
+texture = ExtResource("10_tex")
+
+[node name="TitleTag" type="Label" parent="BancArchives"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Banc (Horloge O02)"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="BancArchives"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BancArchives/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="StationMetro" type="Node2D" parent="."]
+position = Vector2(280, 210)
+script = ExtResource("3_res")
+interactable_id = "metro_archives"
+prompt_label = "Prendre le Métro de Valcorne (-15 min)"
+action_type = "metro"
+flavour_text = "Vous examinez cet endroit."
+
+[node name="Sprite2D" type="Sprite2D" parent="StationMetro"]
+texture_filter = 1
+texture = ExtResource("9_tex")
+
+[node name="TitleTag" type="Label" parent="StationMetro"]
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.55, 0.85, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Ⓜ MÉTRO — ARCHIVES"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="StationMetro"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StationMetro/Area2D"]
+shape = SubResource("RectShape_inter")
+
+[node name="Player" parent="." instance=ExtResource("1_res")]
+position = Vector2(0, 185)
+
+[node name="NPC_vigile" parent="." instance=ExtResource("2_res")]
+position = Vector2(-460, -10)
+npc_id = "vigile"
+district_id = "archives_nationales"
+always_visible_in_slice = true
